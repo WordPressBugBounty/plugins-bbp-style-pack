@@ -10,9 +10,7 @@
 // Exit if accessed directly
 defined( 'ABSPATH' ) || exit;
 
-
 if ( ! bbp_is_single_forum() ) : ?>
-
 
 <div id="bbpress-forums" class="bbpress-wrapper">
 
@@ -25,7 +23,7 @@ if ( ! bbp_is_single_forum() ) : ?>
 	<?php bbp_topic_tag_list( bbp_get_topic_id() ); ?>
 
 	<?php bbp_single_topic_description( array( 'topic_id' => bbp_get_topic_id() ) ); ?>
-	
+
 	<?php bbp_get_template_part( 'alert', 'topic-lock' ); ?>
 
 <?php endif; ?>
@@ -43,18 +41,12 @@ if ( ! bbp_is_single_forum() ) : ?>
 
 					<?php
 						if ( bbp_is_topic_edit() ) :
-							printf( 
-                                                                /* translators: &ldquo; and &rdquo; are encoded double quotes and %s is string for the topic title */
-                                                                esc_html__( 'Now Editing &ldquo;%s&rdquo;', 'bbpress' ), 
-                                                                bbp_get_topic_title() 
-                                                        );
+						/* translators: %s: Topic title */
+						printf( esc_html__( 'Now Editing &ldquo;%s&rdquo;', 'bbpress' ), bbp_get_topic_title() );
 						else :
 							( bbp_is_single_forum() && bbp_get_forum_title() )
-								? printf( 
-                                                                        /* translators: &ldquo; and &rdquo; are encoded double quotes and %s is string for the forum title */
-                                                                        esc_html__( 'Create New Topic in &ldquo;%s&rdquo;', 'bbpress' ), 
-                                                                        bbp_get_forum_title() 
-                                                                )
+								/* translators: %s: Forum title */
+								? printf( esc_html__( 'Create New Topic in &ldquo;%s&rdquo;', 'bbpress' ), bbp_get_forum_title() )
 								: esc_html_e( 'Create New Topic', 'bbpress' );
 						endif;
 					?>
@@ -63,7 +55,7 @@ if ( ! bbp_is_single_forum() ) : ?>
 
 				<?php do_action( 'bbp_theme_before_topic_form_notices' ); ?>
 
-					<?php if ( ! bbp_is_topic_edit() && bbp_is_forum_closed() ) : ?>
+				<?php if ( ! bbp_is_topic_edit() && bbp_is_forum_closed() ) : ?>
 
 					<div class="bbp-template-notice">
 						<ul>
@@ -74,14 +66,16 @@ if ( ! bbp_is_single_forum() ) : ?>
 				<?php endif; ?>
 
 				<?php if ( current_user_can( 'unfiltered_html' ) ) : ?>
+				
 				<?php global $bsp_style_settings_form ;
 					if (empty ($bsp_style_settings_form ['htmlActivate'])) { ?>
+
 					<div class="bbp-template-notice">
 						<ul>
 							<li><?php esc_html_e( 'Your account has the ability to post unrestricted HTML content.', 'bbpress' ); ?></li>
 						</ul>
 					</div>
-				<?php } ?>
+					<?php } ?>
 
 				<?php endif; ?>
 
@@ -94,15 +88,11 @@ if ( ! bbp_is_single_forum() ) : ?>
 					<?php do_action( 'bbp_theme_before_topic_form_title' ); ?>
 
 					<p>
-						<label for="bbp_topic_title">
-                                                        <?php 
-                                                                printf( 
-                                                                        /* translators: %d is number for topic title maximum length */
-                                                                        esc_html__( 'Topic Title (Maximum Length: %d):', 'bbpress' ), 
-                                                                        bbp_get_title_max_length() 
-                                                                ); 
-                                                        ?>
-                                                </label><br />
+						<label for="bbp_topic_title"><?php                          printf(
+								/* translators: %d: Maximum allowed length for topic title */
+							esc_html__( 'Topic Title (Maximum Length: %d):', 'bbpress' ),
+							bbp_get_title_max_length()
+						); ?></label><br />
 						<input type="text" id="bbp_topic_title" value="<?php bbp_form_topic_title(); ?>" size="40" name="bbp_topic_title" maxlength="<?php bbp_title_max_length(); ?>" />
 					</p>
 
@@ -114,23 +104,8 @@ if ( ! bbp_is_single_forum() ) : ?>
 
 					<?php do_action( 'bbp_theme_after_topic_form_content' ); ?>
 
-					<?php if ( ! ( bbp_use_wp_editor() || current_user_can( 'unfiltered_html' ) ) ) : ?>
-
-						<p class="form-allowed-tags">
-							<label>
-                                                                <?php 
-                                                                        printf( 
-                                                                                /* translators: %s is abbreviation HTML Tag */
-                                                                                esc_html__( 'You may use these %s tags and attributes:', 'bbpress' ), 
-                                                                                '<abbr title="HyperText Markup Language">HTML</abbr>' 
-                                                                        ); 
-                                                                ?>
-                                                        </label><br />
-							<code><?php bbp_allowed_tags(); ?></code>
-						</p>
-
-					<?php endif; ?>
-
+					<?php bbp_get_template_part( 'form', 'allowed-tags' ); ?>
+					
 					<?php if ( bbp_allow_topic_tags() && current_user_can( 'assign_topic_tags', bbp_get_topic_id() ) ) : ?>
 
 						<?php do_action( 'bbp_theme_before_topic_form_tags' ); ?>
@@ -140,12 +115,10 @@ if ( ! bbp_is_single_forum() ) : ?>
 						}
 						else {
 						?>
-
 						<p>
 							<label for="bbp_topic_tags"><?php esc_html_e( 'Topic Tags:', 'bbpress' ); ?></label><br />
 							<input type="text" value="<?php bbp_form_topic_tags(); ?>" size="40" name="bbp_topic_tags" id="bbp_topic_tags" <?php disabled( bbp_is_topic_spam() ); ?> />
 						</p>
-						
 						<?php } ?>
 
 						<?php do_action( 'bbp_theme_after_topic_form_tags' ); ?>
@@ -159,13 +132,12 @@ if ( ! bbp_is_single_forum() ) : ?>
 						<p>
 							<label for="bbp_forum_id"><?php esc_html_e( 'Forum:', 'bbpress' ); ?></label><br />
 							<?php
-                                                                $no_forum_str = 
-                                                                        /* translators: &mdash; is encoded long dash (-) */
-                                                                        esc_html__( '&mdash; No forum &mdash;', 'bbpress' );
-								bbp_dropdown( array(
-									'show_none' => $no_forum_str,
+							bbp_dropdown(
+								array(
+									'show_none' => esc_html__( '&mdash; No forum &mdash;', 'bbpress' ),
 									'selected'  => bbp_get_form_topic_forum()
-								) );
+								)
+							);
 							?>
 						</p>
 
@@ -200,7 +172,7 @@ if ( ! bbp_is_single_forum() ) : ?>
 						<?php do_action( 'bbp_theme_after_topic_form_status' ); ?>
 
 					<?php endif; ?>
-					
+
 					<?php if ( bbp_is_subscriptions_active() && ! bbp_is_anonymous() && ( ! bbp_is_topic_edit() || ( bbp_is_topic_edit() && ! bbp_is_topic_anonymous() ) ) ) : ?>
 
 						<?php do_action( 'bbp_theme_before_topic_form_subscriptions' ); ?>
@@ -222,12 +194,10 @@ if ( ! bbp_is_single_forum() ) : ?>
 						<?php do_action( 'bbp_theme_after_topic_form_subscriptions' ); ?>
 
 					<?php endif; ?>
-					
-								
-							
+
 					<?php if ( bbp_allow_revisions() && bbp_is_topic_edit() ) : ?>
 
-							<?php do_action( 'bbp_theme_before_topic_form_revisions' ); ?>
+						<?php do_action( 'bbp_theme_before_topic_form_revisions' ); ?>
 						
 						<?php
 						global $bsp_style_settings_form ; 
@@ -238,7 +208,9 @@ if ( ! bbp_is_single_forum() ) : ?>
 						}
 							if (empty ($bsp_style_settings_form['Remove_Edit_LogsActivate'] )) {
 							?>
-								<fieldset class="bbp-form">
+
+
+						<fieldset class="bbp-form">
 							<legend>
 								<input name="bbp_log_topic_edit" id="bbp_log_topic_edit" type="checkbox" value="1" <?php bbp_form_topic_log_edit(); ?> />
 								<label for="bbp_log_topic_edit"><?php esc_html_e( 'Keep a log of this edit:', 'bbpress' ); ?></label><br />
@@ -247,20 +219,25 @@ if ( ! bbp_is_single_forum() ) : ?>
 							<?php } 
 							if (empty ($bsp_style_settings_form['Remove_Edit_ReasonActivate'] )) {
 							?>
-								<div>
-									<label for="bbp_topic_edit_reason"><?php printf( esc_html__( 'Optional reason for editing:', 'bbpress' ), bbp_get_current_user_name() ); ?></label><br />
-									<input type="text" value="<?php bbp_form_topic_edit_reason(); ?>" size="40" name="bbp_topic_edit_reason" id="bbp_topic_edit_reason" />
-								</div>
-						
+
+
+							<div>
+								<label for="bbp_topic_edit_reason"><?php printf( esc_html__( 'Optional reason for editing:', 'bbpress' ), bbp_get_current_user_name() ); ?></label><br />
+								<input type="text" value="<?php bbp_form_topic_edit_reason(); ?>" size="40" name="bbp_topic_edit_reason" id="bbp_topic_edit_reason" />
+							</div>
+							
+													
 							<?php } 
 						if (empty ($bsp_style_settings_form['Remove_Edit_LogsActivate'] ) || empty ($bsp_style_settings_form['Remove_Edit_ReasonActivate'] ))  {
 							?>
-							</fieldset>
-						<?php 
+
+						</fieldset>
+												<?php 
 						} ?>
 							
 							
-						
+
+
 						<?php do_action( 'bbp_theme_after_topic_form_revisions' ); ?>
 
 					<?php endif; ?>
@@ -295,15 +272,11 @@ if ( ! bbp_is_single_forum() ) : ?>
 	<div id="forum-closed-<?php bbp_forum_id(); ?>" class="bbp-forum-closed">
 		<div class="bbp-template-notice">
 			<ul>
-				<li>
-                                        <?php 
-                                                printf( 
-                                                        /* translators: &#8216; and &#8217; are encoded apostrophes and %s is string for the forum title */
-                                                        esc_html__( 'The forum &#8216;%s&#8217; is closed to new topics and replies.', 'bbpress' ), 
-                                                        bbp_get_forum_title() 
-                                                ); 
-                                        ?>
-                                </li>
+				<li><?php                   printf(
+						/* translators: %s: Forum title */
+					esc_html__( 'The forum &#8216;%s&#8217; is closed to new topics and replies.', 'bbpress' ),
+					bbp_get_forum_title()
+				); ?></li>
 			</ul>
 		</div>
 	</div>
@@ -318,18 +291,39 @@ if ( ! bbp_is_single_forum() ) : ?>
 					: esc_html_e( 'You must be logged in to create new topics.', 'bbpress' );
 				?></li>
 			</ul>
-			<?php do_action ('bsp_form_topic_login') ; ?>
+						<?php do_action ('bsp_form_topic_login') ; ?>
+
 		</div>
+
 		<?php
 		//addition to take out login form if set
 		global $bsp_style_settings_form ;
-		if (empty ($bsp_style_settings_form ['nologinActivate'])) { ?>
-			<?php if ( ! is_user_logged_in() ) : ?>
+		
+		//add a register item if needed
+		if (!empty ($bsp_style_settings_form ['registerActivate'])) {
+				global $bsp_login;	
+				$url = $bsp_login['Register PageRegister page'];
+				if (empty ($url)) $url = '/wp-login.php?action=register' ;
+				if (!empty($bsp_login['Register PageMenu Item Description'] )) {
+					$desc=$bsp_login['Register PageMenu Item Description'];
+				}
+					else $desc=__('Register', 'bbp-style-pack');
+					$start = (!empty($bsp_login['Register Pagecss']) ? '<li class="'.$bsp_login['Register Pagecss'].'">' :'<li>');
+						$registerlink = $start.'<a href="'.$url.'">'.$desc.'</a></li>';
+						echo $registerlink ;
+			}
+		
+		
+		if (empty ($bsp_style_settings_form ['nologinActivate'])) { 
+			if ( ! is_user_logged_in() ) : 
+				
+					
+					bbp_get_template_part( 'form', 'user-login' ); ?>
 
-				<?php bbp_get_template_part( 'form', 'user-login' ); ?>
+			<?php endif;
+		} ?>
 
-			<?php endif; ?>
-		<?php } ?>
+
 
 	</div>
 
@@ -339,4 +333,5 @@ if ( ! bbp_is_single_forum() ) : ?>
 
 </div>
 
-<?php endif; ?>
+<?php endif; 
+

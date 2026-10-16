@@ -27,6 +27,23 @@ function bsp_login_settings() {
 		<?php esc_html_e( 'c. Or use a page or post to display the widget using the shortcode  [bbp-login]' , 'bbp-style-pack' ) ; ?>
 	</p>
 	<p>
+	<?php 
+		global $bsp_theme_check ;
+		if ($bsp_theme_check == 'block_theme') {
+			$theme = wp_get_theme() ;
+		?>
+
+			<p><b>
+            <?php 
+			esc_html_e ('You are using the theme ' , 'bbp-style-pack') ;
+            echo $theme ;
+            esc_html_e (', which is a block theme also known as "Full Site Editing" or FSE theme. ' , 'bbp-style-pack' ) ;
+			?>
+			<p/>
+			<?php
+			esc_html_e ('The option below deos not work with FSE themes, and they do navigation menus differently.  I am looking at solutions for this.' , 'bbp-style-pack' ) ;			
+		}?>
+        </b></p>
 		<?php esc_html_e( 'd. The following adds a simple login/logout to your menu and/or Register/Edit Profile' , 'bbp-style-pack' ) ; ?>
 	</p>
 	<p> 

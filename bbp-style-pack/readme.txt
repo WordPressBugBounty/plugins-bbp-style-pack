@@ -3,7 +3,7 @@ Contributors: robin-w
 Tags: forum, bbpress, bbp, style
 Donate link: http://www.rewweb.co.uk/donate
 Tested up to: 7.1
-Stable tag: 6.5.2
+Stable tag: 6.5.3
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ To install this plugin :
 
 
 == Changelog ==
+
+= 6.5.3 =
+* When a user is not logged in, they get a login form under a topic.  I've added the ability to also have a "register" link if registration is allowed, so that users are encoraged to join the site. See the 'topic/reply form' tab item 16.
 
 = 6.5.2 =
 * further issue with 'Function _load_textdomain_just_in_time was called incorrectly' when using child themes

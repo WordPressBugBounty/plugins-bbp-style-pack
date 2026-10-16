@@ -809,6 +809,28 @@ function bsp_style_settings_form () {
 <!-- 16. -->	
 		<tr valign="top">
 			<?php
+			$name='register' ;
+			$name0 = __('Show a register link if user not logged in', 'bbp-style-pack') ;
+			$name1 = __('Activate', 'bbp-style-pack') ;
+			$area1='Activate';
+			$item1="bsp_style_settings_form[".$name.$area1."]" ;
+			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
+			?>
+			<th>
+				<?php echo '16. '.esc_html($name0) ?>
+			</th>
+			
+			
+			<td colspan=2>
+				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code" ' . checked( 1,$value1, false ) . ' />' ;
+				esc_html_e( 'Activate - if activated you should set the registration page in "login" tab of this plugin (item 4) or else the default Wordpress register page will be shown', 'bbp-style-pack' ); ?>
+			</td>
+		</tr>
+		
+		
+<!-- 17. -->	
+		<tr valign="top">
+			<?php
 			$name='errormsg' ;
 			$name0 = __('Add error messages to top of display', 'bbp-style-pack') ;
 			$name1 = __('Activate', 'bbp-style-pack') ;
@@ -817,7 +839,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '16. '.esc_html($name0) ?>
+				<?php echo '17. '.esc_html($name0) ?>
 			</th>
 			
 			
@@ -839,7 +861,7 @@ function bsp_style_settings_form () {
 			<?php echo '<img src="' . esc_url(plugins_url( 'images/reply-form-error.JPG',dirname(__FILE__) ) ) . '" width="500" > '; ?>
 			</td>
 		</tr>
-<!-- 17. -->	
+<!-- 18. -->	
 		<tr>
 		<tr valign="top">
 			<?php
@@ -851,7 +873,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '17. '.esc_html($name0) ?>
+				<?php echo '18. '.esc_html($name0) ?>
 			</th>
 			
 			
@@ -882,7 +904,7 @@ function bsp_style_settings_form () {
 				</td>
 		</tr>
 		
-<!-- 18. -->	
+<!-- 19. -->	
 		<tr>
 		<tr valign="top">
 			<?php
@@ -894,7 +916,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '18. '.esc_html($name0) ?>
+				<?php echo '19. '.esc_html($name0) ?>
 			</th>
 			
 			
@@ -928,7 +950,7 @@ function bsp_style_settings_form () {
 				</td>
 		</tr>
 		
-<!-- 19. -->	
+<!-- 20. -->	
 		<tr>
 		<tr valign="top">
 			<?php
@@ -939,7 +961,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '19. '.esc_html($name0) ?>
+				<?php echo '20. '.esc_html($name0) ?>
 			</th>
 			<td colspan=2>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code" ' . checked( 1,$value1, false ) . ' />' ;
@@ -949,7 +971,7 @@ function bsp_style_settings_form () {
 			</td>
 		<tr>
 		
-<!-- 20. -->	
+<!-- 21. -->	
 		<tr valign="top">
 			<?php
 			$name='no_anon_name' ;
@@ -960,7 +982,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '20. '.esc_html($name0) ?>
+				<?php echo '21. '.esc_html($name0) ?>
 			</th>
 			
 			
@@ -985,7 +1007,7 @@ function bsp_style_settings_form () {
 				</td>
 			</tr>
 		
-<!-- 21. -->	
+<!-- 22. -->	
 		<tr valign="top">
 			<?php
 			$name='no_anon_email' ;
@@ -996,7 +1018,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '21. '.esc_html($name0) ?>
+				<?php echo '22. '.esc_html($name0) ?>
 			</th>
 			
 			
@@ -1006,7 +1028,7 @@ function bsp_style_settings_form () {
 			</td>
 		</tr>
 		
-<!-- 22. -->	
+<!-- 23. -->	
 		<tr valign="top">
 			<?php
 			$name='no_anon_website' ;
@@ -1017,7 +1039,7 @@ function bsp_style_settings_form () {
 			$value1 = (!empty($bsp_style_settings_form[$name.$area1]) ? $bsp_style_settings_form[$name.$area1]  : '') ;
 			?>
 			<th>
-				<?php echo '22. '.esc_html($name0) ?>
+				<?php echo '23. '.esc_html($name0) ?>
 			</th>
 			
 			

@@ -4,7 +4,7 @@
 Plugin Name: bbp style pack
 Plugin URI: http://www.rewweb.co.uk/bbp-style-pack/
 Description: This plugin adds styling and features to bbPress.
-Version: 6.5.2
+Version: 6.5.3
 Author: Robin Wilson
 Text Domain: bbp-style-pack
 Domain Path: /languages
@@ -150,7 +150,7 @@ if (!empty ($bsp_style_settings_search['SearchingActivate'] )) {
 }
 
 //add in the topic/reply_form if we need to
-if (!empty ($bsp_style_settings_form['Remove_Edit_LogsActivate'] ) || !empty ($bsp_style_settings_form['Remove_Edit_ReasonActivate'] )  || !empty ($bsp_style_settings_form ['htmlActivate'])  ||  !empty ($bsp_style_settings_form ['nologinActivate']) || !empty ($bsp_style_settings_form['topic_tag_list'])) { 
+if (!empty ($bsp_style_settings_form['Remove_Edit_LogsActivate'] ) || !empty ($bsp_style_settings_form['Remove_Edit_ReasonActivate'] )  || !empty ($bsp_style_settings_form ['htmlActivate'])  ||  !empty ($bsp_style_settings_form ['nologinActivate']) ||  !empty ($bsp_style_settings_form ['registerActivate']) || !empty ($bsp_style_settings_form['topic_tag_list'])) { 
 	add_action( 'bbp_register_theme_packages', 'bsp_register_plugin_form_topicandreply_template' );
 }
 
