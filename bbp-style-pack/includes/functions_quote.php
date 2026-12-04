@@ -82,10 +82,10 @@ add_filter ('bbp_kses_allowed_tags' , 'bsp_allow_div_tag', 100 );
 
 function bsp_allow_div_tag( $tags ) {
         $tags['div'] = array(
-                'class' => true
+                'class' => array( 'bsp-quote-block', 'bsp-quote-title', )
         );
         $tags['span'] = array(
-                'class' => true
+                'class' => array( 'bbp-topic-post-date', 'bbp-author-link', 'bbp-author-name', )
         );
         $tags['br'] = array();
 
@@ -206,6 +206,7 @@ function bsp_function() {
 
 // function to handle whether quotes should link to user profiles or not
 function bsp_custom_quote_profile_links( $content ) {
+	
         $has_quotes = strpos( $content, '<div class="bsp-quote-title">' );
         // if we indeed are dealing with a quote, process it based on admin settings
         if ( $has_quotes !== false ) {
@@ -226,40 +227,31 @@ function bsp_custom_quote_profile_links( $content ) {
         // ENABLE PROFILE LINKS
                 // if ( setting value is everyone ), or ( setting value is display to logged-in only && user is logged-in )
                 if ( $profile_link === 'everyone' || ( $profile_link === 'logged_in' && is_user_logged_in() ) ) {
-                        // If profile links were previously disabled but have been re-enabled, 
+					    // If profile links were previously disabled but have been re-enabled, 
                         // then nested quotes may be quoting another quote that had the profile link previously removed.
                         // For consistency, let's force re-add profile links to quoted usernames
                     
                         // get all quoted usernames (display_names) and add them to an array
                         preg_match_all( "'<span class=\"bbp-author-name\">(.*?)</span>'is", $content, $user_names );
+						
                         if ( is_array( $user_names ) && ! empty( $user_names ) ) {
-                                // loop through all quoted usernames in this post
+							    // loop through all quoted usernames in this post
                                 foreach ( $user_names[1] as $user_name ) {
-                                        // get the user object for this user's display_name
+										// get the user object for this user's display_name
                                         $args= array(
                                                 'search' => $user_name, // or login or nicename in this example
                                                 'search_fields' => array( 'user_login', 'user_nicename', 'display_name' )
                                         );
                                         $user_query = new WP_User_Query($args);
-										//old if... changed see https://wordpress.org/support/topic/bbp-style-pack-v6-4-9-replies-not-showing-with-quotes-enabled/#post-19038601
-                                        //if ( $user_query && ! is_wp_error( $user_query ) ) {
-										if ( $user_query && ! is_wp_error( $user_query ) && ! empty( $user_query->results ) ) {
-                                                // get the user info for the first result of the search
+										//changed see https://wordpress.org/support/topic/bbp-style-pack-v6-4-9-replies-not-showing-with-quotes-enabled/#post-19038601
+                                       	if ( $user_query && ! is_wp_error( $user_query ) && ! empty( $user_query->results ) ) {
+											    // get the user info for the first result of the search
                                                 $user_info = $user_query->results[0]->data;
                                                 $user_nicename = bbp_get_user_nicename( $user_info->ID );
-
-                                                // get the user profile link for the current user_id that was quoted
-                                                $link = bbp_get_user_profile_link( $user_info->ID );
-                                                
-                                                // Format the user profile link to match what a nested quote looks like
-                                                // From this: <a href="https://site.com/forums/users/username/">username</a>
-                                                // To this: <a href="https://site.com/forums/users/username/" title="View username's profile"><span class="bbp-author-name">username</span></a>
-                                                $view_profile_text = sprintf( 
-                                                        /* translators: %s is a username */
-                                                        esc_attr( sprintf(__( 'View %s\'s profile', 'bbpress'),
-                                                        $user_name))
-                                                );
-                                                $new_link = preg_replace( '#">(.*?)</a>#is', '" title="'.$view_profile_text.'"><span class="bbp-author-name">$1</span></a>', $link );
+												                                              
+                                               //old code that had issues https://www.wordfence.com/threat-intel/vendor/vulnerability-report/1885944b-94b0-4c77-8c7f-b18aa2cdfd28/d61976ef-fa13-4c50-8175-d14856524694?utm_campaign=wordfence-site-email&utm_medium=email&utm_source=wordfence-site
+                                                //$new_link = preg_replace( '#">(.*?)</a>#is', '" title="'.$view_profile_text.'"><span class="bbp-author-name">$1</span></a>', $link );
+												$new_link = bsp_get_user_quote_profile_link($user_info->ID, $user_name) ;
 
                                                 // Note: Top-level quotes will always have the profile link, so we don't have to do anything here with adding profile links
                                                 // We're only dealing with profile links for nested quotes here.
@@ -271,11 +263,9 @@ function bsp_custom_quote_profile_links( $content ) {
                                                 // and then force re-add them afterwards (re-standardize with profile links).
                                                 
                                                 // force-remove nested quote profile links for this user
-												//old version pre 6.5.0 - in 6.4.9 it errored see https://wordpress.org/support/topic/bbp-style-pack-v6-4-9-replies-not-showing-with-quotes-enabled/
-                                                //$content = preg_replace( '#'.$new_link.'#is', '<span class="bbp-author-name">'.$user_name.'</span>', $content );
-												$content = preg_replace( '#'.preg_quote( $new_link, '#' ).'#is', '<span class="bbp-author-name">'.$user_name.'</span>', $content );
+												$content = preg_replace( '#'.preg_quote( $new_link, '#' ).'#is', '<span class="bbp-author-name">'.esc_html($user_name).'</span>', $content );
                                                 // force re-add nested quote profile links and/or add them for any that were missing profile links in the first place
-                                                $content = preg_replace( '#<span class="bbp-author-name">'.esc_html($user_name).'</span>#is', $new_link, $content );      
+                                                $content = preg_replace( '#<span class="bbp-author-name">'.preg_quote($user_name, '#').'</span>#is', $new_link, $content );      
                                         }
                                 }
                         }
@@ -288,6 +278,29 @@ function bsp_custom_quote_profile_links( $content ) {
 }
 add_filter( 'bbp_get_topic_content', 'bsp_custom_quote_profile_links' );
 add_filter( 'bbp_get_reply_content', 'bsp_custom_quote_profile_links' );
+
+
+function bsp_get_user_quote_profile_link( $user_id = 0, $user_name = 0) {
+		// Format the user profile link to match what a nested quote looks like
+        // From this: <a href="https://site.com/forums/users/username/">username</a>
+        // To this: <a href="https://site.com/forums/users/username/" title="View username's profile"><span class="bbp-author-name">username</span></a>
+                                                
+		$view_profile_text = sprintf( 
+        /* translators: %s is a username */
+        esc_attr( sprintf(__( 'View %s\'s profileeeeee', 'bbpress'),
+            $user_name))
+        );
+		// URL
+		$url = bbp_get_user_profile_url( $user_id );
+
+		// Link
+		$link = ! empty( $url )
+			? '<a href="' . esc_url( $url ) . '"title="'.$view_profile_text.'"><span class="bbp-author-name">' .esc_html( $user_name ) . '</a>'
+			: esc_html( $user_name );
+
+		// Filter & return
+		return (string) apply_filters( 'bsp_get_user_quote_profile_link', $link, $user_id );
+	}
 
 
 // we need to force-add 'display_name' as a column to search for getting user_info from bbPress display_name within quotes
