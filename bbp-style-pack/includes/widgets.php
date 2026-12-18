@@ -178,10 +178,10 @@ class bsp_Activity_Widget extends WP_Widget {
 		
 		
 
-		echo $args['before_widget'];
+		echo esc_html($args['before_widget']);
 
 		if ( !empty( $settings['title'] ) ) {
-			echo '<span class="bsp-la-title">' . $args['before_title'] .  $settings['title'] . $args['after_title'] . '</span>' ;
+			echo '<span class="bsp-la-title">' . esc_html($args['before_title']) .  esc_html($settings['title']) . esc_html($args['after_title']) . '</span>' ;
 		} ?>
 		
 		
@@ -215,7 +215,7 @@ class bsp_Activity_Widget extends WP_Widget {
 				<?php } 
 				//if replies then set link to the latest reply
 				else { 
-					echo '<a class="bsp-la-reply-topic-title " href="' . esc_url( bbp_get_reply_url( $reply ) ) . '" title="' . esc_attr( bbp_get_reply_excerpt( $reply, 50 ) ) . '">' . bbp_get_reply_topic_title( $reply ) . '</a>';
+					echo '<a class="bsp-la-reply-topic-title " href="' . esc_url( bbp_get_reply_url( $reply ) ) . '" title="' . esc_attr( bbp_get_reply_excerpt( $reply, 50 ) ) . '">' . esc_html(bbp_get_reply_topic_title( $reply )) . '</a>';
 				} ?>
 				
 					<?php if ( ! empty( $author_link ) ) : ?>
@@ -225,12 +225,12 @@ class bsp_Activity_Widget extends WP_Widget {
 							if (empty($reply)) {
 							echo '<span class="bsp-la-text">' ;
 							//printf( _x( 'b', 'widgets', 'bbp-style-pack' ), '</span> <span class="bsp-la-topic-author topic-author">' . $author_link . '</span>' ); 
-							echo $settings['topic_author_label'].'</span> <span class="bsp-la-topic-author topic-author">' . $author_link . '</span>' ; 
+							echo esc_html($settings['topic_author_label']).'</span> <span class="bsp-la-topic-author topic-author">' . esc_url($author_link) . '</span>' ; 
 							}
 							else {
 							echo '<span class="bsp-la-text">' ;
 							//printf( _x( 'reply by %1$s', 'widgets', 'bbp-style-pack' ), '</span> <span class=" bsp-la-topic-author topic-author">' . $author_link . '</span>' ); 
-							echo $settings['reply_author_label'].'</span> <span class=" bsp-la-topic-author topic-author">' . $author_link . '</span>' ; 
+							echo esc_html($settings['reply_author_label']).'</span> <span class=" bsp-la-topic-author topic-author">' . esc_url($author_link) . '</span>' ; 
 							} ?>
 							
 						</div>
@@ -240,7 +240,7 @@ class bsp_Activity_Widget extends WP_Widget {
 					<?php if ( ! empty( $settings['show_count'] ) && bbp_get_topic_post_type() == get_post_type()) {
 									$topic = get_the_ID(); ?>
 										<span class="bsp-topic-posts">
-											<?php if ( ! empty( $settings['reply_count_label'] )) echo $settings['reply_count_label'] ; ?>
+											<?php if ( ! empty( $settings['reply_count_label'] )) echo esc_html($settings['reply_count_label']) ; ?>
 											<?php bbp_topic_reply_count($topic); ?>
 										</span>
 					<?php } ?>
@@ -253,7 +253,7 @@ class bsp_Activity_Widget extends WP_Widget {
 						//shorten freshness?
 						if ( ! empty( $settings['shorten_freshness'] ) ) $output = preg_replace( '/, .*[^ago]/', ' ', $output ); ?>
 						<div class = "bsp-activity-freshness"><?php 
-						echo '<span class="bsp-la-freshness">'.$output. '</span>'  ;
+						echo '<span class="bsp-la-freshness">'.esc_html($output). '</span>'  ;
 						//bbp_topic_last_active_time( $topic_id ); ?></div>
 					
 					<?php endif; ?>
@@ -266,9 +266,9 @@ class bsp_Activity_Widget extends WP_Widget {
 						else $forum1 = bbp_get_forum_title($forum) ;
 						$forum2 = esc_url( bbp_get_forum_permalink( $forum )) ;
 						echo '<span class="bsp-la-text">' ;
-						_e ( 'in ', 'bbp-style-pack' ) ;
+						esc_html_e ( 'in ', 'bbp-style-pack' ) ;
 						echo '</span>' ; ?>
-						<a class="bsp-la-forum-title bbp-forum-title" href="<?php echo $forum2; ?>"><?php echo $forum1 ; ?></a>
+						<a class="bsp-la-forum-title bbp-forum-title" href="<?php echo esc_html($forum2); ?>"><?php echo esc_html($forum1) ; ?></a>
 					</div>
 					<?php endif; ?>
 				
@@ -282,7 +282,7 @@ class bsp_Activity_Widget extends WP_Widget {
 
 		
 
-		<?php echo $args['after_widget'];
+		<?php echo esc_html($args['after_widget']);
 
 		// Reset the $post global
 		wp_reset_postdata();
@@ -349,68 +349,68 @@ class bsp_Activity_Widget extends WP_Widget {
 		// Get widget settings
 		$settings = $this->parse_settings( $instance ); ?>
 		
-		<p><label for="<?php echo $this->get_field_id( 'title'     ); ?>"><?php _e( 'Title:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'title'     ); ?>" name="<?php echo $this->get_field_name( 'title'     ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'max_shown' ); ?>"><?php _e( 'Maximum topics to show:', 'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'max_shown' ); ?>" name="<?php echo $this->get_field_name( 'max_shown' ); ?>" type="text" value="<?php echo esc_attr( $settings['max_shown'] ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'title' )  ); ?>"><?php esc_html_e( 'Title:', 'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'title' )    ); ?>" name="<?php echo esc_html($this->get_field_name( 'title'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'max_shown' )); ?>"><?php esc_html_e( 'Maximum topics to show:', 'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'max_shown' )); ?>" name="<?php echo esc_html($this->get_field_name( 'max_shown' )); ?>" type="text" value="<?php echo esc_attr( $settings['max_shown'] ); ?>" /></label></p>
 		<hr>
 		<p>
-		<label for="<?php echo $this->get_field_id( 'exclude_forum' ); ?>"><input type="radio" id="<?php echo $this->get_field_id( 'exclude_forum' ); ?>" name="<?php echo $this->get_field_name( 'exclude_forum' ); ?>" <?php checked( false, $settings['exclude_forum'] ); ?> value="0" /></label>
+		<label for="<?php echo esc_html($this->get_field_id( 'exclude_forum' )); ?>"><input type="radio" id="<?php echo esc_html($this->get_field_id( 'exclude_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'exclude_forum' )); ?>" <?php checked( false, $settings['exclude_forum'] ); ?> value="0" /></label>
 			
-			<label for="<?php echo $this->get_field_id( 'parent_forum' ); ?>"><?php _e( 'From Forum ID(s):', 'bbp-style-pack' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'parent_forum' ); ?>" name="<?php echo $this->get_field_name( 'parent_forum' ); ?>" type="text" value="<?php echo esc_attr( $settings['parent_forum'] ); ?>" />
+			<label for="<?php echo esc_html($this->get_field_id( 'parent_forum') ); ?>"><?php esc_html_e( 'From Forum ID(s):', 'bbp-style-pack' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'parent_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'parent_forum' )); ?>" type="text" value="<?php echo esc_attr( $settings['parent_forum'] ); ?>" />
 			</label>
 
 			<br />
 
-			<small><?php _e( '"0" to show only root - "any" to show all - ', 'bbp-style-pack' ); ?></small>
-			<small><br /><?php _e( 'a single forum eg "2921"  - or forums separated by commas eg "2921,2922"', 'bbp-style-pack' ); ?></small>
-			<small><br /><?php _e( 'See dashboard>forums>all forums to find the ID of a forum', 'bbp-style-pack' ); ?></small>
+			<small><?php esc_html_e( '"0" to show only root - "any" to show all - ', 'bbp-style-pack' ); ?></small>
+			<small><br /><?php esc_html_e( 'a single forum eg "2921"  - or forums separated by commas eg "2921,2922"', 'bbp-style-pack' ); ?></small>
+			<small><br /><?php esc_html_e( 'See dashboard>forums>all forums to find the ID of a forum', 'bbp-style-pack' ); ?></small>
 			
 		</p>
-		<?php _e( 'OR', 'bbp-style-pack' ); ?>
+		<?php esc_html_e( 'OR', 'bbp-style-pack' ); ?>
 		<p>
-			<label for="<?php echo $this->get_field_id( 'exclude_forum' ); ?>"><input type="radio" id="<?php echo $this->get_field_id( 'exclude_forum' ); ?>" name="<?php echo $this->get_field_name( 'exclude_forum' ); ?>" <?php checked( true, $settings['exclude_forum'] ); ?> value="1" /></label>
+			<label for="<?php echo esc_html($this->get_field_id( 'exclude_forum' )); ?>"><input type="radio" id="<?php echo esc_html($this->get_field_id( 'exclude_forum') ); ?>" name="<?php echo esc_html($this->get_field_name( 'exclude_forum' )); ?>" <?php checked( true, $settings['exclude_forum'] ); ?> value="1" /></label>
 			
-			<label for="<?php echo $this->get_field_id( 'excluded_forum' ); ?>"><?php _e( 'Exclude Forum ID(s):', 'bbp-style-pack' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'excluded_forum' ); ?>" name="<?php echo $this->get_field_name( 'excluded_forum' ); ?>" type="text" value="<?php echo esc_attr( $settings['excluded_forum'] ); ?>" />
+			<label for="<?php echo esc_html($this->get_field_id( 'excluded_forum' )); ?>"><?php esc_html_e( 'Exclude Forum ID(s):', 'bbp-style-pack' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'excluded_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'excluded_forum' )); ?>" type="text" value="<?php echo esc_attr( $settings['excluded_forum'] ); ?>" />
 			</label>
 
 			<br />
 
-			<small><br /><?php _e( 'a single forum eg "2921"  - or forums separated by commas eg "2921,2922"', 'bbp-style-pack' ); ?></small>
+			<small><br /><?php esc_html_e( 'a single forum eg "2921"  - or forums separated by commas eg "2921,2922"', 'bbp-style-pack' ); ?></small>
 						
 		</p>
 		<hr>
-		<p><label for="<?php echo $this->get_field_id( 'show_freshness' ); ?>"><?php _e( 'Show Freshness:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_freshness' ); ?>" name="<?php echo $this->get_field_name( 'show_freshness' ); ?>" <?php checked( true, $settings['show_freshness'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'shorten_freshness' ); ?>"><?php _e( 'Shorten freshness:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'shorten_freshness' ); ?>" name="<?php echo $this->get_field_name( 'shorten_freshness' ); ?>" <?php checked( true, $settings['shorten_freshness'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'show_user' ); ?>"><?php _e( 'Show topic author:', 'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_user' ); ?>" name="<?php echo $this->get_field_name( 'show_user' ); ?>" <?php checked( true, $settings['show_user'] ); ?> value="1" /></label></p>
-		<label for="<?php echo $this->get_field_id( 'topic_author_label' ); ?>"><?php _e( 'Topic by Label:', 'bbp-style-pack' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'topic_author_label' ); ?>" name="<?php echo $this->get_field_name( 'topic_author_label' ); ?>" type="text" value="<?php echo $settings['topic_author_label']; ?>" />
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_freshness') ); ?>"><?php esc_html_e( 'Show Freshness:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_freshness' )); ?>" name="<?php echo esc_html($this->get_field_name( 'show_freshness' )); ?>" <?php checked( true, $settings['show_freshness'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'shorten_freshness' )); ?>"><?php esc_html_e( 'Shorten freshness:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'shorten_freshness' )); ?>" name="<?php echo esc_html($this->get_field_name( 'shorten_freshness' )); ?>" <?php checked( true, $settings['shorten_freshness'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_user' )); ?>"><?php esc_html_e( 'Show topic author:', 'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_user') ); ?>" name="<?php echo esc_html($this->get_field_name( 'show_user') ); ?>" <?php checked( true, $settings['show_user'] ); ?> value="1" /></label></p>
+		<label for="<?php echo esc_html($this->get_field_id( 'topic_author_label' )); ?>"><?php esc_html_e( 'Topic by Label:', 'bbp-style-pack' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'topic_author_label' )); ?>" name="<?php echo esc_html($this->get_field_name( 'topic_author_label' )); ?>" type="text" value="<?php echo esc_html($settings['topic_author_label']); ?>" />
 			</label>
 			<br />
 
-			<small><?php _e( 'eg topic by, Topic Author: - etc', 'bbp-style-pack' ); ?></small>
+			<small><?php esc_html_e( 'eg topic by, Topic Author: - etc', 'bbp-style-pack' ); ?></small>
 		<p>
-		<label for="<?php echo $this->get_field_id( 'reply_author_label' ); ?>"><?php _e( 'Reply by Label:', 'bbp-style-pack' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'topic_author_label' ); ?>" name="<?php echo $this->get_field_name( 'reply_author_label' ); ?>" type="text" value="<?php echo $settings['reply_author_label']; ?>" />
+		<label for="<?php echo esc_html($this->get_field_id( 'reply_author_label' )); ?>"><?php esc_html_e( 'Reply by Label:', 'bbp-style-pack' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'topic_author_label' )); ?>" name="<?php echo esc_html($this->get_field_name( 'reply_author_label' )); ?>" type="text" value="<?php echo esc_html($settings['reply_author_label']); ?>" />
 			</label>
 			<br />
 
-			<small><?php _e( 'eg reply by, Reply Author: - etc', 'bbp-style-pack' ); ?></small>
+			<small><?php esc_html_e( 'eg reply by, Reply Author: - etc', 'bbp-style-pack' ); ?></small>
 		<p>
 		
-		<p><label for="<?php echo $this->get_field_id( 'hide_avatar' ); ?>"><?php _e( 'Hide Avatar',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'hide_avatar' ); ?>" name="<?php echo $this->get_field_name( 'hide_avatar' ); ?>" <?php checked( true, $settings['hide_avatar'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'show_forum' ); ?>"><?php _e( 'Show Forum:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_forum' ); ?>" name="<?php echo $this->get_field_name( 'show_forum' ); ?>" <?php checked( true, $settings['show_forum'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'show_parent_forum' ); ?>"><?php _e( 'Show Parent Forum:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_parent_forum' ); ?>" name="<?php echo $this->get_field_name( 'show_parent_forum' ); ?>" <?php checked( true, $settings['show_parent_forum'] ); ?> value="1" /></label> <?php _e('only shows if Show Forum is ticked','bbp-style-pack') ;?> </p>
-		<p><label for="<?php echo $this->get_field_id( 'show_count' ); ?>"><?php _e( 'Show reply count:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_count' ); ?>" name="<?php echo $this->get_field_name( 'show_count' ); ?>" <?php checked( true, $settings['show_count'] ); ?> value="1" /></label></p>
-		<label for="<?php echo $this->get_field_id( 'reply_count_label' ); ?>"><?php _e( 'Reply Count Label:', 'bbp-style-pack' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'reply_count_label' ); ?>" name="<?php echo $this->get_field_name( 'reply_count_label' ); ?>" type="text" value="<?php echo $settings['reply_count_label']; ?>" />
+		<p><label for="<?php echo esc_html($this->get_field_id( 'hide_avatar' )); ?>"><?php esc_html_e( 'Hide Avatar',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'hide_avatar' )); ?>" name="<?php echo esc_html($this->get_field_name( 'hide_avatar' )); ?>" <?php checked( true, $settings['hide_avatar'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_forum' )); ?>"><?php esc_html_e( 'Show Forum:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'show_forum' )); ?>" <?php checked( true, $settings['show_forum'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_parent_forum' )); ?>"><?php esc_html_e( 'Show Parent Forum:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_parent_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'show_parent_forum') ); ?>" <?php checked( true, $settings['show_parent_forum'] ); ?> value="1" /></label> <?php _e('only shows if Show Forum is ticked','bbp-style-pack') ;?> </p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_count' )); ?>"><?php esc_html_e( 'Show reply count:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_count' )); ?>" name="<?php echo esc_html($this->get_field_name( 'show_count' )); ?>" <?php checked( true, $settings['show_count'] ); ?> value="1" /></label></p>
+		<label for="<?php echo esc_html($this->get_field_id( 'reply_count_label' )); ?>"><?php esc_html_e( 'Reply Count Label:', 'bbp-style-pack' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'reply_count_label' )); ?>" name="<?php echo esc_html($this->get_field_name( 'reply_count_label' )); ?>" type="text" value="<?php echo esc_html($settings['reply_count_label']); ?>" />
 			</label>
 			<br />
 
-			<small><?php _e( 'eg Replies:, No. Replies - etc', 'bbp-style-pack' ); ?></small>
+			<small><?php esc_html_e( 'eg Replies:, No. Replies - etc', 'bbp-style-pack' ); ?></small>
 		<p>
-			<label for="<?php echo $this->get_field_id( 'order_by' ); ?>"><?php _e( 'Order By:',        'bbp-style-pack' ); ?></label>
-			<select name="<?php echo $this->get_field_name( 'order_by' ); ?>" id="<?php echo $this->get_field_name( 'order_by' ); ?>">
+			<label for="<?php echo esc_html($this->get_field_id( 'order_by' )); ?>"><?php esc_html_e( 'Order By:',        'bbp-style-pack' ); ?></label>
+			<select name="<?php echo esc_html($this->get_field_name( 'order_by' )); ?>" id="<?php echo esc_html($this->get_field_name( 'order_by' )); ?>">
 				<option <?php selected( $settings['order_by'], 'freshness' ); ?> value="freshness"><?php _e( 'Topics With Recent Replies', 'bbp-style-pack' ); ?></option>
 				<option <?php selected( $settings['order_by'], 'newness' );   ?> value="newness"><?php _e( 'Newest Topics',                'bbp-style-pack' ); ?></option>
 				<option <?php selected( $settings['order_by'], 'popular' );   ?> value="popular"><?php _e( 'Popular Topics',               'bbp-style-pack' ); ?></option>
@@ -491,7 +491,7 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 		echo '<div class="widget bsp-st-title-container">';
 		
 		if ( !empty( $settings['title'] ) ) {
-			echo '<span class="bsp-st-title">' . $args['before_title'] .  $settings['title'] . $args['after_title'] . '</span>' ;
+			echo '<span class="bsp-st-title">' . esc_html($args['before_title']) . esc_html( $settings['title']) . esc_html($args['after_title']) . '</span>' ;
 		} 
 		// Validate topic_id
 		$topic_id = bbp_get_topic_id();
@@ -522,49 +522,49 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 		//then stop list style bullet points form showing if we are showing icons
 		$list_style = (!empty ($settings['show_icons']) ? 'hide-list-style' : '' ) ;
 		
-		echo '<ul class="bsp-st-info-list '.$list_style.'">';
+		echo '<ul class="bsp-st-info-list '.esc_html($list_style).'">';
 		?>
-		<li class="topic-forum <?php echo $show_iconf ; ?> ">
+		<li class="topic-forum <?php echo esc_html($show_iconf) ; ?> ">
 		<?php
 			/* translators: %s: forum title */
-			echo $settings['in'];
+			echo esc_html($settings['in']);
 			printf( '<a href="%s">%s</a>',
 					esc_url( bbp_get_forum_permalink( bbp_get_topic_forum_id() ) ),
-					bbp_get_topic_forum_title()
+					esc_html(bbp_get_topic_forum_title())
 				) ;
 			
 		?></li>
 		<?php if ( !empty( $reply_count ) ) : ?>
-			<li class="reply-count <?php echo $show_iconr ; ?> ">
-		<?php echo $reply_count; ?></li>
+			<li class="reply-count <?php echo esc_html($show_iconr) ; ?> ">
+		<?php echo esc_html($reply_count); ?></li>
 		<?php endif; ?>
 		
 		<?php if ( !empty( $voice_count ) ) : ?>
-			<li class="voice-count <?php echo $show_iconv ; ?> ">
+			<li class="voice-count <?php echo esc_html($show_iconv) ; ?> ">
 			
-		<?php echo $voice_count; ?></li>
+		<?php echo esc_html($voice_count); ?></li>
 		<?php endif; ?>
 		
 		<?php if ( !empty( $last_reply  ) ) : ?>
-			<li class="topic-freshness-author <?php echo $show_iconlr ; ?> ">
+			<li class="topic-freshness-author <?php echo esc_html($show_iconlr) ; ?> ">
 			<?php
-				echo $settings['last_reply'];
-				echo bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' ) );
+				echo esc_html($settings['last_reply']);
+				echo esc_url(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' )) );
 			?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $time_since  ) ) : ?>
-			<li class="topic-freshness-time <?php echo $show_iconla ; ?> ">
+			<li class="topic-freshness-time <?php echo esc_html($show_iconla) ; ?> ">
 			<?php
-				echo $settings['last_activity'];
-				echo $time_since ;
+				echo esc_html($settings['last_activity']);
+				echo esc_html($time_since) ;
 			?></li>
 		<?php endif; ?>
 		
 		<?php if ( is_user_logged_in() ) : ?>
 			<?php $_topic_id = bbp_is_reply_edit() ? bbp_get_reply_topic_id() : $topic_id; ?>
 			
-			<li class="topic-subscribe <?php echo $show_iconfa ; ?>"><?php bbp_topic_subscription_link( array( 'before' => '', 'topic_id' => $_topic_id ) ); ?></li>
-			<li class="topic-favorite <?php echo $show_iconsu ; ?>"><?php bbp_topic_favorite_link( array( 'topic_id' => $_topic_id ) ); ?></li>
+			<li class="topic-subscribe <?php echo esc_html($show_iconfa) ; ?>"><?php bbp_topic_subscription_link( array( 'before' => '', 'topic_id' => $_topic_id ) ); ?></li>
+			<li class="topic-favorite <?php echo esc_html($show_iconsu) ; ?>"><?php bbp_topic_favorite_link( array( 'topic_id' => $_topic_id ) ); ?></li>
 			
 		<?php endif;
 		echo '</ul>' ; //end of '<ul class="bsp-st-info-list">'; 
@@ -590,16 +590,16 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 
 		// Get widget settings
 		$settings = $this->parse_settings( $instance ); ?>
-		<p> <?php _e('Note : This widget will only show on single topic pages' , 'bbp-style-pack' ) ; ?> </p>
-		<p><label for="<?php echo $this->get_field_id( 'title'     ); ?>"><?php _e( 'Title:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'title'     ); ?>" name="<?php echo $this->get_field_name( 'title'     ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'show_icons' ); ?>"><?php _e( 'Show Icons:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_icons' ); ?>" name="<?php echo $this->get_field_name( 'show_icons' ); ?>" <?php checked( true, $settings['show_icons'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'in'     ); ?>"><?php _e( 'In:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'in'     ); ?>" name="<?php echo $this->get_field_name( 'in'     ); ?>" type="text" value="<?php echo esc_attr( $settings['in']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'reply'     ); ?>"><?php _e( 'Reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'reply'     ); ?>" name="<?php echo $this->get_field_name( 'reply'     ); ?>" type="text" value="<?php echo esc_attr( $settings['reply']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'replies'     ); ?>"><?php _e( 'Replies:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'replies'     ); ?>" name="<?php echo $this->get_field_name( 'replies'     ); ?>" type="text" value="<?php echo esc_attr( $settings['replies']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'participant'     ); ?>"><?php _e( 'Participant:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'participant'     ); ?>" name="<?php echo $this->get_field_name( 'participant'     ); ?>" type="text" value="<?php echo esc_attr( $settings['participant']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'participants'     ); ?>"><?php _e( 'Participants:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'participants'     ); ?>" name="<?php echo $this->get_field_name( 'participants'     ); ?>" type="text" value="<?php echo esc_attr( $settings['participants']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'last_reply'     ); ?>"><?php _e( 'Last reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'last_reply'     ); ?>" name="<?php echo $this->get_field_name( 'last_reply'     ); ?>" type="text" value="<?php echo esc_attr( $settings['last_reply']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'last_activity'     ); ?>"><?php _e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'last_activity'     ); ?>" name="<?php echo $this->get_field_name( 'last_activity'     ); ?>" type="text" value="<?php echo esc_attr( $settings['last_activity']     ); ?>" /></label></p>
+		<p> <?php esc_html_e('Note : This widget will only show on single topic pages' , 'bbp-style-pack' ) ; ?> </p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'title'     )); ?>"><?php esc_html_e( 'Title:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'title'   )); ?>" name="<?php echo esc_html($this->get_field_name( 'title'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_icons') ); ?>"><?php esc_html_e( 'Show Icons:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_icons') ); ?>" name="<?php echo esc_html($this->get_field_name( 'show_icons' )); ?>" <?php checked( true, $settings['show_icons'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'in'    ) ); ?>"><?php esc_html_e( 'In:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'in'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'in'    ) ); ?>" type="text" value="<?php echo esc_attr( $settings['in']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'reply'    ) ); ?>"><?php esc_html_e( 'Reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'reply'    ) ); ?>" name="<?php echo esc_html($this->get_field_name( 'reply'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['reply']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'replies'   )  ); ?>"><?php esc_html_e( 'Replies:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'replies'    ) ); ?>" name="<?php echo esc_html($this->get_field_name( 'replies'    ) ); ?>" type="text" value="<?php echo esc_attr( $settings['replies']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'participant'    ) ); ?>"><?php esc_html_e( 'Participant:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'participant'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'participant'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['participant']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'participants'   )  ); ?>"><?php esc_html_e( 'Participants:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'participants'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'participants'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['participants']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'last_reply'   )  ); ?>"><?php esc_html_e( 'Last reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_reply'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_reply'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['last_reply']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>"><?php esc_html_e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_activity'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['last_activity']     ); ?>" /></label></p>
 		<?php
 	}
 	
@@ -702,33 +702,33 @@ class bsp_Single_Forum_Widget extends WP_Widget {
 		$show_iconla = (!empty ($settings['show_icons']) ? 'show-iconla' : '' ) ;
 
 		if ( bbp_get_forum_parent_id() ) : ?>
-			<li class="topic-parent <?php echo $show_iconf ; ?> ">
-			<?php echo $settings['in'];
+			<li class="topic-parent <?php echo esc_html($show_iconf) ; ?> ">
+			<?php echo esc_html($settings['in']);
 				printf( '<a href="%s">%s</a>',
 						esc_url( bbp_get_forum_permalink( bbp_get_forum_parent_id() ) ),
-						bbp_get_forum_title( bbp_get_forum_parent_id() )) ;
+						esc_html(bbp_get_forum_title( bbp_get_forum_parent_id() ))) ;
 					?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $topic_count ) ) : ?>
-			<li class="topic-count <?php echo $show_icont ; ?> ">
-			<?php echo $topic_count;  ?></li>
+			<li class="topic-count <?php echo esc_html($show_icont) ; ?> ">
+			<?php echo esc_html($topic_count);  ?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $reply_count ) ) : ?>
-		<li class="reply-count <?php echo $show_iconr ; ?> ">
-		<?php echo $reply_count; ?></li>
+		<li class="reply-count <?php echo esc_html($show_iconr) ; ?> ">
+		<?php echo esc_html($reply_count); ?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $last_active  ) ) : ?>
-			<li class="topic-freshness-author <?php echo $show_iconlr ; ?> ">
+			<li class="topic-freshness-author <?php echo esc_html($show_iconlr) ; ?> ">
 			<?php
-				echo $settings['last_reply'];
-				echo bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_active ) ) ;
+				echo esc_html($settings['last_reply']);
+				echo esc_url(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_active )) ) ;
 			?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $time_since  ) ) : ?>
-		<li class="topic-freshness-time <?php echo $show_iconla ; ?> ">
+		<li class="topic-freshness-time <?php echo esc_html($show_iconla) ; ?> ">
 			<?php
-				echo $settings['last_activity'];
-				echo $time_since ;
+				echo esc_html($settings['last_activity']);
+				echo esc_html($time_since) ;
 			?></li>
 			
 		
@@ -764,15 +764,15 @@ class bsp_Single_Forum_Widget extends WP_Widget {
 		// Get widget settings
 		$settings = $this->parse_settings( $instance ); ?>
 		<p> <?php _e('Note : This widget will only show on single forum pages' , 'bbp-style-pack' ) ; ?> </p>
-		<p><label for="<?php echo $this->get_field_id( 'title'     ); ?>"><?php _e( 'Title:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'title'     ); ?>" name="<?php echo $this->get_field_name( 'title'     ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'show_icons' ); ?>"><?php _e( 'Show Icons:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo $this->get_field_id( 'show_icons' ); ?>" name="<?php echo $this->get_field_name( 'show_icons' ); ?>" <?php checked( true, $settings['show_icons'] ); ?> value="1" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'in'     ); ?>"><?php _e( 'In:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'in'     ); ?>" name="<?php echo $this->get_field_name( 'in'     ); ?>" type="text" value="<?php echo esc_attr( $settings['in']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'topic'     ); ?>"><?php _e( 'Topic:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'topic'     ); ?>" name="<?php echo $this->get_field_name( 'topic'     ); ?>" type="text" value="<?php echo esc_attr( $settings['topic']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'topics'     ); ?>"><?php _e( 'Topics:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'topics'     ); ?>" name="<?php echo $this->get_field_name( 'topics'     ); ?>" type="text" value="<?php echo esc_attr( $settings['topics']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'reply'     ); ?>"><?php _e( 'Reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'reply'     ); ?>" name="<?php echo $this->get_field_name( 'reply'     ); ?>" type="text" value="<?php echo esc_attr( $settings['reply']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'replies'     ); ?>"><?php _e( 'Replies:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'replies'     ); ?>" name="<?php echo $this->get_field_name( 'replies'     ); ?>" type="text" value="<?php echo esc_attr( $settings['replies']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'last_reply'     ); ?>"><?php _e( 'Last reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'last_reply'     ); ?>" name="<?php echo $this->get_field_name( 'last_reply'     ); ?>" type="text" value="<?php echo esc_attr( $settings['last_reply']     ); ?>" /></label></p>
-		<p><label for="<?php echo $this->get_field_id( 'last_activity'     ); ?>"><?php _e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'last_activity'     ); ?>" name="<?php echo $this->get_field_name( 'last_activity'     ); ?>" type="text" value="<?php echo esc_attr( $settings['last_activity']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'title'  )   ); ?>"><?php esc_html_e( 'Title:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'title'    ) ); ?>" name="<?php echo esc_html($this->get_field_name( 'title'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['title']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'show_icons') ); ?>"><?php esc_html_e( 'Show Icons:',    'bbp-style-pack' ); ?> <input type="checkbox" id="<?php echo esc_html($this->get_field_id( 'show_icons') ); ?>" name="<?php echo esc_html($this->get_field_name( 'show_icons') ); ?>" <?php checked( true, $settings['show_icons'] ); ?> value="1" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'in'    ) ); ?>"><?php esc_html_e( 'In:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'in'    ) ); ?>" name="<?php echo esc_html($this->get_field_name( 'in' )    ); ?>" type="text" value="<?php echo esc_attr( $settings['in']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'topic'    ) ); ?>"><?php esc_html_e( 'Topic:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'topic'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'topic'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['topic']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'topics'    ) ); ?>"><?php esc_html_e( 'Topics:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'topics'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'topics'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['topics']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'reply'  )   ); ?>"><?php esc_html_e( 'Reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'reply'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'reply'    ) ); ?>" type="text" value="<?php echo esc_attr( $settings['reply']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'replies'  )   ); ?>"><?php esc_html_e( 'Replies:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'replies'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'replies'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['replies']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'last_reply'    ) ); ?>"><?php esc_html_e( 'Last reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_reply'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_reply'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['last_reply']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>"><?php esc_html_e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_activity' )    ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_activity' )    ); ?>" type="text" value="<?php echo esc_attr( $settings['last_activity']     ); ?>" /></label></p>
 		<?php
 	}
 	
@@ -854,10 +854,10 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 			return;
 		}
 		echo '<div class="widget bsp-sf-title-container">';
-		echo $args['before_widget'];
+		echo esc_html($args['before_widget']);
 
 		if ( ! empty( $settings['title'] ) ) {
-			echo $args['before_title'] . $settings['title'] . $args['after_title'];
+			echo esc_html($args['before_title']) . esc_html($settings['title']) . esc_html($args['after_title']);
 		} ?>
 		<?php
 		/*
@@ -871,10 +871,10 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		
 		<tr>
 			<td class="bbp-forum-info bsp-forum-info">
-			<?php _e( 'Forum', 'bbpress' ); ?>
+			<?php esc_html_e( 'Forum', 'bbpress' ); ?>
 			</td>
 			<td class="bsp-forum-topic-count bsp-forum-info">
-			<?php _e( 'Posts', 'bbpress' ); ?>
+			<?php esc_html_e( 'Posts', 'bbpress' ); ?>
 			</td>
 		</tr>
 			
@@ -891,10 +891,10 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		
 			<tr>
 			<td>
-			<a class="bbp-forum-title" href="<?php bbp_forum_permalink($widget_query->post->ID ); ?>" title="<?php bbp_forum_title( $widget_query->post->ID ); ?>"><?php bbp_forum_title( $widget_query->post->ID ); ?></a>
+			<a class="bbp-forum-title" href="<?php esc_html(bbp_forum_permalink($widget_query->post->ID) ); ?>" title="<?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?>"><?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?></a>
 			</td>
 			<td class="bsp-forum-topic-count">
-			<?php bbp_forum_post_count($widget_query->post->ID); ?>
+			<?php esc_html(bbp_forum_post_count($widget_query->post->ID)); ?>
 			</td>
 			</tr>
 			
@@ -904,7 +904,7 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		<br/>
 
 	
-		<?php echo $args['after_widget']; ?>
+		<?php echo esc_html($args['after_widget']); ?>
 		
 		</div>
 		<?php // Reset the $post global
@@ -945,14 +945,14 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		$settings = $this->parse_settings( $instance ); ?>
 
 		<p>
-			<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php esc_html_e( 'Title:', 'bbpress' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo esc_attr( $settings['title'] ); ?>" />
+			<label for="<?php echo esc_html($this->get_field_id( 'title' )); ?>"><?php esc_html_e( 'Title:', 'bbpress' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'title') ); ?>" name="<?php echo esc_html($this->get_field_name( 'title' )); ?>" type="text" value="<?php echo esc_html(esc_attr( $settings['title'] )); ?>" />
 			</label>
 		</p>
 
 		<p>
-			<label for="<?php echo $this->get_field_id( 'parent_forum' ); ?>"><?php esc_html_e( 'Parent Forum ID:', 'bbpress' ); ?>
-				<input class="widefat" id="<?php echo $this->get_field_id( 'parent_forum' ); ?>" name="<?php echo $this->get_field_name( 'parent_forum' ); ?>" type="text" value="<?php echo esc_attr( $settings['parent_forum'] ); ?>" />
+			<label for="<?php echo esc_html($this->get_field_id( 'parent_forum' )); ?>"><?php esc_html_e( 'Parent Forum ID:', 'bbpress' ); ?>
+				<input class="widefat" id="<?php echo esc_html($this->get_field_id( 'parent_forum' )); ?>" name="<?php echo esc_html($this->get_field_name( 'parent_forum' )); ?>" type="text" value="<?php echo esc_attr( $settings['parent_forum'] ); ?>" />
 			</label>
 
 			<br />

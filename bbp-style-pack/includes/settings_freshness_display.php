@@ -300,14 +300,14 @@ function bsp_style_settings_freshness () {
 							echo " checked='checked'";
 							$custom = false;
 						}
-					echo ' /><span class="date-time-text format-i18n">' . date_i18n( $format ) . '</span><code>' . esc_html( $format ) . "</code></label><br />\n";
+					echo ' /><span class="date-time-text format-i18n">' . esc_html(date_i18n( $format )) . '</span><code>' . esc_html($format ) . "</code></label><br />\n";
 				}
 				
 				echo '<label><input type="radio" name="bsp_style_settings_freshness[bsp_date_format]" id="date_format_custom_radio" value="custom"';
 				if ($custom == true) echo " checked='checked'";
-					echo '/> <span class="date-time-text date-time-custom-text">' . __( 'Custom:', 'bbp-style-pack'  ) . '<span class="screen-reader-text"> ' . __( 'enter a custom date format in the following field', 'bbp-style-pack'  ) . '</span></label>' .
-					'<label for="date_format_custom" class="screen-reader-text">' . __( 'Custom date format:', 'bbp-style-pack'  ) . '</label>' .
-					'<input type="text" name="bsp_style_settings_freshness[bsp_date_format_custom]" id="date_format_custom" value="' . $date . '" class="medium-text" /></span>' .
+					echo '/> <span class="date-time-text date-time-custom-text">' . esc_html__( 'Custom:', 'bbp-style-pack'  ) . '<span class="screen-reader-text"> ' . __( 'enter a custom date format in the following field', 'bbp-style-pack'  ) . '</span></label>' .
+					'<label for="date_format_custom" class="screen-reader-text">' . esc_html__( 'Custom date format:', 'bbp-style-pack'  ) . '</label>' .
+					'<input type="text" name="bsp_style_settings_freshness[bsp_date_format_custom]" id="date_format_custom" value="' . esc_html($date) . '" class="medium-text" /></span>' .
 					"<span class='spinner'></span>\n";
 				?>
 			</fieldset>
@@ -349,22 +349,22 @@ function bsp_style_settings_freshness () {
 				}
 
 				foreach ( $time_formats as $format ) {
-					echo "\t<label><input type='radio' name=".$name." value='" . esc_attr( $format ) . "'";
+					echo "\t<label><input type='radio' name=".esc_html($name)." value='" . esc_attr( $format ) . "'";
 						if ( $time === $format ) { // checked() uses "==" rather than "==="
 							echo " checked='checked'";
 							$custom = false;
 						}
-					echo ' /><span class="date-time-text format-i18n">' . date_i18n( $format ) . '</span><code>' . esc_html( $format ) . "</code></label><br />\n";
+					echo ' /><span class="date-time-text format-i18n">' . esc_html(date_i18n( $format )) . '</span><code>' . esc_html( $format ) . "</code></label><br />\n";
 				}
 
 				echo '<label><input type="radio" name="bsp_style_settings_freshness[bsp_time_format]" id="time_format_custom_radio" value="custom"';
 				if ($custom == true) echo " checked='checked'";
-				echo '/> <span class="date-time-text date-time-custom-text">' . __( 'Custom:', 'bbp-style-pack'  ) . '<span class="screen-reader-text"> ' . __( 'enter a custom time format in the following field', 'bbp-style-pack'  ) . '</span></label>' .
-				'<label for="time_format_custom" class="screen-reader-text">' . __( 'Custom time format:', 'bbp-style-pack'  ) . '</label>' .
-				'<input type="text" name="bsp_style_settings_freshness[bsp_time_format_custom]" value="' . $time . '" class="medium-text" /></span>' .
+				echo '/> <span class="date-time-text date-time-custom-text">' . esc_html__( 'Custom:', 'bbp-style-pack'  ) . '<span class="screen-reader-text"> ' . __( 'enter a custom time format in the following field', 'bbp-style-pack'  ) . '</span></label>' .
+				'<label for="time_format_custom" class="screen-reader-text">' . esc_html__( 'Custom time format:', 'bbp-style-pack'  ) . '</label>' .
+				'<input type="text" name="bsp_style_settings_freshness[bsp_time_format_custom]" value="' . esc_html($time) . '" class="medium-text" /></span>' .
 				"<span class='spinner'></span>\n";
 
-				echo "\t<p class='date-time-doc'>" . __('<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">', 'bbp-style-pack' );
+				echo "\t<p class='date-time-doc'>" . esc_html__('<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">', 'bbp-style-pack' );
 				esc_html_e('Documentation on date and time formatting', 'bbp-style-pack');
 				echo '</a>.'.'</p>';
 				?>

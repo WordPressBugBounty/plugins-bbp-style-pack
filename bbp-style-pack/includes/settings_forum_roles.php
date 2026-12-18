@@ -59,17 +59,17 @@ function bsp_roles() {
 		<tr>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
 				esc_html_e ('Click to hide roles' , 'bbp-style-pack' ) ;?>
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display before user display name' , 'bbp-style-pack' ) ;?>
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display after user display name' , 'bbp-style-pack' ) ;?>
 			</td>
 			
@@ -114,12 +114,12 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display centered' , 'bbp-style-pack' ) ;?>
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display left' , 'bbp-style-pack' ) ;?>
 			</td>
 			
@@ -159,7 +159,7 @@ function bsp_roles() {
 			
 			?>
 			<td style="width : 200px">
-				<?php echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ; ?>
+				<?php echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ; ?>
 				<?php esc_html_e('Remove Line','bbp-style-pack'); ?>
 				<p>
 				<?php esc_html_e ('By default bbpress puts a line between the display name and the role. You can opt to remove this selecting', 'bbp-style-pack' ) ; ?>
@@ -239,7 +239,7 @@ function bsp_roles() {
 			?>	
 		<tr>
 			<th style="text-align:left ; vertical-align:top">
-				<?php echo $display ; ?>
+				<?php echo esc_html($display) ; ?>
 			</th>
 		<?php
 		$item0="bsp_roles[".$name.$area0."]" ;
@@ -290,7 +290,7 @@ function bsp_roles() {
 		
 		<tr>
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="5" class="code"  ' . checked( 5,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="5" class="code"  ' . checked( 5,$value0, false ) . ' />' ;
 				esc_html_e ('Click to hide role' , 'bbp-style-pack' ) ;?>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<br/>
@@ -303,7 +303,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display image' , 'bbp-style-pack' ) ;?>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<br/>
@@ -316,7 +316,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name' , 'bbp-style-pack' ) ;?>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<br/>
@@ -329,7 +329,7 @@ function bsp_roles() {
 			</td>
 	
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name on top of image' , 'bbp-style-pack' ) ;?>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<br/>
@@ -342,7 +342,7 @@ function bsp_roles() {
 			</td>
 	
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name below image' , 'bbp-style-pack' ) ;?>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<br/>
@@ -366,7 +366,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item2.'" class="large-text" name="'.$item2.'" type="text" value="'.esc_html( $value2 ).'">' ; ?>
+				<?php echo '<input id="'.esc_html($item2).'" class="large-text" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'">' ; ?>
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<label class="description"><?php esc_html_e( 'Enter the FULL url of the image to use', 'bbp-style-pack' ); ?>
@@ -378,7 +378,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item3.'" class="large-text" name="'.$item3.'" type="text" value="'.esc_html( $value3 ).'">' ; ?> 
+				<?php echo '<input id="'.esc_html($item3).'" class="large-text" name="'.esc_html($item3).'" type="text" value="'.esc_html( $value3 ).'">' ; ?> 
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<label class="description">
@@ -393,7 +393,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item4.'" class="large-text" name="'.$item4.'" type="text" value="'.esc_html( $value4 ).'">' ; ?>
+				<?php echo '<input id="'.esc_html($item4).'" class="large-text" name="'.esc_html($item4).'" type="text" value="'.esc_html( $value4 ).'">' ; ?>
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 				<label class="description"><?php esc_html_e( 'Image width if required eg 50px etc.', 'bbp-style-pack' ); ?></label>
@@ -417,7 +417,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item5.'" class="bsp-color-picker" name="'.$item5.'" type="text" value="'.esc_html( $value5 ).'">' ; ?>
+				<?php echo '<input id="'.esc_html($item5).'" class="bsp-color-picker" name="'.esc_html($item5).'" type="text" value="'.esc_html( $value5 ).'">' ; ?>
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 					
@@ -433,7 +433,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item6.'" class="large-text" name="'.$item6.'" type="text" value="'.esc_html( $value6 ).'">' ; ?> 
+				<?php echo '<input id="'.esc_html($item6).'" class="large-text" name="'.esc_html($item6).'" type="text" value="'.esc_html( $value6 ).'">' ; ?> 
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 					<label class="description">
@@ -448,7 +448,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item7.'" class="large-text" name="'.$item7.'" type="text" value="'.esc_html( $value7 ).'">' ; ?> 
+				<?php echo '<input id="'.esc_html($item7).'" class="large-text" name="'.esc_html($item7).'" type="text" value="'.esc_html( $value7 ).'">' ; ?> 
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 					<label class="description">
@@ -462,7 +462,7 @@ function bsp_roles() {
 				<?php } ?>
 			</td>
 			<td style="vertical-align:top">
-				<select name="<?php echo $item9 ; ?>">
+				<select name="<?php echo esc_html($item9) ; ?>">
 					<?php echo '<option value="'.esc_html( $value9).'">'.esc_html( $value9 ) ; ?> 
 					<option value="Normal">Normal</option>
 					<option value="Italic">Italic</option>
@@ -484,7 +484,7 @@ function bsp_roles() {
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input id="'.$item8.'" class="bsp-color-picker" name="'.$item8.'" type="text" value="'.esc_html( $value8 ).'">' ; ?>
+				<?php echo '<input id="'.esc_html($item8).'" class="bsp-color-picker" name="'.esc_html($item8).'" type="text" value="'.esc_html( $value8 ).'">' ; ?>
 				<br/>
 				<?php if ($name == 'bbp_keymaster') { ?>
 					<label class="description">
@@ -520,7 +520,7 @@ function bsp_roles() {
 		?>	
 		<tr>
 			<th style="text-align:left ; vertical-align:top">
-				<?php echo $display ; ?>
+				<?php echo esc_html($display) ; ?>
 			</th>
 			<td colspan = 3>
 				<?php esc_html_e ('Displays this label if the reply is from the original topic author' , 'bbp-style-pack' ) ;?>	
@@ -571,30 +571,30 @@ function bsp_roles() {
 		
 		<tr>
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />' ;
 				esc_html_e ('Click to hide role' , 'bbp-style-pack' ) ;?>
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display image' , 'bbp-style-pack' ) ;?>
 				
 			</td>
 			
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name' , 'bbp-style-pack' ) ;?>
 				
 			</td>
 	
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name on top of image' , 'bbp-style-pack' ) ;?>
 				
 			</td>
 	
 			<td style="vertical-align:top">
-				<?php echo '<input name="'.esc_html($item0).'" id="'.$value0.'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />' ;
+				<?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($value0).'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />' ;
 				esc_html_e ('Click to display name below image' , 'bbp-style-pack' ) ;?>
 				
 			</td>
@@ -675,7 +675,7 @@ function bsp_roles() {
 				
 			</td>
 			<td style="vertical-align:top">
-			<select name="<?php echo $item9 ; ?>">
+			<select name="<?php echo esc_html($item9) ; ?>">
 				<?php echo '<option value="'.esc_html( $value9).'">'.esc_html( $value9 ) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>

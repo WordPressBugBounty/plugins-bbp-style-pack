@@ -6,8 +6,8 @@ defined( 'ABSPATH' ) || exit;
 
 function bsp_style_settings_import() {
         echo '<div class="wrap">';
-                echo '<h2>' . __( 'Import BBP Style Pack Settings', 'bbp-style-pack' ) . '</h2>';
-                echo '<h2>' . __( 'Warning - the uploaded file will overwrite your current Style Pack settings', 'bbp-style-pack' ) . '</h2>';
+                echo '<h2>' . esc_html__( 'Import BBP Style Pack Settings', 'bbp-style-pack' ) . '</h2>';
+                echo '<h2>' . esc_html__( 'Warning - the uploaded file will overwrite your current Style Pack settings', 'bbp-style-pack' ) . '</h2>';
 
                 if ( empty( $_GET['step'] ) ) {
                         $_GET['step'] = 0;
@@ -16,8 +16,8 @@ function bsp_style_settings_import() {
                 switch ( absint( filter_var( $_GET['step'], FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH ) ) ) {
                         case 0:
                                 echo '<div class="narrow">';
-                                echo '<p>'.__( 'If you have exported settings to a file using the \'Export plugin settings\' tab, you can import that file here.', 'bbp-style-pack' ).'</p>';
-                                echo '<p>'.__( 'Choose a JSON (.json) file to upload, then click Upload file and import.', 'bbp-style-pack' ).'</p>';
+                                echo '<p>'.esc_html__( 'If you have exported settings to a file using the \'Export plugin settings\' tab, you can import that file here.', 'bbp-style-pack' ).'</p>';
+                                echo '<p>'.esc_html__( 'Choose a JSON (.json) file to upload, then click Upload file and import.', 'bbp-style-pack' ).'</p>';
                                 wp_import_upload_form( 'admin.php?import=bsp-import&amp;step=1' );
                                 echo '</div>';
                                 break;
@@ -25,7 +25,7 @@ function bsp_style_settings_import() {
                                 if ( bsp_handle_upload() ) {
                                         //pre_import();
                                 } else {
-                                        echo '<p><a href="' . esc_url( admin_url( '/options-general.php?page=bbp-style-pack' ) ) . '">' . __( 'Return to BBP Style Pack settings', 'bbp-style-pack' ) . '</a></p>';
+                                        echo '<p><a href="' . esc_url( admin_url( '/options-general.php?page=bbp-style-pack' ) ) . '">' . esc_html__( 'Return to BBP Style Pack settings', 'bbp-style-pack' ) . '</a></p>';
                                 }
                                 break;
                         case 2:
@@ -89,9 +89,9 @@ function bsp_handle_upload() {
 }
 	
 function bsp_error_message( $message, $details = '' ) {
-        echo '<div class="error"><p><strong>' . $message . '</strong>';
+        echo '<div class="error"><p><strong>' . esc_html($message) . '</strong>';
         if ( ! empty( $details ) ) {
-                echo '<br />' . $details;
+                echo '<br />' . esc_html($details);
         }
         echo '</p></div>';
         return false;
@@ -156,7 +156,7 @@ function bsp_import( $import_data ) {
                 if ( in_array( 'quote', $generate ) ) generate_quote_style_css();
                 if ( in_array( 'style', $generate ) || in_array( 'delete', $generate ) || in_array( 'quote', $generate ) ) bsp_clear_cache();
                 
-                echo '<p>' . __( 'All done !', 'bbp-style-pack' ).'</p>';
+                echo '<p>' . esc_html__( 'All done !', 'bbp-style-pack' ).'</p>';
         }
 }
 

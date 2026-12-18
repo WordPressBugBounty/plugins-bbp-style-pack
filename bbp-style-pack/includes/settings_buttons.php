@@ -198,7 +198,7 @@ function bsp_style_settings_buttons() {
                                         <?php
                                         $item = 'bsp_style_settings_buttons[button_type]';
                                         $item1 = (!empty($bsp_style_settings_buttons['button_type']) ? $bsp_style_settings_buttons['button_type'] : 1); 
-                                        echo '<input name="'.$item.'" id="'.$item.'" type="radio" value="1" class="code"  ' . checked( 1, $item1, false ) . ' />';
+                                        echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="1" class="code"  ' . checked( 1, $item1, false ) . ' />';
                                         esc_html_e('Use style below' , 'bbp-style-pack' );
                                         ?>
                                         <br>
@@ -208,7 +208,7 @@ function bsp_style_settings_buttons() {
                                 </td>
                                 <td style="vertical-align:top;">
                                         <?php
-                                        echo '<input name="'.$item.'" id="'.$item.'" type="radio" value="2" class="code"  ' . checked( 2, $item1, false ) . ' />';
+                                        echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="2" class="code"  ' . checked( 2, $item1, false ) . ' />';
                                         esc_html_e('Use Class' , 'bbp-style-pack' );
                                         ?>
                                         <br>
@@ -261,10 +261,10 @@ function bsp_style_settings_buttons() {
 
                         <tr>
                                 <td>
-                                        <?php echo $name1; ?>
+                                        <?php echo esc_html($name1); ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item1.'" class="large-text" name="'.$item1.'" type="text" value="'.esc_html( $value1 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'Default 10px - see help for further info', 'bbp-style-pack' ); ?>
                                         </label>
@@ -273,10 +273,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td>
-                                        <?php echo $name2; ?>
+                                        <?php echo esc_html($name2); ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item2.'" class="bsp-color-picker" name="'.$item2.'" type="text" value="'.esc_html( $value2 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item2).'" class="bsp-color-picker" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'Click to set color - You can select from palette or enter hex value - see help for further info', 'bbp-style-pack'); ?>
                                         </label>
@@ -285,10 +285,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td>
-                                        <?php echo $name3; ?>
+                                        <?php echo esc_html($name3); ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item3.'" class="large-text" name="'.$item3.'" type="text" value="'.esc_html( $value3 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item3).'" class="large-text" name="'.esc_html($item3).'" type="text" value="'.esc_html( $value3 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'Default : Arial - Enter Font eg Arial - see help for further info ', 'bbp-style-pack' ); ?>
                                         </label>
@@ -297,10 +297,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td> 
-                                        <?php echo $name4; ?>
+                                        <?php echo esc_html($name4); ?>
                                 </td>
                                 <td>
-                                        <select name="<?php echo $item4; ?>">
+                                        <select name="<?php echo esc_html($item4); ?>">
                                                 <?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4); ?> 
                                                 <option value="Normal">Normal</option>
                                                 <option value="Italic">Italic</option>
@@ -311,10 +311,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td>
-                                        <?php echo $name5; ?>
+                                        <?php echo esc_html($name5) ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item5.'" class="bsp-color-picker" name="'.$item5.'" type="text" value="'.esc_html( $value5 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item5).'" class="bsp-color-picker" name="'.esc_html($item5).'" type="text" value="'.esc_html( $value5 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'Click to set color - You can select from palette or enter hex value - see help for further info', 'bbp-style-pack'); ?>
                                         </label>
@@ -323,10 +323,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td> 
-                                        <?php echo $name6; ?> 
+                                        <?php echo esc_html($name6); ?> 
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item6.'" class="bsp-color-picker" name="'.$item6.'" type="text" value="'.esc_html( $value6 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item6).'" class="bsp-color-picker" name="'.esc_html($item6).'" type="text" value="'.esc_html( $value6 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'Click to set color - You can select from palette or enter hex value - see help for further info', 'bbp-style-pack'); ?>
                                         </label>
@@ -340,10 +340,10 @@ function bsp_style_settings_buttons() {
                         </tr>
                         <tr>
                                 <td>
-                                        <?php echo $name7; ?>
+                                        <?php echo esc_html($name7); ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item7.'" class="large-text" name="'.$item7.'" type="text" value="'.esc_html( $value7 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item7).'" class="large-text" name="'.esc_html($item7).'" type="text" value="'.esc_html( $value7 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'If you have selected "Use Class" above,  then enter the class.', 'bbp-style-pack' ); ?>
                                         </label>
@@ -398,10 +398,10 @@ function bsp_style_settings_buttons() {
                                         <td style="vertical-align:top;">
                                                 <?php $item='bsp_style_settings_buttons[topic_order]'; ?>
                                                 <?php $value = (!empty($bsp_style_settings_buttons["topic_order"]) ? $bsp_style_settings_buttons["topic_order"] : ''); ?>
-                                                <?php echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
+                                                <?php echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
                                                 <label class="description">
                                                         <?php esc_html_e( 'Enter the order ie a number from 1 to', 'bbp-style-pack' ); ?>
-                                                        <?php echo $total_buttons; ?>
+                                                        <?php echo esc_html($total_buttons); ?>
                                                 </label>
                                                 </br>
                                         </td>
@@ -417,10 +417,10 @@ function bsp_style_settings_buttons() {
                                         <td style="vertical-align:top;">
                                                 <?php $item='bsp_style_settings_buttons[subscribe_order]'; ?>
                                                 <?php $value = (!empty($bsp_style_settings_buttons["subscribe_order"]) ? $bsp_style_settings_buttons["subscribe_order"] : ''); ?>
-                                                <?php echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
+                                                <?php echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
                                                 <label class="description">
                                                         <?php esc_html_e( 'Enter the order ie a number from 1 to', 'bbp-style-pack' ); ?>
-                                                        <?php echo $total_buttons; ?>
+                                                        <?php echo esc_html($total_buttons); ?>
                                                 </label>
                                                 </br>
                                         </td>
@@ -436,10 +436,10 @@ function bsp_style_settings_buttons() {
                                         <td style="vertical-align:top;">
                                                 <?php $item='bsp_style_settings_buttons[profile_order]'; ?>
                                                 <?php $value = (!empty($bsp_style_settings_buttons["profile_order"]) ? $bsp_style_settings_buttons["profile_order"] : ''); ?>
-                                                <?php echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
+                                                <?php echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
                                                 <label class="description">
                                                         <?php esc_html_e( 'Enter the order ie a number from 1 to', 'bbp-style-pack' ); ?>
-                                                        <?php echo $total_buttons; ?>
+                                                        <?php echo esc_html($total_buttons); ?>
                                                 </label>
                                                 </br>
                                         </td>
@@ -457,10 +457,10 @@ function bsp_style_settings_buttons() {
                                         <td style="vertical-align:top;">
                                                 <?php $item='bsp_style_settings_buttons[unread_order]'; ?>
                                                 <?php $value = (!empty($bsp_style_settings_buttons["unread_order"]) ? $bsp_style_settings_buttons["unread_order"] : ''); ?>
-                                                <?php echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
+                                                <?php echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $value ).'" /><br>'; ?> 
                                                 <label class="description">
                                                         <?php esc_html_e( 'Enter the order ie a number from 1 to', 'bbp-style-pack' ); ?>
-                                                        <?php echo $total_buttons; ?>
+                                                        <?php echo esc_html($total_buttons); ?>
                                                 </label>
                                                 </br>
                                         </td>
@@ -493,7 +493,7 @@ function bsp_style_settings_buttons() {
 		<?php
                         echo sprintf(
                                 /* translators: %s is a URL */
-                                __( 'So for instance if you go to %s you can create a button.  This will generate code for a class of \'btn\'.  Copy this code to the \'custom CSS\' tab of this plugin, then select \'Use Class\' above and put \'btn\' in the class box above. ', 'bbp-style-pack' ),
+                                esc_html__( 'So for instance if you go to %s you can create a button.  This will generate code for a class of \'btn\'.  Copy this code to the \'custom CSS\' tab of this plugin, then select \'Use Class\' above and put \'btn\' in the class box above. ', 'bbp-style-pack' ),
                                 '<a href="http://css3buttongenerator.com/" target="_blank">http://css3buttongenerator.com/</a>'
                         ); 
                 ?>

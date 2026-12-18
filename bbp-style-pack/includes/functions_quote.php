@@ -186,10 +186,10 @@ function bsp_function() {
 		while($i<=$total_items) {
                         //then work out which is active and output
                         if (!empty($order[$i])) {
-                                if ($order[$i] == 'preamble_order') echo $preamble;
-                                if ($order[$i] == 'date_order') echo $date;
-                                if ($order[$i] == 'author_order') echo $author;
-                                if ($order[$i] == 'conclusion_order') echo $conclusion;
+                                if ($order[$i] == 'preamble_order') echo esc_html($preamble);
+                                if ($order[$i] == 'date_order') echo esc_html($date);
+                                if ($order[$i] == 'author_order') echo esc_html($author);
+                                if ($order[$i] == 'conclusion_order') echo esc_html($conclusion);
                         }
                         $i++;
                         echo ' ';
@@ -197,7 +197,7 @@ function bsp_function() {
 		
 	//output
 	echo '</div>';
-	echo $content;
+	echo esc_html($content);
 	echo '</blockquote>';
 	echo '<br>'	;
         wp_die();

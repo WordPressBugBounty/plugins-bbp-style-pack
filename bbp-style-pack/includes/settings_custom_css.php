@@ -44,7 +44,7 @@ function bsp_css_settings() {
 				$item1="bsp_css[".$name."]" ;
 				$value1 = (!empty($bsp_css[$name]) ? $bsp_css[$name] : '');
 				echo '<textarea id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" rows="20" cols="40" >' ; 
-				echo $value1 ; ?> 
+				echo esc_html($value1) ; ?> 
 				</textarea>
 			</td>
 		</tr>

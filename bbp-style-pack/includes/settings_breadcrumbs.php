@@ -121,7 +121,7 @@ function bsp_breadcrumb_settings() {
 			
 			?>
 			<th>
-				<?php echo '1. '.$desc ; ?>
+				<?php echo '1. '.esc_html($desc) ; ?>
 			</th>
 			<td>
 				<?php esc_html_e('Disable Home breadcrumbs', 'bbp-style-pack'); ?> 
@@ -169,7 +169,7 @@ if (class_exists ('polylang')) {
 			
 			<td>
 				<?php 
-				echo $lang_name ;
+				echo esc_html($lang_name) ;
 				esc_html_e (' Text' , 'bbp-style-pack' ); ?> 
 			</td>
 			
@@ -185,7 +185,7 @@ if (class_exists ('polylang')) {
 			<td></td>
 			<td>
 				<?php 
-				echo $lang_name ;
+				echo esc_html($lang_name) ;
 				esc_html_e (' URL' , 'bbp-style-pack')  ; 
 				?>
 				
@@ -253,7 +253,7 @@ if (class_exists ('polylang')) {
 			<td>
 			</td>
 			<td>
-				<?php echo $name1 ; ?> 
+				<?php echo esc_html($name1) ; ?> 
 				<?php echo '<input id="'.esc_html($item1).'" class="small-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Default 12px - see help for further info', 'bbp-style-pack' ); ?>
@@ -268,7 +268,7 @@ if (class_exists ('polylang')) {
 			<td>
 			</td>
 			<td>
-				<?php echo $name2 ; ?> 
+				<?php echo esc_html($name2) ; ?> 
 				<?php echo '<input id="'.esc_html($item2).'" class="bsp-color-picker" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Default - as per links. Click to set color', 'bbp-style-pack') ; ?>
@@ -292,7 +292,7 @@ if (class_exists ('polylang')) {
 			$item1="bsp_breadcrumb[".$name.$area1."]" ;
 			?>
 			<th>
-				<?php echo '2. '.$desc ; ?>
+				<?php echo '2. '.esc_html($desc) ; ?>
 			</th>
 			
 			<td>
@@ -336,7 +336,7 @@ if (class_exists ('polylang')) {
 			
 			<td>
 				<?php 
-				echo $lang_name ;
+				echo esc_html($lang_name) ;
 				esc_html_e (' Root Text' , 'bbp-style-pack' ); ?> 
 			</td>
 			
@@ -383,7 +383,7 @@ if (class_exists ('polylang')) {
 			$item1="bsp_breadcrumb[".$name.$area1."]" ;
 			?>
 			<th>
-				<?php echo '3. '.$desc ?>
+				<?php echo '3. '.esc_html($desc) ?>
 			</th>
 			
 			<td>
@@ -423,7 +423,7 @@ if (class_exists ('polylang')) {
 			
 			<td>
 				<?php 
-				echo $lang_name ;
+				echo esc_html($lang_name) ;
 				esc_html_e (' Current Text' , 'bbp-style-pack' ); ?> 
 			</td>
 			
@@ -514,7 +514,7 @@ else {
 			<td>
 			</td>
 			<td>
-				<?php echo $name1 ; ?> 
+				<?php echo esc_html($name1) ; ?> 
 				<?php echo '<input id="'.esc_html($item1).'" class="small-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Default 12px - see help for further info', 'bbp-style-pack' ); ?>
@@ -529,7 +529,7 @@ else {
 			<td>
 			</td>
 			<td>
-				<?php echo $name2 ; ?> 
+				<?php echo esc_html($name2) ; ?> 
 				<?php echo '<input id="'.esc_html($item2).'" class="bsp-color-picker" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Default - as per links. Click to set color', 'bbp-style-pack') ; ?>
@@ -575,7 +575,7 @@ else {
 			$item1="bsp_breadcrumb[".$name.$area1."]" ;
 			?>
 			<th>
-				<?php echo '2. '.$desc ; ?>
+				<?php echo '2. '.esc_html($desc) ; ?>
 			</th>
 			
 			<td>
@@ -600,7 +600,7 @@ else {
 				<?php esc_html_e ('Text' , 'bbp-style-pack' ); ?> 
 			</td>
 			<td>
-				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.$value.'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html($value).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'You can change what the root breadcrumb says eg "The forums",  etc', 'bbp-style-pack' ); ?>
 				</label>
@@ -644,7 +644,7 @@ else {
 			$item1="bsp_breadcrumb[".$name.$area1."]" ;
 			?>
 			<th>
-				<?php echo '3. '.$desc ?>
+				<?php echo '3. '.esc_html($desc) ?>
 			</th>
 			
 			<td>
@@ -670,7 +670,7 @@ else {
 			</td>
 			
 			<td>
-				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.$value.'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html($value).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'You can change what the current breadcrumb says eg "you are here", but this will apply to all "current" entries', 'bbp-style-pack' ); ?>
 				</label>
@@ -692,7 +692,7 @@ else {
 			$item1="bsp_breadcrumb[".$area1."]" ;
 			?>
 			<th>
-				<?php echo '4. '.$desc ;?>
+				<?php echo '4. '.esc_html($desc) ;?>
 			</th>
 			
 			<td>
@@ -703,7 +703,7 @@ else {
 				<?php
 				$itema = (!empty($bsp_breadcrumb['repeat']) ? $bsp_breadcrumb['repeat'] : '');
 				echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code" ' . checked( 1,$itema, false ) . ' />' ;
-				echo $desc.'<br>' ;
+				echo esc_html($desc).'<br>' ;
 				esc_html_e('The breadcrumb will appear at the bottom of pages as well as the top', 'bbp-style-pack') ;
 				?>
 			</td>

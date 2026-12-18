@@ -62,7 +62,7 @@ function bsp_forum_display () {
 				$name = __('Forum List', 'bbp-style-pack') ;
 				$desc = __('Alter the list from horizontal to vertical', 'bbp-style-pack') ;
 				?>
-				<?php echo '1.<br>'.$name.'</p><i>'.$desc.' </i>' ?>
+				<?php echo '1.<br>'.esc_html($name).'</p><i>'.esc_html($desc).' </i>' ?>
 			</th>
 			
 			<td width="15%">
@@ -86,7 +86,7 @@ function bsp_forum_display () {
 		
 			<th width="10%">
 				<?php $name = __('Hide sub-forum counts','bbp-style-pack')  ; ?>
-				<?php echo '2.<br>'.$name ; ?>
+				<?php echo '2.<br>'.esc_html($name) ; ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -113,7 +113,7 @@ function bsp_forum_display () {
 				$desc = __('Stop subscribe resting against the breadcrumb', 'bbp-style-pack') ;
 				?>
 				<th width="10%">
-					<?php echo '3.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+					<?php echo '3.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 				</th>
 				<td width="16%">
 				<?php
@@ -139,7 +139,7 @@ function bsp_forum_display () {
 			$desc = __('Remove private prefix for forums and topics', 'bbp-style-pack') ;
 			?>
 			<th width="10%">
-				<?php echo '4.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '4.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -164,7 +164,7 @@ function bsp_forum_display () {
 			$desc = __('Adds a "Create New Topic" for individual forums', 'bbp-style-pack') ;
 			?>
 			<th width="10%">
-				<?php echo '5.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '5.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -193,10 +193,10 @@ function bsp_forum_display () {
 			<th>
 			</th>
 			<td>
-				<?php echo $name ; ?> 
+				<?php echo esc_html($name) ; ?> 
 			</td>
 			<td>
-				<?php echo '<input id="'.$item1.'" class="large-text" name="'.$item1.'" type="text" value="'.$value.'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html($value).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'By default this will be "Create New Topic".<p> Enter any alternate wording e.g. "Start new Topic", "Begin a debate" etc.', 'bbp-style-pack' ); ?>
 				</label>
@@ -211,7 +211,7 @@ function bsp_forum_display () {
 			?>
 			
 			<th width="10%">
-				<?php echo '6.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '6.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -239,7 +239,7 @@ function bsp_forum_display () {
 			?>
 			
 			<th width="10%">
-				<?php echo '7.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '7.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -266,7 +266,7 @@ function bsp_forum_display () {
 			?>
 			
 			<th width="10%">
-				<?php echo '8.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '8.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -294,7 +294,7 @@ function bsp_forum_display () {
 			?>
 			
 			<th width="10%">
-				<?php echo '9.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '9.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php
@@ -322,7 +322,7 @@ function bsp_forum_display () {
 			?>
 			
 			<th width="10%">
-				<?php echo '10.<br>'.$name.'</p><i>'.$desc.'</i>' ?>
+				<?php echo '10.<br>'.esc_html($name).'</p><i>'.esc_html($desc).'</i>' ?>
 			</th>
 			<td width="16%">
 				<?php

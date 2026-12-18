@@ -77,7 +77,7 @@ function bsp_style_settings_subscriptions_management () {
 		echo '<p>'; esc_html_e('Subscribe new users automatically to the below ticked forums:', 'bbp-style-pack'); echo  '<br>';
 		$all_forums = bsptoolkit_forum_structure();
 		foreach ($all_forums as $myforum) {
-			echo '<input type="checkbox" name="bsp_style_settings_sub_management['.$myforum['id'].']" value="'.$myforum['id'].'" ';
+			echo '<input type="checkbox" name="bsp_style_settings_sub_management['.esc_html($myforum['id']).']" value="'.esc_html($myforum['id']).'" ';
 			if (!empty( $bsp_style_settings_sub_management[$myforum['id']])) { echo 'checked'; }
 			echo '>' . esc_html($myforum['title']).'<br>';
 		}

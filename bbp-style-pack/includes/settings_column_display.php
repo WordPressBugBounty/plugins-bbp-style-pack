@@ -62,7 +62,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_name_width]" id="bsp_style_settings_column_display[forum_name_width]" class="small-text" type="text" value="'. $forum_name_width.'"/>% - '.__( 'default 55%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_name_width]" id="bsp_style_settings_column_display[forum_name_width]" class="small-text" type="text" value="'. esc_html($forum_name_width).'"/>% - '.esc_html__( 'default 55%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -70,7 +70,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_name_width_mobile]" id="bsp_style_settings_column_display[forum_name_width_mobile]" class="small-text" type="text" value="'. $forum_name_width_mobile.'"/>% - '.__( 'default 55%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_name_width_mobile]" id="bsp_style_settings_column_display[forum_name_width_mobile]" class="small-text" type="text" value="'. esc_html($forum_name_width_mobile).'"/>% - '.esc_html__( 'default 55%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -120,7 +120,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_topics_width]" id="bsp_style_settings_column_display[forum_topics_width]" class="small-text" type="text" value="'. $forum_topics_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_topics_width]" id="bsp_style_settings_column_display[forum_topics_width]" class="small-text" type="text" value="'. esc_html($forum_topics_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -128,7 +128,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_topics_width_mobile]" id="bsp_style_settings_column_display[forum_topics_width_mobile]" class="small-text" type="text" value="'. $forum_topics_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_topics_width_mobile]" id="bsp_style_settings_column_display[forum_topics_width_mobile]" class="small-text" type="text" value="'. esc_html($forum_topics_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -177,7 +177,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_posts_width]" id="bsp_style_settings_column_display[forum_posts_width]" class="small-text" type="text" value="'. $forum_posts_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_posts_width]" id="bsp_style_settings_column_display[forum_posts_width]" class="small-text" type="text" value="'. esc_html($forum_posts_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -185,7 +185,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_posts_width_mobile]" id="bsp_style_settings_column_display[forum_posts_width_mobile]" class="small-text" type="text" value="'. $forum_posts_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_posts_width_mobile]" id="bsp_style_settings_column_display[forum_posts_width_mobile]" class="small-text" type="text" value="'. esc_html($forum_posts_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -234,7 +234,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_freshness_width]" id="bsp_style_settings_column_display[forum_freshness_width]" class="small-text" type="text" value="'. $forum_freshness_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_freshness_width]" id="bsp_style_settings_column_display[forum_freshness_width]" class="small-text" type="text" value="'. esc_html($forum_freshness_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -242,7 +242,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[forum_freshness_width_mobile]" id="bsp_style_settings_column_display[forum_freshness_width_mobile]" class="small-text" type="text" value="'. $forum_freshness_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[forum_freshness_width_mobile]" id="bsp_style_settings_column_display[forum_freshness_width_mobile]" class="small-text" type="text" value="'. esc_html($forum_freshness_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -279,7 +279,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_name_width]" id="bsp_style_settings_column_display[topic_name_width]" class="small-text" type="text" value="'. $topic_name_width.'"/>% - '.__( 'default 55%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_name_width]" id="bsp_style_settings_column_display[topic_name_width]" class="small-text" type="text" value="'. esc_html($topic_name_width).'"/>% - '.esc_html__( 'default 55%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -287,7 +287,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_name_width_mobile]" id="bsp_style_settings_column_display[topic_name_width_mobile]" class="small-text" type="text" value="'. $topic_name_width_mobile.'"/>% - '.__( 'default 55%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_name_width_mobile]" id="bsp_style_settings_column_display[topic_name_width_mobile]" class="small-text" type="text" value="'. esc_html($topic_name_width_mobile).'"/>% - '.esc_html__( 'default 55%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -337,7 +337,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_topics_width]" id="bsp_style_settings_column_display[topic_topics_width]" class="small-text" type="text" value="'. $topic_topics_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_topics_width]" id="bsp_style_settings_column_display[topic_topics_width]" class="small-text" type="text" value="'. esc_html($topic_topics_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -345,7 +345,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_topics_width_mobile]" id="bsp_style_settings_column_display[topic_topics_width_mobile]" class="small-text" type="text" value="'. $topic_topics_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_topics_width_mobile]" id="bsp_style_settings_column_display[topic_topics_width_mobile]" class="small-text" type="text" value="'. esc_html($topic_topics_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -394,7 +394,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_posts_width]" id="bsp_style_settings_column_display[topic_posts_width]" class="small-text" type="text" value="'. $topic_posts_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_posts_width]" id="bsp_style_settings_column_display[topic_posts_width]" class="small-text" type="text" value="'. esc_html($topic_posts_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -402,7 +402,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_posts_width_mobile]" id="bsp_style_settings_column_display[topic_posts_width_mobile]" class="small-text" type="text" value="'. $topic_posts_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_posts_width_mobile]" id="bsp_style_settings_column_display[topic_posts_width_mobile]" class="small-text" type="text" value="'. esc_html($topic_posts_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>
@@ -451,7 +451,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width desktop', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_freshness_width]" id="bsp_style_settings_column_display[topic_freshness_width]" class="small-text" type="text" value="'. $topic_freshness_width.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_freshness_width]" id="bsp_style_settings_column_display[topic_freshness_width]" class="small-text" type="text" value="'. esc_html($topic_freshness_width).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
                                        
 										<br/>
@@ -459,7 +459,7 @@ function bsp_style_settings_column_display() {
                                                 <?php esc_html_e( 'Width mobile', 'bbp-style-pack' ); ?>
                                         </label>
 										<?php 
-                                        echo '<input name="bsp_style_settings_column_display[topic_freshness_width_mobile]" id="bsp_style_settings_column_display[topic_freshness_width_mobile]" class="small-text" type="text" value="'. $topic_freshness_width_mobile.'"/>% - '.__( 'default 15%', 'bbp-style-pack' );
+                                        echo '<input name="bsp_style_settings_column_display[topic_freshness_width_mobile]" id="bsp_style_settings_column_display[topic_freshness_width_mobile]" class="small-text" type="text" value="'. esc_html($topic_freshness_width_mobile).'"/>% - '.esc_html__( 'default 15%', 'bbp-style-pack' );
                                         ?>
 							</td>   
                         </tr>

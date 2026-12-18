@@ -318,7 +318,7 @@ function bsp_new_topic_button() {
 	}
 	if ( bbp_current_user_can_access_create_topic_form() && !bbp_is_forum_category() ) {
                 $href = apply_filters ('bsp_new_topic_button' , '#new-post' );
-                echo '<a class="' . $class . '" href ="' . esc_url($href) . '">' . esc_html($text) . '</a>';
+                echo '<a class="' . esc_html($class) . '" href ="' . esc_url($href) . '">' . esc_html($text) . '</a>';
 	}
 }
 
@@ -332,16 +332,15 @@ function bsp_unread_button() {
                 if ( $bsp_style_settings_buttons['button_type'] == 2 ) $class = esc_attr( $bsp_style_settings_buttons['Buttonclass'] );
 	}
 	$forum_id = bbp_get_forum_id();
-	$html_safe = '
+	echo '
                 <div class="bsp-mark-all">
 				<form action="" method="post" >
                         <input type="hidden" name="bsp_ur_mark_all_topic_as_read" value="1"/>
                         <input type="hidden" name="bsp_ur_mark_id" value="' . esc_html($forum_id) . '"/>
-                        <input class="' . esc_html($class) . '"type="submit" value="' . $text . '"/>
+                        <input class="' . esc_html($class) . '"type="submit" value="' . esc_html($text) . '"/>
                 </form>
 				</div>
 			';
-	echo $html_safe;	
 }
 
 // Actually display/render the subscription button
@@ -1282,7 +1281,8 @@ if (!empty ($bsp_style_settings_freshness ['activate'] )) {
 function bsp_freshness_display_title ($forum_id = 0) {
 	//use pg function if private groups plugin active
 	if (function_exists ('pg_get_forum_freshness_title')) {
-		$anchor_safe = pg_get_forum_freshness_title();		
+		echo esc_html(pg_get_forum_freshness_title());	
+		return ;
 	} 
 	else {	
                 // Verify forum and get last active meta
@@ -1308,9 +1308,8 @@ function bsp_freshness_display_title ($forum_id = 0) {
                         $title = bbp_get_forum_last_reply_title( $forum_id );
                 }
 
-                $anchor_safe = '<a class="bsp_freshness_display_title" href="' . esc_url( $link_url ) . '" title="' . esc_attr( $title ) . '">' . esc_html( $title ) . '</a>';
+                echo '<a class="bsp_freshness_display_title" href="' . esc_url( $link_url ) . '" title="' . esc_attr( $title ) . '">' . esc_html( $title ) . '</a>';
 	}
-    echo $anchor_safe.'<p/>';
 }
 
 function bsp_get_forum_freshness_link ($anchor, $forum_id) {
@@ -1899,7 +1898,7 @@ function bsp_mentions() {
 	$user_id = bbp_get_reply_author_id();
 	$user_info = get_userdata( $user_id ); 
 	//echo '<div class="bsp-mentions">@'. $user_info->user_login .'</div>';
-	if (!empty ($user_info)) echo '<div class="bsp-mentions">@'. $user_info->user_nicename .'</div>';
+	if (!empty ($user_info)) echo '<div class="bsp-mentions">@'. esc_html($user_info->user_nicename) .'</div>';
 }
 
 
@@ -2501,7 +2500,7 @@ function bsp_access_if_logged_out(){
 						if (!empty($_REQUEST['bsp_reply_id']) && is_numeric($_REQUEST['bsp_reply_id'])) {
 							$redirect.='%23post-'.$_REQUEST['bsp_reply_id'] ;
 						}
-						wp_redirect( $redirect );
+						wp_safe_redirect( $redirect );
                         exit;
                 }
                 elseif (bbp_get_forum_visibility( $forum_id ) == 'private' && !empty($bsp_style_settings_email['email_private_login_type']) && !empty($bsp_style_settings_email['email_bbpress_login_url']) ) {
@@ -2510,7 +2509,7 @@ function bsp_access_if_logged_out(){
 						if (!empty($_REQUEST['bsp_reply_id']) && is_numeric($_REQUEST['bsp_reply_id'])) {
 							$redirect.='%23post-'.$_REQUEST['bsp_reply_id'] ;
 						}
-                        wp_redirect( $redirect );
+                        wp_safe_redirect( $redirect );
                         exit;
                 }
 	}
@@ -2731,7 +2730,7 @@ function bsp_trash_topic_check() {
 		$topic_id = $post->ID;
 		//then redirect to the forum we came from
 		$forum = bbp_get_forum_permalink (bbp_get_topic_forum_id ( $topic_id ));
-		wp_redirect ($forum);
+		wp_safe_redirect ($forum);
 		exit;
 	}
 	else return;
@@ -2790,7 +2789,7 @@ function bsp_admin_bar_amend_wp_profile() {
 			array(
 				'parent' => 'user-actions',
 				'id'     => 'logout',
-				'title'  => __( 'Log Out' ),
+				'title'  => __( 'Log Out', 'bbp-style-pack' ),
 				'href'   => wp_logout_url(),
 			)
 		);
@@ -2924,7 +2923,7 @@ function bsp_login_failed( $username, $error ) {
                         $referrer = substr ($referrer, 0 , strpos ($referrer , '?'));
                 }
                 add_query_arg( 'login', $failed );
-                wp_redirect( $referrer . '?login='.$failed ); // let's append some information (login=failed) to the URL for this plugin to use
+                wp_safe_redirect( $referrer . '?login='.$failed ); // let's append some information (login=failed) to the URL for this plugin to use
                 //wp_redirect( $referrer);
                 exit;
         }
@@ -3059,7 +3058,7 @@ function bsp_template_error_notices() {
 		<div class="bbp-template-notice error" role="alert" tabindex="-1">
 			<ul>
 				<li>
-					<?php echo implode( "</li>\n<li>", $errors ); ?>
+					<?php echo implode( "</li>\n<li>", esc_html($errors) ); ?>
 					<?php if (!empty($bsp_style_settings_form['errormsgActivateLink'])) { 
                                                 $message = (!empty($bsp_style_settings_form['errormsgMessage']) ? $bsp_style_settings_form['errormsgMessage'] : 'Click here to correct'); 
                                                 echo '<a href="#new-post">'.esc_html($message).'</a>';
@@ -3183,7 +3182,7 @@ function bsp_topic_tags ($topic_id=0) {
 	<select multiple="multiple" name="bbp_topic_tags[]"
 		style="min-width:300px;"
 		class="bsp-topic-tag-multiple"
-		data-placeholder="<?php esc_html_e('Choose Topic Tags', 'bsp-style-pack'); ?>">
+		data-placeholder="<?php esc_html_e('Choose Topic Tags', 'bbp-style-pack'); ?>">
 		<?php
 		//echo '<p>'.$tag_list;
 		foreach ($tags as $tag=>$name) {	
@@ -3200,7 +3199,7 @@ function bsp_topic_tags ($topic_id=0) {
 	</select>
 	<?php
 	// Output the current buffer
-        echo ob_get_clean();
+        echo esc_html(ob_get_clean());
 						
 }
 
@@ -3816,14 +3815,14 @@ function bsp_access_moderation_if_logged_out(){
 	//if forum WordPress login
     if (empty($login_type)) {
         $redirect = site_url() . '/wp-login.php?redirect_to=' . urlencode( $_SERVER['REQUEST_URI'] );;
-        wp_redirect( $redirect );
+        wp_safe_redirect( $redirect );
         exit;
     }
 	
     elseif (!empty($login_type) && !empty($login_url) ) {
        $redirect = $login_url;
        $redirect = $redirect.'?redirect_to=' . urlencode( $_SERVER['REQUEST_URI'] );
-       wp_redirect( $redirect );
+       wp_safe_redirect( $redirect );
        exit;
     }	
 }
@@ -3834,11 +3833,11 @@ add_action( 'bulk_edit_custom_box',  'bsp_quick_edit_fields', 10, 2 );
 function bsp_quick_edit_fields( $column_name, $post_type ) {
 	switch( $column_name ) {
 		case 'bsp_topic_forum': {
-			echo bsp_bulk_edit_forums () ;
+			echo esc_html(bsp_bulk_edit_forums ()) ;
 			break;
 		}
 		case 'bbp_topic_forum': {
-			echo bsp_bulk_edit_forums () ;
+			echo esc_html(bsp_bulk_edit_forums ()) ;
 			break;
 		}
 	}

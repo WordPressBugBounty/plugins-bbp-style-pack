@@ -73,7 +73,7 @@ function bsp_buddypress_support() {
                 <?php 
                 // loop through BuddyPress sections and build out settings for active componenes or display message/link if inactive
                 foreach ( $bp_sections as $index => $section ) {
-                        echo '<!-- Start ' . $section['title'] . ' -->';
+						echo '<!-- Start ' . esc_html($section['title']) . ' -->';
                         if ( bp_is_active( '' . $section['slug'] . '' ) ) {
                                 $item =  'bsp_buddypress_support[' . $section['slug'] . ']';
                                 $item1 = ( ! empty( $bsp_buddypress_support['' . $section['slug'] . ''] ) ? $bsp_buddypress_support['' . $section['slug'] . ''] : 0 );
@@ -84,22 +84,22 @@ function bsp_buddypress_support() {
                                 <tr valign="top">
                                         <th colspan="2">
                                                         <p>						
-                                                                <?php echo $index . '. ' . $section['title'] . ' ' . __('visibility', 'bbp-style-pack' ) ; ?>
+                                                                <?php echo esc_html($index) . '. ' . esc_html($section['title']) . ' ' . esc_html__('visibility', 'bbp-style-pack' ) ; ?>
                                                         </p>
                                                         <p>
                                                                 <?php echo sprintf(
                                                                         /* translators: %1$s, %2$s, %3$s are BuddyPress features section titles */
-                                                                        __( 'You can choose to allow all users to see the %1$s, only show %2$s to logged in users, or turn off %3$s visibility for all users.', 'bbp-style-pack' ),
-                                                                        $section['title'],
-                                                                        $section['title'],
-                                                                        $section['title']
+                                                                        esc_html__( 'You can choose to allow all users to see the %1$s, only show %2$s to logged in users, or turn off %3$s visibility for all users.', 'bbp-style-pack' ),
+                                                                        esc_html($section['title']),
+                                                                        esc_html($section['title']),
+                                                                        esc_html($section['title'])
                                                                 ); ?>
                                                         </p>
                                                         <p>
                                                                 <?php echo sprintf(
                                                                         /* translators: %s is a BuddyPress feature section title */
-                                                                        __( 'NOTE: Keymaster role will always be able to see %s.', 'bbp-style-pack' ),
-                                                                        $section['title']
+                                                                        esc_html__( 'NOTE: Keymaster role will always be able to see %s.', 'bbp-style-pack' ),
+                                                                        esc_html($section['title'])
                                                                 ); ?>
                                                         </p>
                                         </th>
@@ -110,12 +110,12 @@ function bsp_buddypress_support() {
                                         </td>
                                         <td>
                                                 <?php
-                                                echo '<input name="' . $item . '" id="' . $item1 . '" type="radio" value="0" class="code" ' . checked( 0, $item1, false ) . ' />';
+                                                echo '<input name="' . esc_html($item) . '" id="' . esc_html($item1) . '" type="radio" value="0" class="code" ' . checked( 0, $item1, false ) . ' />';
                                                 esc_html_e( 'Show to everyone', 'bbp-style-pack' ); 
                                                 ?>
                                                 <br>
                                                 <label class="description">
-                                                        <i><?php echo $bp_default_message; ?></i>
+                                                        <i><?php echo esc_html($bp_default_message); ?></i>
                                                 </label>
                                         </td>
                                 </tr>
@@ -125,7 +125,7 @@ function bsp_buddypress_support() {
                                         </td>
                                         <td>
                                                 <?php
-                                                echo '<input name="' . $item . '" id="' . $item1 . '" type="radio" value="1" class="code" ' . checked( 1, $item1, false ) . ' />';
+                                                echo '<input name="' . esc_html($item) . '" id="' . esc_html($item1) . '" type="radio" value="1" class="code" ' . checked( 1, $item1, false ) . ' />';
                                                 esc_html_e( 'Show only to logged in users', 'bbp-style-pack' ); 
                                                 ?>
                                         </td>
@@ -137,7 +137,7 @@ function bsp_buddypress_support() {
 
                                         <td>
                                                 <?php
-                                                echo '<input name="' . $item . '" id="' . $item1 . '" type="radio" value="2" class="code" ' . checked( 2, $item1, false ) . ' />';
+                                                echo '<input name="' . esc_html($item) . '" id="' . esc_html($item1) . '" type="radio" value="2" class="code" ' . checked( 2, $item1, false ) . ' />';
                                                 esc_html_e( 'Do not show to anyone', 'bbp-style-pack' );
                                                 ?>
                                         </td>
@@ -151,10 +151,10 @@ function bsp_buddypress_support() {
                                                 <?php
                                                 echo sprintf(
                                                         /* translators: %s is a BuddyPress feature section title */
-                                                        __( 'If you have selected "Do not show to anyone" above, then click if you wish moderators to see the %s.', 'bbp-style-pack' ),
-                                                        $section['title']
+                                                        esc_html__( 'If you have selected "Do not show to anyone" above, then click if you wish moderators to see the %s.', 'bbp-style-pack' ),
+                                                        esc_html($section['title'])
                                                 );
-                                                echo '<br/><input name="' . $mod_visibility_f . '" id="' . $mod_visibility_f . '" type="checkbox" value="1" class="code" ' . checked( 1, $mod_visibility_v, false ) . ' /> ';
+                                                echo '<br/><input name="' . esc_html($mod_visibility_f) . '" id="' . esc_html($mod_visibility_f) . '" type="checkbox" value="1" class="code" ' . checked( 1, $mod_visibility_v, false ) . ' /> ';
                                                 ?>
                                         </td>
                                 </tr>
@@ -168,9 +168,9 @@ function bsp_buddypress_support() {
                                                         <p>						
                                                                 <?php echo sprintf(
                                                                         /* translators: %s is a BuddyPress feature section title */
-                                                                        __( '%1$s are not currently active in BuddyPress. You can enable it in the %2$sBuddyPress Settings%3$s page and then setup visibility options here.', 'bbp-style-pack' ),
-                                                                        $section['title'],
-                                                                        '<a href="' . admin_url( 'admin.php?page=bp-components' ) . '" target="_blank">',
+                                                                        esc_html__( '%1$s are not currently active in BuddyPress. You can enable it in the %2$sBuddyPress Settings%3$s page and then setup visibility options here.', 'bbp-style-pack' ),
+                                                                        esc_html($section['title']),
+                                                                        '<a href="' . esc_url(admin_url( 'admin.php?page=bp-components' )). '" target="_blank">',
                                                                         '</a>'
                                                                 ); ?>
                                                         </p>
@@ -178,9 +178,9 @@ function bsp_buddypress_support() {
                                                         <p>						
                                                                 <?php echo sprintf(
                                                                         /* translators: %s is a BuddyPress feature section title */
-                                                                        __( 'You will also need to make sure that you have a linked pages setup for the BuddyPress section in %1$sBuddyPress Settings > Pages%2$s.', 'bbp-style-pack' ),
-                                                                        $section['title'],
-                                                                        '<a href="' . admin_url( 'admin.php?page=bp-page-settings' ) . '" target="_blank">',
+                                                                        esc_html__( 'You will also need to make sure that you have a linked pages setup for the BuddyPress section in %1$sBuddyPress Settings > Pages%2$s.', 'bbp-style-pack' ),
+                                                                        esc_html($section['title']),
+                                                                        '<a href="' . esc_url(admin_url( 'admin.php?page=bp-page-settings' )) . '" target="_blank">',
                                                                         '</a>'
                                                                 ); ?>
                                                         </p>
@@ -213,7 +213,7 @@ function bsp_buddypress_support() {
                         </tr>
                         <tr>
                                 <td colspan=2>
-                                        <?php echo '<input id="'.$item1.'" class="large-text" name="'.$item1.'" type="text" value="'.esc_html ($value1).'"<br>' ; ?> 
+                                        <?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html ($value1).'"<br>' ; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'If you are restricting any BuddyPres section visbility above, anyone unauthorised trying to access those sections directly need to be sent somewhere.  By default this will be the homepage, but you can choose a different page here, or enter "/404/" to send them to your sites 404 page.', 'bbp-style-pack' ); ?>
                                         </label>

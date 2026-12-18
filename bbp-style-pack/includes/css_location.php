@@ -54,7 +54,7 @@ $location = $bsp_css_location ['location'] ;
 <?php echo '<i>' ;
 esc_html_e ('Default location: ' , 'bbp-style-pack' ) ;
 echo '</i>'  ; ?>
-<?php esc_html_e(plugins_url('css/',dirname(__FILE__) )) ; ?>
+<?php esc_html(plugins_url('css/',dirname(__FILE__) )) ; ?>
 </p>
 
 <p>
@@ -63,7 +63,7 @@ echo '</i>'  ; ?>
 	$url = home_url();
 	echo esc_url( $url ).'/'.esc_html($bsp_css_location ['location']) ; 
 	}
-	else esc_html_e( plugins_url('css/',dirname(__FILE__) )) ; ?>
+	else esc_html( plugins_url('css/',dirname(__FILE__) )) ; ?>
 </p>
 
 

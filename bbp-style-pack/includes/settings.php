@@ -15,7 +15,44 @@ function bsp_settings_page() {
                         <table>	
                                 <tr>
                                         <td>
-                                                <?php echo bsp_logo('224', '224'); ?>
+										
+                                                <?php 
+												/*$allowed_tags = array(
+        'svg'      => array(
+            'class'           => true,
+            'aria-hidden'     => true,
+            'aria-labelledby' => true,
+            'role'            => true,
+            'xmlns'           => true,
+            'width'           => true,
+            'height'          => true,
+            'viewbox'         => true,
+            'fill'            => true,
+            'stroke'          => true,
+            'stroke-width'    => true,
+        ),
+        'g'        => array( 'fill' => true, 'stroke' => true ),
+        'path'     => array(
+            'd'            => true,
+            'fill'         => true,
+            'stroke'       => true,
+            'stroke-width' => true,
+            'stroke-linecap' => true,
+            'stroke-linejoin' => true,
+        ),
+        'circle'   => array( 'cx' => true, 'cy' => true, 'r' => true, 'fill' => true, 'stroke' => true ),
+        'rect'     => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true, 'fill' => true ),
+        'polygon'  => array( 'points' => true, 'fill' => true ),
+        'polyline' => array( 'points' => true, 'fill' => true ),
+        'line'     => array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true, 'stroke' => true ),
+    );
+											echo wp_kses(bsp_logo('224', '224'),$allowed_tags) ; 
+											*/?>
+											<?php echo bsp_logo('224', '224'); ?>
+											
+											
+											
+											
                                         </td>
                                         <td width="20">
                                         </td>

@@ -155,7 +155,7 @@ function bsp_topic_tags_list ($column, $topic_id) {
 	// Author
                 case 'bsp_topic_tags' :
                 $tags = bbp_get_topic_tag_names( $topic_id ) ;
-                        echo $tags ;
+                        echo esc_html($tags) ;
                         break;
         }
 }

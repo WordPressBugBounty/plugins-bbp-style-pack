@@ -607,7 +607,7 @@ function bsp_style_settings_f () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>
@@ -1024,7 +1024,7 @@ function bsp_style_settings_f () {
 		<tr>
 		<td></td>
 		<td colspan=2>
-		<?php echo $help ;
+		<?php echo esc_html($help) ;
 		echo '<a href= "https://azuliadesigns.com/wordpress/wordpress-dashicons-cheat-sheet/" target="_blank"> https://azuliadesigns.com/wordpress/wordpress-dashicons-cheat-sheet/</a>' ;
 		?>
 		</td>

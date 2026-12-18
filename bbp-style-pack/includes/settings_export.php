@@ -44,7 +44,7 @@ function bsp_style_settings_export() {
                 </tr>
 	</table>
 	<?php $export = home_url().'/wp-admin/export.php'; ?>
-	<input type="submit" value="<?php esc_html_e( 'Export Settings', 'bbp-style-pack' ); ?>" class="button-primary" onClick="document.location.href='<?php echo $export ; ?>'" />
+	<input type="submit" value="<?php esc_html_e( 'Export Settings', 'bbp-style-pack' ); ?>" class="button-primary" onClick="document.location.href='<?php echo esc_html($export) ; ?>'" />
  <?php
 }
 

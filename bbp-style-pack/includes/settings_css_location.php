@@ -51,12 +51,12 @@ function bsp_css_location() {
 		<?php esc_html_e ('You can change the CSS file location with the settings below.', 'bbp-style-pack' ) ; ?>
 	</p>
 	<p>
-		<?php echo '<strong>' . __('Default CSS location' , 'bbp-style-pack' ) . ' : </strong>'; ?>
+		<?php echo '<strong>' . esc_html__('Default CSS location' , 'bbp-style-pack' ) . ' : </strong>'; ?>
 		<?php echo esc_url( bsp_default_full_location( $type = 'url', $file_type = 'css' ) ); ?>
 	</p>
 	<p>
 		<?php
-		echo '<strong>' . __('Current CSS location' , 'bbp-style-pack' ) . ' : </strong>'; 
+		echo '<strong>' . esc_html__('Current CSS location' , 'bbp-style-pack' ) . ' : </strong>'; 
 		if ( bsp_use_custom_location( 'css', false ) ) {
 			echo esc_url( bsp_sanitize_full_custom_url( $css_location ) );
 		}
@@ -65,7 +65,7 @@ function bsp_css_location() {
                         $location_errors = bsp_custom_file_location_errors( 'css' );
                         if ( ! empty( $location_errors ) ) {
                                 foreach ( $location_errors as $error ) {
-                                        echo '<p style="border:1px solid red;"><strong>' . $error . '</strong></p>';
+                                        echo '<p style="border:1px solid red;"><strong>' . esc_html($error) . '</strong></p>';
                                 }
                         }
                 }                
@@ -95,12 +95,12 @@ function bsp_css_location() {
 		
 		<tr>
 			<td style="vertical-align:top">
-				<?php echo $name1; ?>
+				<?php echo esc_html($name1); ?>
 			</td>
 			
 			<td colpsan="2">
-				<?php echo $home_url; ?>
-				<?php echo '<input id="'.$item2.'" class="regular-text" name="'.$item2.'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
+				<?php echo esc_html($home_url); ?>
+				<?php echo '<input id="'.esc_html($item2).'" class="regular-text" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
 			</td>
 		</tr>
 		
@@ -135,12 +135,12 @@ function bsp_css_location() {
 		<?php esc_html_e ('You can change the JS file location with the settings below.', 'bbp-style-pack' ) ; ?>
 	</p>
 	<p>
-		<?php echo '<strong>' . __('Default JS location' , 'bbp-style-pack' ) . ' : </strong>'; ?>
+		<?php echo '<strong>' . esc_html__('Default JS location' , 'bbp-style-pack' ) . ' : </strong>'; ?>
 		<?php echo esc_url( bsp_default_full_location( $type = 'url', $file_type = 'js' ) ); ?>
 	</p>
 	<p>
 		<?php
-		echo '<strong>' . __('Current JS location' , 'bbp-style-pack' ) . ' : </strong>'; 
+		echo '<strong>' .esc_html__('Current JS location' , 'bbp-style-pack' ) . ' : </strong>'; 
 		if ( bsp_use_custom_location( 'js', false ) ) {
 			echo esc_url( bsp_sanitize_full_custom_url( $js_location ) );
 		}
@@ -149,7 +149,7 @@ function bsp_css_location() {
                         $location_errors = bsp_custom_file_location_errors( 'js' );
                         if ( ! empty( $location_errors ) ) {
                                 foreach ( $location_errors as $error ) {
-                                        echo '<p style="border:1px solid red;"><strong>' . $error . '</strong></p>';
+                                        echo '<p style="border:1px solid red;"><strong>' . esc_html($error) . '</strong></p>';
                                 }
                         }
                 }                
@@ -179,12 +179,12 @@ function bsp_css_location() {
 		
 		<tr>
 			<td style="vertical-align:top">
-				<?php echo $name1; ?>
+				<?php echo esc_html($name1); ?>
 			</td>
 			
 			<td colpsan="2">
-				<?php echo $home_url; ?>
-				<?php echo '<input id="'.$item2.'" class="regular-text" name="'.$item2.'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
+				<?php echo esc_html($home_url); ?>
+				<?php echo '<input id="'.esc_html($item2).'" class="regular-text" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
 			</td>
 		</tr>
 		

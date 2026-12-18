@@ -59,37 +59,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-topic-index]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-topic-index]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-topic-index show="5" forum="10,11,12" template="short" show_stickies="true" noreply="true"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-topic-index show="5" forum="10,11,12" template="short" show_stickies="true" noreply="true"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo $show_details_message; ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -159,7 +159,7 @@ function bsp_shortcodes_display() {
                                                         <br/>
                                                         <?php echo sprintf(
                                                                 /* translators: %s is a URL */
-                                                                __( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
+                                                                esc_html__( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
                                                                 'http://www.mysite.com/wp-admin/post.php?post=10&action=edit'
                                                         ); ?>
                                                         <br/>
@@ -255,37 +255,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-forum-index forum="10"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-forum-index forum="10"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-forum-index forum="2932,2921" breadcrumb="false" search="false" title="Main Forums"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-forum-index forum="2932,2921" breadcrumb="false" search="false" title="Main Forums"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo $show_details_message; ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -332,7 +332,7 @@ function bsp_shortcodes_display() {
                                                         <br/>
                                                         <?php echo sprintf(
                                                                 /* translators: %s is a URL */
-                                                                __( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
+                                                                esc_html__( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
                                                                 'http://www.mysite.com/wp-admin/post.php?post=10&action=edit'
                                                         ); ?>
                                                         <br/>
@@ -422,37 +422,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-newest-users]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-newest-users]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-newest-users show="10"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-newest-users show="10"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -515,37 +515,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-forum-subscriber-count forum="2932"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-forum-subscriber-count forum="2932"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-forum-subscriber-count forum="2932" before="This forum has " after=" subscribers"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-forum-subscriber-count forum="2932" before="This forum has " after=" subscribers"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -586,7 +586,7 @@ function bsp_shortcodes_display() {
                                                         <br/>
                                                         <?php echo sprintf(
                                                                 /* translators: %s is a URL */
-                                                                __( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
+                                                                esc_html__( 'You will see at the bottom of the page %s', 'bbp-style-pack' ),
                                                                 'http://www.mysite.com/wp-admin/post.php?post=10&action=edit'
                                                         ); ?>
                                                         <br/>
@@ -656,37 +656,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-profile]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-profile]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-profile label="Edit My Profile" edit="true"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-profile label="Edit My Profile" edit="true"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -764,7 +764,7 @@ function bsp_shortcodes_display() {
         <p>
                 <?php echo sprintf(
                         /* translators: %s is a shortcode string */
-                        __( 'This shortcode can be used in place of the %s shortcode.', 'bbp-style-pack' ),
+                        esc_html__( 'This shortcode can be used in place of the %s shortcode.', 'bbp-style-pack' ),
                         '[bbp-forum-index]'
                 ); ?>
         </p>
@@ -776,37 +776,37 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'Bare Minimum:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-force-login]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-force-login]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-force-login message="You must be logged in to view the forums"]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-force-login message="You must be logged in to view the forums"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
-                        <button type="button" class="button" id="toggle-button-<?php echo $shortcode_slug; ?>" onclick="togglediv('toggle-<?php echo $shortcode_slug; ?>')"><?php echo $show_details_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>-min' );
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>-min' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                         document.addEventListener("DOMContentLoaded", function() {
-                                const changeText<?php echo $shortcode_slug; ?> = document.querySelector("#toggle-button-<?php echo $shortcode_slug; ?>");
-                                changeText<?php echo $shortcode_slug; ?>.addEventListener("click", function() {
-                                        changeText<?php echo $shortcode_slug; ?>.textContent = changeText<?php echo $shortcode_slug; ?>.textContent == "<?php echo $show_details_message; ?>" ? "<?php echo $hide_details_message; ?>" : "<?php echo $show_details_message; ?>";
+                                const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
+                                changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
 
         <!-- table with details for example -->
-                <div id="toggle-<?php echo $shortcode_slug; ?>" style="display:none;">
+                <div id="toggle-<?php echo esc_html($shortcode_slug); ?>" style="display:none;">
                         <table class="bsp-plugin-info">
                                 <tbody>
                                         <tr>
@@ -849,7 +849,7 @@ function bsp_shortcodes_display() {
                                 </tbody>
                         </table>
                         <p>
-                                <?php echo '<img src="' . plugins_url( 'images/shortcode-force-login.JPG',dirname(__FILE__)  ) . '" > '; ?>
+                                <?php echo '<img src="' . esc_url(plugins_url( 'images/shortcode-force-login.JPG',dirname(__FILE__)  )) . '" > '; ?>
                         </p>
                 </div>
 <!-- end bsp-force-login shortcode --> 
@@ -867,8 +867,8 @@ function bsp_shortcodes_display() {
         <p>
                 <?php echo sprintf(
                         /* translators: %1$s and %2$s are HTML a href tags */
-                        __( 'If you have activated the %1$sModeration tab%2$s, then this shortcode for keymasters and moderators will display all the pending topics and replies in one place, letting you approve, edit, delete, spam and do all the other administration tasks on the front end. Add this shortcode to a page or post to use.', 'bbp-style-pack' ),
-                        '<a href="'.admin_url('options-general.php?page=bbp-style-pack&tab=modtools').'" target="_blank">',
+                        esc_html__( 'If you have activated the %1$sModeration tab%2$s, then this shortcode for keymasters and moderators will display all the pending topics and replies in one place, letting you approve, edit, delete, spam and do all the other administration tasks on the front end. Add this shortcode to a page or post to use.', 'bbp-style-pack' ),
+                        '<a href="'.esc_url(admin_url('options-general.php?page=bbp-style-pack&tab=modtools')).'" target="_blank">',
                         '</a>'
                 ); ?>
         </p>
@@ -880,15 +880,15 @@ function bsp_shortcodes_display() {
                 <h5>
                         <?php esc_html_e( 'All Options:', 'bbp-style-pack' ); ?>
                 </h5>
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-moderation-pending]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-moderation-pending]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
                 
         <!-- scripts for example -->
                 <script type="text/javascript">
                         (function() {
-                                new ClipboardJS( '#copy-<?php echo $shortcode_slug; ?>' );
+                                new ClipboardJS( '#copy-<?php echo esc_html($shortcode_slug); ?>' );
                         })();
                 </script>
 
@@ -914,9 +914,9 @@ function bsp_shortcodes_display() {
         </p>
         
         <!-- minimum example --> 
-                <p id="bsp-shortcode-<?php echo $shortcode_slug; ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-unreads-index]</tt></p>
+                <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-unreads-index]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo $shortcode_slug; ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo $shortcode_slug; ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 <!-- end unread_posts shortcode --> 
         <br/>

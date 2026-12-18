@@ -63,24 +63,24 @@ function bsp_style_settings_forum_order () {
 			
 			<td>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code"  ' . checked( 1,$value1, false ) . ' />' ;
-				echo $name1 ; ?>
+				echo esc_html($name1) ; ?>
 			</td>
 		</tr>
 		
 				
 		<tr>	
 			<th>
-				<?php echo $name2 ; ?> 
+				<?php echo esc_html($name2) ; ?> 
 			</th>
 			<td>
 				<?php
-				echo '<input name="'.$item2.'" id="'.$item2.'" type="radio" value="1" class="code"  ' . checked( 1,$value2, false ) . ' />' ;
+				echo '<input name="'.esc_html($item2).'" id="'.esc_html($item2).'" type="radio" value="1" class="code"  ' . checked( 1,$value2, false ) . ' />' ;
 				esc_html_e ('Default Order' , 'bbp-style-pack' ) ;?>
 				<P>
 					<label class="description" for="bsp_settings[new_forum_description]"><i><?php esc_html_e( 'Display forums in the order set in Edit Forum>Forum Attributes>Order and if the same in alphbetical', 'bbp-style-pack' ); ?></i></label><br/>
 				<p/>
 				<?php
-				echo '<input name="'.$item2.'" id="'.$item2.'" type="radio" value="2" class="code"  ' . checked( 2,$value2, false ) . ' />' ;
+				echo '<input name="'.esc_html($item2).'" id="'.esc_html($item2).'" type="radio" value="2" class="code"  ' . checked( 2,$value2, false ) . ' />' ;
 				esc_html_e ('Freshness' , 'bbp-style-pack' ) ;?>
 				<P>
 					<label class="description" for="bsp_settings[new_forum_description]"><i><?php esc_html_e( 'Display forums in the order of recent topics/replies so the most recent active forum appears at the top etc.', 'bbp-style-pack' ); ?></i></label><br/>
@@ -89,13 +89,13 @@ function bsp_style_settings_forum_order () {
 					<label class="description" for="bsp_settings[new_forum_description]"><i><?php esc_html_e( 'Note : Any forums with no topics will display at the top, so you might want to post a starter topic in any new forum', 'bbp-style-pack' ); ?></i></label><br/>
 				<p/>
 				<?php
-				echo '<input name="'.$item2.'" id="'.$item2.'" type="radio" value="3" class="code"  ' . checked( 3,$value2, false ) . ' />' ;
+				echo '<input name="'.esc_html($item2).'" id="'.esc_html($item2).'" type="radio" value="3" class="code"  ' . checked( 3,$value2, false ) . ' />' ;
 				esc_html_e ('Date Forum Created - newest at top' , 'bbp-style-pack' ) ;?>
 				<P>
 					<label class="description" for="bsp_settings[new_forum_description]"><i><?php esc_html_e( 'Display forums in the order the forum was created, newest at the top.', 'bbp-style-pack' ); ?></i></label><br/>
 				<p/>
 				<?php
-				echo '<input name="'.$item2.'" id="'.$item2.'" type="radio" value="4" class="code"  ' . checked( 4,$value2, false ) . ' />' ;
+				echo '<input name="'.esc_html($item2).'" id="'.esc_html($item2).'" type="radio" value="4" class="code"  ' . checked( 4,$value2, false ) . ' />' ;
 				esc_html_e ('Date Forum Created - oldest at top' , 'bbp-style-pack' ) ;?>
 				<P>
 					<label class="description" for="bsp_settings[new_forum_description]"><i><?php esc_html_e( 'Display forums in the order the forum was created, oldest at the top.', 'bbp-style-pack' ); ?></i></label><br/>

@@ -47,7 +47,7 @@ function bsp_forum_meta_box( $object, $box ) {
 		echo '<p>' ;
 		echo '<input name="'.esc_html($name).'" id="'.esc_html($item).'" type="radio" value="5" class="code"  ' . checked( 5,esc_html($item), false ) . ' />'.esc_html($name5).'</p>' ;
 		echo '<p>' ;
-		_e ('If custom, enter width and height here : ' , 'bbp-style-pack') ;
+		esc_html_e('If custom, enter width and height here : ' , 'bbp-style-pack') ;
 		$name6 = __('Width' , 'bbp-style-pack' );
 		$name7 = __('Height' , 'bbp-style-pack' );
 		$area6='bsp_forum_thumbnailwidth' ;
@@ -56,11 +56,11 @@ function bsp_forum_meta_box( $object, $box ) {
 		$meta7 = get_post_meta( $post->ID, 'bsp_forum_thumbnailheight', true );
 		$item6 = (!empty($meta6) ? $meta6 : '');
 		$item7 = (!empty($meta7) ? $meta7 : '');
-		echo '<p>'.$name6.'<input id="'.esc_html($area6).'" class="small-text" name="'.esc_html($area6).'" type="text" value="'.esc_html( $item6 ).'"</p>' ; ?>
-		<label class="description"><?php _e( 'e.g. 50', 'bbp-style-pack' ); ?></label><br/>
+		echo '<p>'.esc_html($name6).'<input id="'.esc_html($area6).'" class="small-text" name="'.esc_html($area6).'" type="text" value="'.esc_html( $item6 ).'"</p>' ; ?>
+		<label class="description"><?php esc_html_e( 'e.g. 50', 'bbp-style-pack' ); ?></label><br/>
 		<?php
-		echo '<p>'.$name7.'<input id="'.esc_html($area7).'" class="small-text" name="'.esc_html($area7).'" type="text" value="'.esc_html( $item7 ).'"</p>' ; ?>
-		<label class="description"><?php _e( 'e.g. 50', 'bbp-style-pack' ); ?></label><br/>
+		echo '<p>'.esc_html($name7).'<input id="'.esc_html($area7).'" class="small-text" name="'.esc_html($area7).'" type="text" value="'.esc_html( $item7 ).'"</p>' ; ?>
+		<label class="description"><?php esc_html_e( 'e.g. 50', 'bbp-style-pack' ); ?></label><br/>
 			
 		</div><?php
 }

@@ -324,7 +324,7 @@ function bsp_style_settings_quote() {
                                         <p>
                                                 <?php 
                                                 $item = (!empty( $bsp_style_settings_quote['disable_nested_quotes'] ) ?  $bsp_style_settings_quote['disable_nested_quotes'] : '');
-                                                echo '<input name="bsp_style_settings_quote[disable_nested_quotes]" id="bsp_style_settings_quote[disable_nested_quotes]" type="checkbox" value="1" class="code" ' . checked( 1, $item, false ) . ' /> ' . __( 'Disable Nested Quotes', 'bbp-style-pack' );
+                                                echo '<input name="bsp_style_settings_quote[disable_nested_quotes]" id="bsp_style_settings_quote[disable_nested_quotes]" type="checkbox" value="1" class="code" ' . checked( 1, $item, false ) . ' /> ' . esc_html__( 'Disable Nested Quotes', 'bbp-style-pack' );
                                                 ?>
                                         </p>
                                 </td>

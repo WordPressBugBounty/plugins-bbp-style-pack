@@ -2,8 +2,8 @@
 Contributors: robin-w
 Tags: forum, bbpress, bbp, style
 Donate link: http://www.rewweb.co.uk/donate
-Tested up to: 7.1
-Stable tag: 6.5.4
+Tested up to: 7.2
+Stable tag: 6.5.5
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,12 @@ To install this plugin :
 
 
 == Changelog ==
+
+= 6.5.5 =
+Security update
+
+= 6.5.4 =
+Fix a low risk security issue with lastest activity widget.
 
 = 6.5.4 =
 Fix an security issue with quotes.

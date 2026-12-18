@@ -420,8 +420,8 @@ function bsp_plugin_info() {
                 if ( ! empty( $sysinfo ) ) {
                         $title = __( 'Site Details', 'bbp-style-pack' );
                         $id = 'bsp-site-details';
-                        echo '<h3>' . $title . '</h3>';
-                        echo '<table id="' . $id . '" class="bsp-plugin-info">';
+                        echo '<h3>' . esc_html($title) . '</h3>';
+                        echo '<table id="' . esc_html($id) . '" class="bsp-plugin-info">';
                                 array_walk( $sysinfo, 'bsp_debug_table_walker' );
                         echo '</table>';
                         echo bsp_render_clipboard_button( $title, $id );
@@ -436,16 +436,16 @@ function bsp_plugin_info() {
                 if ( ! empty( $debugerror ) || ! empty( $debugwarn ) ) {
                         $debug_title = __( 'Debug Log File Entries', 'bbp-style-pack' );
                         $debug_id = 'bsp-debug-entries';
-                        echo '<h3>' . $debug_title . '</h3>';
+                        echo '<h3>' . esc_html($debug_title) . '</h3>';
                         echo '<p>';
                         echo sprintf(
                                     /* translators: %1$s is the current number of lines in the file, %2$s is the file size */
-                                    __( 'Debug File Stats: %1$s lines, %2$s', 'bbp-style-pack' ),
-                                    bsp_count_lines_in_file( $valid_debug_file ),
-                                    bsp_get_friendly_filesize( $valid_debug_file )
+                                    esc_html__( 'Debug File Stats: %1$s lines, %2$s', 'bbp-style-pack' ),
+                                    esc_html(bsp_count_lines_in_file( $valid_debug_file )),
+                                    esc_html(bsp_get_friendly_filesize( $valid_debug_file ))
                             );
                         echo '</p>';
-                        echo '<div id="' . $debug_id . '">'; // plugins has multiple tables, so we target a div wrapper for clipboa
+                        echo '<div id="' . esc_html($debug_id) . '">'; // plugins has multiple tables, so we target a div wrapper for clipboa
                 }
                 if ( ! empty( $debugerror ) ) {
                         $title = sprintf(
@@ -454,8 +454,8 @@ function bsp_plugin_info() {
                                         count( $debugerror )
                                 );
                         $id = 'bsp-debug-errors';
-                        echo '<h4>' . $title . '</h4>';
-                        echo '<table id="' . $id . '" class="bsp-plugin-info">';
+                        echo '<h4>' . esc_html($title) . '</h4>';
+                        echo '<table id="' . esc_html($id). '" class="bsp-plugin-info">';
                                 array_walk( $debugerror, 'bsp_debug_table_walker' );
                         echo '</table>';
 
@@ -468,8 +468,8 @@ function bsp_plugin_info() {
                                         count( $debugwarn )
                                 );
                         $id = 'bsp-debug-warnings';
-                        echo '<h4>' . $title . '</h4>';
-                        echo '<table id="' . $id . '" class="bsp-plugin-info">';
+                        echo '<h4>' . esc_html($title) . '</h4>';
+                        echo '<table id="' . esc_html($id) . '" class="bsp-plugin-info">';
                                 array_walk( $debugwarn, 'bsp_debug_table_walker' );
                         echo '</table>';
                 }
@@ -487,8 +487,8 @@ function bsp_plugin_info() {
                 if ( ! empty( $pinfo ) ) {
                         $title = __( 'Site Plugins', 'bbp-style-pack' );
                         $id = 'bsp-plugin-details';
-                        echo '<h3>' . $title . '</h3>';
-                        echo '<div id="' . $id . '">'; // plugins has multiple tables, so we target a div wrapper for clipboard.js
+                        echo '<h3>' . esc_html($title) . '</h3>';
+                        echo '<div id="' . esc_html($id) . '">'; // plugins has multiple tables, so we target a div wrapper for clipboard.js
                                 echo '<table class="bsp-plugin-info">';
                                         array_walk( $pinfo, 'bsp_debug_table_walker' );
                                 echo '</table>';
@@ -504,8 +504,8 @@ function bsp_plugin_info() {
                 if ( ! empty( $fginfo ) ) {
                         $title = __( 'File Generations', 'bbp-style-pack' );
                         $id = 'bsp-file-generations';
-                        echo '<h3>' . $title . '</h3>';
-                        echo '<table id="' . $id . '" class="bsp-plugin-info">';
+                        echo '<h3>' . esc_html($title) . '</h3>';
+                        echo '<table id="' . esc_html($id) . '" class="bsp-plugin-info">';
                                 array_walk( $fginfo, 'bsp_debug_table_walker' );
                         echo '</table>';
                         echo bsp_render_clipboard_button( $title, $id );
@@ -518,13 +518,13 @@ function bsp_plugin_info() {
         // Plugin Settings Table
                 $title = __( 'Plugin Settings', 'bbp-style-pack' );
                 $id = 'bsp-plugin-settings';
-                echo '<h3>' . $title . '</h3>'; 
+                echo '<h3>' . esc_html($title) . '</h3>'; 
                 ?>
-                <table id="<?php echo $id; ?>" class="bsp-plugin-info bsp-settings-table">
+                <table id="<?php echo esc_html($id); ?>" class="bsp-plugin-info bsp-settings-table">
                         <thead>
                                 <tr>
-                                        <th class="th-first"valign='top'><?php _e( 'Option Group', 'bbp-style-pack' ); ?></th>
-                                        <th class="th-second"><?php _e( 'Values', 'bbp-style-pack' ); ?></th>
+                                        <th class="th-first"valign='top'><?php esc_html_e( 'Option Group', 'bbp-style-pack' ); ?></th>
+                                        <th class="th-second"><?php esc_html_e( 'Values', 'bbp-style-pack' ); ?></th>
                                 </tr>
                         </thead>
                         <tbody>
@@ -600,14 +600,14 @@ function bsp_render_debug_row( $option_group, $option_group_tab ) {
         if ( $option_group_tab ) {
                 $id = 'row-' . $option_group;
                 ?>
-                <tr id="<?php echo $id; ?>">
+                <tr id="<?php echo esc_html($id); ?>">
                         <td class="td-first" valign="top">
                                 <?php //echo '<b><a href="' . admin_url( 'options-general.php?page=bbp-style-pack&tab=' . $tab ) . '" target="_blank">' . $name . '</a></b><br>' . $value; ?>
-                                <?php echo '<b>' . $option_group_tab . '</b><br>' . $option_group; ?>
+                                <?php echo '<b>' . esc_html($option_group_tab) . '</b><br>' . esc_html($option_group); ?>
                                 <?php echo bsp_render_clipboard_button( $option_group, $id ); ?>
                         </td>
                         <td class="td-second">
-                                <?php echo $settings_values; ?>
+                                <?php echo esc_html($settings_values); ?>
                         </td>
                 </tr>
                 <?php
@@ -629,16 +629,16 @@ function bsp_render_clipboard_button( $title, $id ) {
         }
         ?>
                 
-        <!-- START <?php echo $id; ?> copy to clipboard -->
+        <!-- START <?php echo esc_html($id); ?> copy to clipboard -->
         <script type="text/javascript">
                 (function() {
-                        new ClipboardJS( '#copy-<?php echo $id; ?>-button' );
+                        new ClipboardJS( '#copy-<?php echo esc_html($id); ?>-button' );
                 })();
         </script>
         <p>
-        <button type="button" class="button unselectable" id="copy-<?php echo $id; ?>-button" data-clipboard-action="copy" data-clipboard-target="#<?php echo $id; ?>" onmousedown="return false" onselectstart="return false"><?php echo $clipboard_title ?></button>
+        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($id); ?>-button" data-clipboard-action="copy" data-clipboard-target="#<?php echo esc_html($id); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($clipboard_title) ?></button>
         </p>
-        <!-- END <?php echo $id; ?> copy to clipboard -->
+        <!-- END <?php echo esc_html($id); ?> copy to clipboard -->
         <?php
 }
 
@@ -702,12 +702,12 @@ function bsp_debug_table_walker( $item1, $key ) {
                 <?php
                 // column 1
                 echo '<' . $tag . ' valign="top">';
-                        echo $key;
-                echo '</' . $tag . '>';
+                        echo esc_html($key);
+                echo '</' . esc_html($tag) . '>';
                 // coulmn 2
-                echo '<' . $tag . '>';
-                        echo $item1;
-                echo '</' . $tag . '>';
+                echo '<' . esc_html($tag) . '>';
+                        echo esc_html($item1);
+                echo '</' . esc_html($tag) . '>';
                 ?>
             
         </tr>

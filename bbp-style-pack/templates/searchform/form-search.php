@@ -21,7 +21,7 @@ if ( bbp_allow_search() ) : ?>
 
 	<div>
 		<?php global $bsp_style_settings_search ; ?>
-		<label class="screen-reader-text hidden" for="bbp_search"><?php _e( 'Search for:', 'bbpress' ); ?></label>
+		<label class="screen-reader-text hidden" for="bbp_search"><?php esc_html_e( 'Search for:', 'bbpress' ); ?></label>
 		<input type="hidden" name="bsp_forum" value="<?php bbp_forum_id(); ?>" />
 		<input type="hidden" name="action" value="bbp-search-request" />
 		<input tabindex="<?php bbp_tab_index(); ?>" type="text" value="<?php echo esc_attr( bbp_get_search_terms() ); ?>" name="bbp_search" id="bbp_search" />
@@ -34,7 +34,7 @@ if ( bbp_allow_search() ) : ?>
 		<button tabindex="<?php bbp_tab_index(); ?>" class="button" type="submit" id="bsp_search_submit2" >
 		<?php //then add spinner if activated
 		$value = (!empty($bsp_style_settings_search['SearchingSearching']) ? $bsp_style_settings_search['SearchingSearching']  : '') ;
-		echo '<div class= "bsp-search-submitting">'.$value ;
+		echo '<div class= "bsp-search-submitting">'.esc_html($value) ;
 		if (!empty( $bsp_style_settings_search['SearchingSpinner'])) echo '<span class="bsp-spinner"></span></div>' ;
 		?>
 		</button>

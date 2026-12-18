@@ -70,14 +70,20 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( !empty( $last_reply  ) ) : ?>
 			<li class="topic-freshness-author <?php echo esc_html($show_iconlr) ; ?> ">
 			<?php
-				echo $attributes['last_reply'];
-				echo bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' ) );
+				echo esc_html($attributes['last_reply']);
+				$author_link = esc_html(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' ) ));
+				$author_link = str_replace('[', '&#91;', $author_link);
+				$author_link = str_replace(']', '&#93;', $author_link);
+				echo $author_link ;
 			?></li>
 		<?php endif; ?>
 		<?php if ( !empty( $time_since  ) ) : ?>
 			<li class="topic-freshness-time <?php echo esc_html($show_iconla) ; ?> ">
 			<?php
-				echo $attributes['last_activity'];
+				echo esc_html($attributes['last_activity']);
+				$time_since = esc_html($time_since) ;
+				$time_since = str_replace('[', '&#91;', $time_since);
+				$time_since = str_replace(']', '&#93;', $time_since);
 				echo $time_since ;
 			?></li>
 		<?php endif; ?>

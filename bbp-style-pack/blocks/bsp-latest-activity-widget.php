@@ -156,20 +156,37 @@ if (!$check) return ;
 					if (!empty ($attributes['laHideAvatar'])) $type='name' ;
 					else $type='both' ;
 				//if no reply the author
-				if (empty ($reply)) $author_link = bbp_get_topic_author_link( array( 'post_id' => $topic_id, 'type' => $type, 'size' => $avatar_size ) );
+				if (empty ($reply)) { 
+					$author_link = bbp_get_topic_author_link( array( 'post_id' => $topic_id, 'type' => $type, 'size' => $avatar_size ) );
+					$author_link = str_replace('[', '&#91;', $author_link);
+					$author_link = str_replace(']', '&#93;', $author_link);
+				}
 				//if has a reply then get the author of the reply
 				else $author_link = bbp_get_reply_author_link( array( 'post_id' => $reply, 'type' => $type, 'size' => $avatar_size) );
+				$author_link = str_replace('[', '&#91;', $author_link);
+				$author_link = str_replace(']', '&#93;', $author_link);
 				} ?>
 				<ul>
 				<li>
 				<?php 
 				//if no replies set the link to the topic
-				if (empty ($reply)) {?>
-					<a class="bsp-la-reply-topic-title" href="<?php bbp_topic_permalink( $topic_id ); ?>"><?php bbp_topic_title( $topic_id ); ?></a>
+				if (empty ($reply)) {
+				$title = esc_html(bbp_get_topic_title( $topic_id )) ;
+				$title = str_replace('[', '&#91;', $title);
+				$title = str_replace(']', '&#93;', $title);
+				?>
+					<a class="bsp-la-reply-topic-title" href="<?php bbp_topic_permalink( $topic_id ); ?>"><?php  echo $title ; ?></a>
 				<?php } 
 				//if replies then set link to the latest reply
 				else { 
-					echo '<a class="bsp-la-reply-topic-title " href="' . esc_url( bbp_get_reply_url( $reply ) ) . '" title="' . esc_attr( bbp_get_reply_excerpt( $reply, 50 ) ) . '">' . esc_html(bbp_get_reply_topic_title( $reply )) . '</a>';
+					$title = esc_html(bbp_get_reply_topic_title( $reply )) ;
+					$title = str_replace('[', '&#91;', $title);
+					$title = str_replace(']', '&#93;', $title);
+					$excerpt = bbp_get_reply_excerpt( $reply, 50 ) ;
+					$excerpt = str_replace('[', '&#91;', $excerpt);
+					$excerpt = str_replace(']', '&#93;', $excerpt);
+					
+					echo '<a class="bsp-la-reply-topic-title " href="' . esc_url( bbp_get_reply_url( $reply ) ) . '" title="' . esc_attr( $excerpt ) . '">' . $title . '</a>';
 				} ?>
 				
 					<?php if ( ! empty( $author_link ) ) : ?>
@@ -218,13 +235,25 @@ if (!$check) return ;
 					<div class = "bsp-activity-forum">
 						<?php
 						$forum = bbp_get_topic_forum_id($topic_id);
-						if ( ! empty( $attributes['laShowParentForum'] ) && !empty(bbp_get_forum_parent_id($forum))  ) $forum1 = bbp_get_forum_title(bbp_get_forum_parent_id($forum)) . ' - ' . bbp_get_forum_title($forum);
-						else $forum1 = bbp_get_forum_title($forum) ;
+						if ( ! empty( $attributes['laShowParentForum'] ) && !empty(bbp_get_forum_parent_id($forum))  ) {
+							$foruma = esc_html(bbp_get_forum_title(bbp_get_forum_parent_id($forum))) ;
+							$foruma = str_replace('[', '&#91;', $foruma);
+							$foruma = str_replace(']', '&#93;', $foruma);
+							$forumb = esc_html(bbp_get_forum_title($forum)) ;
+							$forumb = str_replace('[', '&#91;', $forumb);
+							$forumb = str_replace(']', '&#93;', $forumb);
+							$forum1 = $foruma . ' - ' . $forumb;
+						}
+						else {
+							$forum1 = esc_html(bbp_get_forum_title($forum)) ;
+							$forum1 = str_replace('[', '&#91;', $forum1);
+							$forum1 = str_replace(']', '&#93;', $forum1);
+						}
 						$forum2 = esc_url( bbp_get_forum_permalink( $forum )) ;
 						echo '<span class="bsp-la-text">' ;
 						esc_html_e ( 'in ', 'bbp-style-pack' ) ;
 						echo '</span>' ; ?>
-						<a class="bsp-la-forum-title bbp-forum-title" href="<?php echo esc_html($forum2); ?>"><?php echo esc_html($forum1) ; ?></a>
+						<a class="bsp-la-forum-title bbp-forum-title" href="<?php echo esc_url($forum2); ?>"><?php echo $forum1 ; ?></a>
 					</div>
 					<?php endif; ?>
 				

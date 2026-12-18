@@ -116,7 +116,7 @@ function bsp_display_unreads_index() {
             echo '</table>';
             
             
-            echo '<p>' . $topic_count . ' unread topics found.</p>';
+            echo '<p>' . esc_html($topic_count) . ' unread topics found.</p>';
         } else {
             echo 'No unread topics found.';
         }

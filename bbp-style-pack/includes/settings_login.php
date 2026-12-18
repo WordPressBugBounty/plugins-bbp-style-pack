@@ -36,7 +36,7 @@ function bsp_login_settings() {
 			<p><b>
             <?php 
 			esc_html_e ('You are using the theme ' , 'bbp-style-pack') ;
-            echo $theme ;
+            echo esc_html($theme) ;
             esc_html_e (', which is a block theme also known as "Full Site Editing" or FSE theme. ' , 'bbp-style-pack' ) ;
 			?>
 			<p/>

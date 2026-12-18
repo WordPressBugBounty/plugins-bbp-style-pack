@@ -27,7 +27,7 @@ if (empty($bsp_style_settings_ti['empty_forumActivate'])) {
 <div class="bbp-template-notice">
 	<ul>
 		<li>
-			<?php echo $bsp_style_settings_ti['empty_forum']; ?>
+			<?php echo esc_html($bsp_style_settings_ti['empty_forum']); ?>
 		</li>
 	</ul>
 </div>

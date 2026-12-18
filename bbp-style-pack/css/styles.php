@@ -3181,7 +3181,7 @@ float : left ;
 		$field= (!empty($data4[ $role.'font_size']) ? $data4[ $role.'font_size'] : '');
 		if (!empty ($field)){
 			if (is_numeric($field)) $field=$field.'px';
-			echo '.bsp-author-'.$role;
+			echo '.bsp-author-'.esc_html($role);
 			?> 
 			{
 				font-size: <?php echo esc_html ($field); ?>;
@@ -3193,7 +3193,7 @@ float : left ;
 	<?php 
 		$field= (!empty($data4[$role.'font_color']) ? $data4[$role.'font_color'] : '');
 		if (!empty ($field)){
-		echo '.bsp-author-'.$role;
+		echo '.bsp-author-'.esc_html($role);
 	?>
 		{
 			color: <?php echo esc_html ($field); ?>;
@@ -3205,7 +3205,7 @@ float : left ;
 	<?php 
 		$field= (!empty($data4[$role.'font']) ? $data4[$role.'font'] : '');
 		if (!empty ($field)){
-		echo '.bsp-author-'.$role;
+		echo '.bsp-author-'.esc_html($role);
 	?>
 		{
 			font-family: <?php echo esc_html ($field); ?>;
@@ -3271,7 +3271,7 @@ float : left ;
 					echo '.bsp-author-'.esc_html($role);
 		?>
 					{
-						background-color: <?php echo $background; ?>; 
+						background-color: <?php echo esc_html($background); ?>; 
 					}
 		<?php 
 				} 		
@@ -3382,7 +3382,7 @@ float : left ;
 					echo '.bsp-author-'.esc_html($role);
 		?>
 					{
-						background-color: <?php echo $background; ?>; 
+						background-color: <?php echo esc_html($background); ?>; 
 					}
 		<?php 
 				} 		
@@ -3398,7 +3398,7 @@ float : left ;
 			echo '.bsp-author-'.esc_html($role);
 		?>			
 			{
-				background-image: url( <?php echo $background; ?> );
+				background-image: url( <?php echo esc_html($background); ?> );
 				background-repeat: no-repeat;
 				height : <?php echo esc_html($image_height); ?>;
 				width : <?php echo esc_html($image_width); ?>;
@@ -3437,7 +3437,7 @@ float : left ;
 					echo '.bsp-author-'.esc_html($role);
 				?>
 					{
-						background-color: <?php echo $background; ?>; 
+						background-color: <?php echo esc_html($background); ?>; 
 					}
 				<?php 
 				} 		
@@ -3453,7 +3453,7 @@ float : left ;
 				echo '.bsp-author-'.esc_html($role);
 				?>
 				{
-					background-image: url( <?php echo $background; ?> );
+					background-image: url( <?php echo esc_html($background); ?> );
 					background-repeat: no-repeat;
 					height : <?php echo esc_html($image_height); ?>;
 					width : <?php echo esc_html($image_width); ?>;
@@ -3936,7 +3936,7 @@ $field = (!empty($bsp_style_settings_topic_preview['previewSize']) ? $bsp_style_
 		if (is_numeric($mscreen)) $mscreen.='px';
 		
 	?>
-		@media (max-width: <?php echo $mscreen; ?> ) 
+		@media (max-width: <?php echo esc_html($mscreen); ?> ) 
 		{
 		.bsp-preview:hover .bsp-previewtextm  {
 		  visibility: visible;
@@ -4841,14 +4841,14 @@ $content = '"'.'\\'.$content.'"' ;
 ?>
 
 .bbpress .forum-titles .bbp-topic-voice-count::before {
-	content: <?php echo $content; ?> ;
+	content: <?php echo esc_html($content); ?> ;
 }
 <?php
 $content = (!empty($bsp_style_settings_ti['topic_posts']) ? $bsp_style_settings_ti['topic_posts'] : 'f125');
 $content = '"'.'\\'.$content.'"' ;
 ?>
 .bbpress .forum-titles .bbp-topic-reply-count::before {
-	content: <?php echo $content; ?> ;
+	content: <?php echo esc_html($content); ?> ;
 }
 
 }
@@ -4883,14 +4883,14 @@ $content = (!empty($bsp_style_settings_f['forum_topics']) ? $bsp_style_settings_
 $content = '"'.'\\'.$content.'"' ;
 ?>
 .bbpress .forum-titles .bbp-forum-topic-count::before {
-	content: <?php echo ($content) ; ?> ;
+	content: <?php echo esc_html($content) ; ?> ;
 }
 <?php
 $content = (!empty($bsp_style_settings_f['forum_posts']) ? $bsp_style_settings_f['forum_posts'] : 'f125');
 $content = '"'.'\\'.$content.'"' ;
 ?>
 .bbpress .forum-titles .bbp-forum-reply-count::before {
-	content: <?php echo ($content); ?> ;
+	content: <?php echo esc_html($content); ?> ;
 }
 
 
@@ -4971,7 +4971,7 @@ if (!empty ($bsp_style_settings_column_display['forum_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-forum-reply-count {
-				width : <?php echo $forum_posts_width; ?> %; 
+				width : <?php echo esc_html($forum_posts_width); ?> %; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-forum-reply-count {
@@ -5007,7 +5007,7 @@ if (!empty ($bsp_style_settings_column_display['forum_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-forum-freshness {
-				width : <?php echo $forum_freshness_width; ?> %; 
+				width : <?php echo esc_html($forum_freshness_width); ?> %; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-forum-freshness {
@@ -5049,7 +5049,7 @@ if (!empty ($bsp_style_settings_column_display['topic_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-topic-title {
-				width : <?php echo $topic_name_width;?>%; 
+				width : <?php echo esc_html($topic_name_width);?>%; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-topic-title {
@@ -5070,7 +5070,7 @@ if (!empty ($bsp_style_settings_column_display['topic_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-topic-voice-count {
-				width : <?php echo $topic_topics_width; ?> %; 
+				width : <?php echo esc_html($topic_topics_width); ?> %; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-topic-voice-count {
@@ -5106,11 +5106,11 @@ if (!empty ($bsp_style_settings_column_display['topic_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-topic-reply-count {
-				width : <?php echo $topic_posts_width; ?> %; 
+				width : <?php echo esc_html($topic_posts_width); ?> %; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-topic-reply-count {
-					width : <?php echo $topic_posts_width_mobile; ?>%
+					width : <?php echo esc_html($topic_posts_width_mobile); ?>%
 				}  
 			}
 		<?php	
@@ -5142,7 +5142,7 @@ if (!empty ($bsp_style_settings_column_display['topic_activate'])) {
 		//do widths in all cases
 		?>
 			li.bbp-topic-freshness {
-				width : <?php echo $topic_freshness_width; ?> %; 
+				width : <?php echo esc_html($topic_freshness_width); ?> %; 
 			}
 			@media only screen and (max-width: 480px) {
 				li.bbp-topic-freshness {

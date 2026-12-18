@@ -167,7 +167,7 @@ function bsp_settings_admin() {
 				<?php esc_html_e('Replies', 'bbp-style-pack'); ?>
 			</th>
 			<td>
-				<?php echo '<img src="' . plugins_url( 'images/replies-admin.png',dirname(__FILE__)  ) . '" width=700px > '; ?>
+				<?php echo '<img src="' . esc_url(plugins_url( 'images/replies-admin.png',dirname(__FILE__)  )) . '" width=700px > '; ?>
 			</td>
 		</tr>
 			

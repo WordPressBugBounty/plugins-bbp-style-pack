@@ -130,13 +130,13 @@ function bsp_style_settings_block_widgets () {
 			$value4 = (!empty($bsp_style_settings_block_widgets[$name.$area4]) ? $bsp_style_settings_block_widgets[$name.$area4]  : '') ;
 			?>
 			<th>
-				<?php echo '1. '.$name0 ?>
+				<?php echo '1. '.esc_html($name0) ?>
 			</th>
 			<td>
-				<?php echo $name1 ; ?>
+				<?php echo esc_html($name1) ; ?>
 			</td>
 			<td>
-				<?php echo '<input id="'.$item1.'" class="large-text" name="'.$item1.'" type="text" value="'.esc_html( $value1 ).'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1 ).'"<br>' ; ?> 
 				<br/>
 			</td>			
 		</tr>
@@ -145,10 +145,10 @@ function bsp_style_settings_block_widgets () {
 			<td>
 			</td>
 			<td>
-				<?php echo $name2 ; ?>
+				<?php echo esc_html($name2) ; ?>
 			</td>
 			<td>
-				<?php echo '<input id="'.$item2.'" class="bsp-color-picker" name="'.$item2.'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item2).'" class="bsp-color-picker" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Click to set color - You can select from palette or enter hex value- see help for further info', 'bbp-style-pack' ); ?>
 				</label>
@@ -160,10 +160,10 @@ function bsp_style_settings_block_widgets () {
 			<td>
 			</td>
 			<td> 
-				<?php echo $name3 ; ?> 
+				<?php echo esc_html($name3) ; ?> 
 			</td>
 			<td>
-				<?php echo '<input id="'.$item3.'" class="large-text" name="'.$item3.'" type="text" value="'.esc_html( $value3 ).'"<br>' ; ?> 
+				<?php echo '<input id="'.esc_html($item3).'" class="large-text" name="'.esc_html($item3).'" type="text" value="'.esc_html( $value3 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Enter Font eg Arial - see help for further info', 'bbp-style-pack' ); ?>
 				</label>
@@ -175,10 +175,10 @@ function bsp_style_settings_block_widgets () {
 			<td>
 			</td>
 			<td>
-				<?php echo $name4 ; ?> 
+				<?php echo esc_html($name4) ; ?> 
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 					<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 					<option value="Normal">Normal</option>
 					<option value="Italic">Italic</option>

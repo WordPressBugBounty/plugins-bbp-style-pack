@@ -175,7 +175,7 @@ function bsp_bp_profile_redirect() {
         if ( bsp_buddypress_surpress_profile_pages() === true ) {
                 global $bsp_profile;
                 $url = empty( $bsp_profile['profile-redirect'] ) ? site_url() : esc_url_raw( $bsp_profile['profile-redirect'] );
-                wp_redirect( $url, 301 );
+                wp_safe_redirect( $url, 301 );
                 exit();
         }
 }
@@ -186,7 +186,7 @@ function bsp_bp_section_redirect() {
         if ( bsp_buddypress_surpress_section_pages() === true ) {
                 global $bsp_buddypress_support;
                 $url = empty( $bsp_buddypress_support['section-redirect'] ) ? site_url() : esc_url_raw( $bsp_buddypress_support['section-redirect'] );
-                wp_redirect( $url, 301 );
+                wp_safe_redirect( $url, 301 );
                 exit();
         }
 }
