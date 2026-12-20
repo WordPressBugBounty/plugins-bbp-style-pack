@@ -125,14 +125,14 @@ function bsp_translation_settings() {
 					
 						<td  >
 							<?php echo '<input id="'.esc_html($itemb).'" class="large-text" name="'.esc_html($itemb).'" type="text" value="'.esc_html( $valueb).'"<br>' ; ?>
-							<?php echo '<input type="hidden" id="bsp_style_settings_translation[count]" name="bsp_style_settings_translation[count]" value="'.$i.'">' ; ?>
+							<?php echo '<input type="hidden" id="bsp_style_settings_translation[count]" name="bsp_style_settings_translation[count]" value="'.esc_html($i).'">' ; ?>
 						</td>
 					</tr>
 				<?php
 				}
 				else {
 				$i-- ;
-				echo '<input type="hidden" id="bsp_style_settings_translation[count]" name="bsp_style_settings_translation[count]" value="'.$i.'">' ;
+				echo '<input type="hidden" id="bsp_style_settings_translation[count]" name="bsp_style_settings_translation[count]" value="'.esc_html($i).'">' ;
 					
 				}
 				

@@ -121,7 +121,7 @@ function bsp_style_settings_unread () {
 				<label class="description">
 					<?php echo '<i>' ;
 					esc_html_e( 'This Icon will be displayed:', 'bbp-style-pack') ; 
-					echo '<img src="' . $realpath . '"/></i>' ; ?>
+					echo '<img src="' . esc_url($realpath) . '"/></i>' ; ?>
 				</label>
 			</td>
 			
@@ -197,7 +197,7 @@ function bsp_style_settings_unread () {
 				<label class="description">
 				<?php echo '<i>' ;
 					esc_html_e( 'This Icon will be displayed:', 'bbp-style-pack') ; 
-					echo '<img src="' . $realpath . '"/></i>' ; ?>
+					echo '<img src="' . esc_url($realpath) . '"/></i>' ; ?>
 				</label>
 			</td>
 			

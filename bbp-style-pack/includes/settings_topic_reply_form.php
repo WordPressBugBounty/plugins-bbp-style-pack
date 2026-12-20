@@ -526,7 +526,7 @@ function bsp_style_settings_form () {
 				$item1="bsp_style_settings_form[".$area1."]" ;
 				$value1 = (!empty($bsp_style_settings_form[$area1]) ? $bsp_style_settings_form[$area1]  : '') ;
 				$value1 = trim ($value1) ;
-				echo '<b>'.$name1.'</b><br>' ;
+				echo '<b>'.esc_html($name1).'</b><br>' ;
 				esc_html_e( 'Use &lt;p&gt; to create paragraphs', 'bbp-style-pack' ) ; ?>
 			</td>
 			<td colspan=2>			
@@ -554,7 +554,7 @@ function bsp_style_settings_form () {
 				$item1="bsp_style_settings_form[".$area1."]" ;
 				$value1 = (!empty($bsp_style_settings_form[$area1]) ? $bsp_style_settings_form[$area1]  : '') ;
 				$value1 = trim ($value1) ;
-				echo '<b>'.$name1.'</b><br>' ;
+				echo '<b>'.esc_html($name1).'</b><br>' ;
 				esc_html_e('Use &lt;p&gt; to create paragraphs', 'bbp-style-pack' ) ; ?>
 			</td>
 			<td colspan=2>			
@@ -845,7 +845,7 @@ function bsp_style_settings_form () {
 			
 			<td colspan=2>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code" ' . checked( 1,$value1, false ) . ' />' ;
-				echo $name1; ?>
+				echo esc_html($name1); ?>
 				<br/>
 				<?php esc_html_e( 'bbpress displays error messages within the form.','bbp-style-pack' ); ?>
 				<br/> 

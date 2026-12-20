@@ -76,7 +76,7 @@ function bsp_style_settings_topic_order () {
 			
 			<td>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code"  ' . checked( 1,$value1, false ) . ' />' ;
-				echo $name1 ; ?>
+				echo esc_html($name1) ; ?>
 			</td>
 		</tr>
 		
@@ -192,7 +192,7 @@ function bsp_style_settings_topic_order () {
 		
 			<td>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code"  ' . checked( 1,$value1, false ) . ' />' ;
-				echo $name1 ; ?>
+				echo esc_html($name1) ; ?>
 			</td>
 			
 		<tr>
@@ -200,7 +200,7 @@ function bsp_style_settings_topic_order () {
 			<th> <?php echo esc_html($name4) ; ?> 
 			</th>
 			<td>
-			<?php echo '<input id="'.$item4.'" class="large-text" name="'.$item4.'" type="text" value="'.esc_html( $value4 ).'"<br>' ; ?> 
+			<?php echo '<input id="'.esc_html($item4).'" class="large-text" name="'.esc_html($item4).'" type="text" value="'.esc_html( $value4 ).'"<br>' ; ?> 
 			<label class="description"><?php esc_html_e( 'Enter the forum ID, or forums ID\'s separated by comma\'s,  e.g. 1615 or 1615, 1723, 1852', 'bbp-style-pack' ); ?></label><br/>
 			</td>
 		</tr>

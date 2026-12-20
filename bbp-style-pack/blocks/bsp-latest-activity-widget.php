@@ -174,6 +174,7 @@ if (!$check) return ;
 				$title = esc_html(bbp_get_topic_title( $topic_id )) ;
 				$title = str_replace('[', '&#91;', $title);
 				$title = str_replace(']', '&#93;', $title);
+				//care re escaping next line as it wipes out the '&#91;' etc. above
 				?>
 					<a class="bsp-la-reply-topic-title" href="<?php bbp_topic_permalink( $topic_id ); ?>"><?php  echo $title ; ?></a>
 				<?php } 
@@ -185,7 +186,7 @@ if (!$check) return ;
 					$excerpt = bbp_get_reply_excerpt( $reply, 50 ) ;
 					$excerpt = str_replace('[', '&#91;', $excerpt);
 					$excerpt = str_replace(']', '&#93;', $excerpt);
-					
+					//care re escaping next line as it wipes out the '&#91;' etc. above
 					echo '<a class="bsp-la-reply-topic-title " href="' . esc_url( bbp_get_reply_url( $reply ) ) . '" title="' . esc_attr( $excerpt ) . '">' . $title . '</a>';
 				} ?>
 				
@@ -252,7 +253,9 @@ if (!$check) return ;
 						$forum2 = esc_url( bbp_get_forum_permalink( $forum )) ;
 						echo '<span class="bsp-la-text">' ;
 						esc_html_e ( 'in ', 'bbp-style-pack' ) ;
-						echo '</span>' ; ?>
+						echo '</span>' ; 
+						//care re escaping next line as it wipes out the '&#91;' etc. above
+						?>
 						<a class="bsp-la-forum-title bbp-forum-title" href="<?php echo esc_url($forum2); ?>"><?php echo $forum1 ; ?></a>
 					</div>
 					<?php endif; ?>

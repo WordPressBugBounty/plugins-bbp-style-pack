@@ -74,6 +74,7 @@ defined( 'ABSPATH' ) || exit;
 				$author_link = esc_html(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' ) ));
 				$author_link = str_replace('[', '&#91;', $author_link);
 				$author_link = str_replace(']', '&#93;', $author_link);
+				//care re escaping next line as it wipes out the '&#91;' etc. above
 				echo $author_link ;
 			?></li>
 		<?php endif; ?>
@@ -84,6 +85,7 @@ defined( 'ABSPATH' ) || exit;
 				$time_since = esc_html($time_since) ;
 				$time_since = str_replace('[', '&#91;', $time_since);
 				$time_since = str_replace(']', '&#93;', $time_since);
+				//care re escaping next line as it wipes out the '&#91;' etc. above
 				echo $time_since ;
 			?></li>
 		<?php endif; ?>

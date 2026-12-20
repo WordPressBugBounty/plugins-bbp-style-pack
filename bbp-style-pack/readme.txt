@@ -3,7 +3,7 @@ Contributors: robin-w
 Tags: forum, bbpress, bbp, style
 Donate link: http://www.rewweb.co.uk/donate
 Tested up to: 7.2
-Stable tag: 6.5.5
+Stable tag: 6.5.6
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,14 +62,18 @@ To install this plugin :
 
 == Changelog ==
 
+= 6.5.6 =
+* fix a few minor issues
+
+
 = 6.5.5 =
-Security update
+* Security update
 
 = 6.5.4 =
-Fix a low risk security issue with lastest activity widget.
+* Fix a low risk security issue with lastest activity widget.
 
 = 6.5.4 =
-Fix an security issue with quotes.
+* Fix an security issue with quotes.
 
 = 6.5.3 =
 * When a user is not logged in, they get a login form under a topic.  I've added the ability to also have a "register" link if registration is allowed, so that users are encoraged to join the site. See the 'topic/reply form' tab item 16.

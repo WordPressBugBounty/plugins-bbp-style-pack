@@ -43,7 +43,7 @@ function bsp_style_settings_topic_preview () {
 			<td>	
 				<?php
 				//show style image
-				echo '<img src="' . plugins_url( 'images/topic_preview.JPG',dirname(__FILE__)  ) . '" > '; ?>
+				echo '<img src="' . esc_url(plugins_url( 'images/topic_preview.JPG',dirname(__FILE__)  ) ). '" > '; ?>
 			</td>
 		</tr>
 	</table>

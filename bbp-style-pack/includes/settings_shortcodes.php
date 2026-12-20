@@ -61,7 +61,7 @@ function bsp_shortcodes_display() {
                 </h5>
                 <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-display-topic-index]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>-min" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>-min" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                 </p>
 
         <!-- all options example --> 
@@ -83,7 +83,7 @@ function bsp_shortcodes_display() {
                         document.addEventListener("DOMContentLoaded", function() {
                                 const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
                                 changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
-                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo $show_details_message; ?>";
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
@@ -279,7 +279,7 @@ function bsp_shortcodes_display() {
                         document.addEventListener("DOMContentLoaded", function() {
                                 const changeText<?php echo esc_html($shortcode_slug); ?> = document.querySelector("#toggle-button-<?php echo esc_html($shortcode_slug); ?>");
                                 changeText<?php echo esc_html($shortcode_slug); ?>.addEventListener("click", function() {
-                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo $show_details_message; ?>";
+                                        changeText<?php echo esc_html($shortcode_slug); ?>.textContent = changeText<?php echo esc_html($shortcode_slug); ?>.textContent == "<?php echo esc_html($show_details_message); ?>" ? "<?php echo esc_html($hide_details_message); ?>" : "<?php echo esc_html($show_details_message); ?>";
                                 });
                         });
                 </script>
@@ -787,7 +787,7 @@ function bsp_shortcodes_display() {
                 </h5>
                 <p id="bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>"><tt style="border:1px solid #000;padding:12px;background-color:#f5f5f5;margin:6px;line-height:42px;">[bsp-force-login message="You must be logged in to view the forums"]</tt></p>
                 <p>
-                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo $copy_message; ?></button>
+                        <button type="button" class="button unselectable" id="copy-<?php echo esc_html($shortcode_slug); ?>" data-clipboard-action="copy" data-clipboard-target="#bsp-shortcode-<?php echo esc_html($shortcode_slug); ?>" onmousedown="return false" onselectstart="return false"><?php echo esc_html($copy_message); ?></button>
                         <button type="button" class="button" id="toggle-button-<?php echo esc_html($shortcode_slug); ?>" onclick="togglediv('toggle-<?php echo esc_html($shortcode_slug); ?>')"><?php echo esc_html($show_details_message); ?></button>
                 </p>
                 

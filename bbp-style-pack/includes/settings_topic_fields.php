@@ -85,9 +85,9 @@ function bsp_settings_topic_fields() {
 		$name_display3 = __('Show fields below the topic content' , 'bbp-style-pack');
 		$item='bsp_style_settings_topic_fields['.$name.']' ;
 		$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : 1) ;
-		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. $name_display1.'<br/>';
-		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="2" class="code" ' . checked( 2,$value, false ) . ' />'. $name_display2.'<br/>';
-		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="3" class="code" ' . checked( 3,$value, false ) . ' />'. $name_display3;
+		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. esc_html($name_display1).'<br/>';
+		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="2" class="code" ' . checked( 2,$value, false ) . ' />'. esc_html($name_display2).'<br/>';
+		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="3" class="code" ' . checked( 3,$value, false ) . ' />'. esc_html($name_display3);
 		?>
 	</td>
 	</tr>
@@ -108,7 +108,7 @@ function bsp_settings_topic_fields() {
 		<th colspan="2"><h4>
 			<?php 
 			esc_html_e('Field ', 'bbp-style-pack') ;
-			echo $i ; 
+			echo esc_html($i) ; 
 			?></h4>
 		</th>
 	</tr>
@@ -160,7 +160,7 @@ function bsp_settings_topic_fields() {
 				$item1='bsp_style_settings_topic_fields['.$name1.']' ;
 				$value1 = (!empty($bsp_style_settings_topic_fields[$name1]) ? $bsp_style_settings_topic_fields[$name1] : '') ;
 				if ($value1==' ') $value1 = '' ;
-				echo '<textarea id="'.esc_html($item1).'" class="medium-text" name="'.esc_html($item1).'" rows="10" cols="35" >'.$value1.'</textarea>' ; ?>
+				echo '<textarea id="'.esc_html($item1).'" class="medium-text" name="'.esc_html($item1).'" rows="10" cols="35" >'.esc_html($value1).'</textarea>' ; ?>
 			</td>
 		</tr>
 		<!-- checkbox to make required -->
@@ -173,7 +173,7 @@ function bsp_settings_topic_fields() {
 			$item='bsp_style_settings_topic_fields['.$name.']' ;
 			$name_display = __('Make this a required field', 'bbp-style-pack'); 
 			$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : '') ;
-			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' /> '.$name_display;
+			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' /> '.esc_html($name_display);
 			?>
 		</td>
 	</tr>
@@ -190,7 +190,7 @@ function bsp_settings_topic_fields() {
 		$name_display = __('Hide this field on the topic form', 'bbp-style-pack');
 		$item='bsp_style_settings_topic_fields['.$name.']' ;
 		$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : '') ;
-		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. $name_display;
+		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. esc_html($name_display);
 		?>
 		</td>
 	</tr>
@@ -208,7 +208,7 @@ function bsp_settings_topic_fields() {
 		$name_display = __('Hide this field on the topic', 'bbp-style-pack');
 		$item='bsp_style_settings_topic_fields['.$name.']' ;
 		$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : '') ;
-		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. $name_display;
+		echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'. esc_html($name_display);
 		?>
 		</td>
 	</tr>
@@ -233,7 +233,7 @@ function bsp_settings_topic_fields() {
 			$item='bsp_style_settings_topic_fields['.$name.']' ;
 			$name_display = __('Hide the label for this item on the topic', 'bbp-style-pack');
 			$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : '') ;
-			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'.$name_display;
+			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'.esc_html($name_display);
 			?>
 		</td>
 	</tr>
@@ -249,7 +249,7 @@ function bsp_settings_topic_fields() {
 			$item='bsp_style_settings_topic_fields['.$name.']' ;
 			$name_display = __('You can opt to hide the label if a user has not entered data, so that the label only shows if the user has entered information ', 'bbp-style-pack');
 			$value = (!empty($bsp_style_settings_topic_fields[$name]) ? $bsp_style_settings_topic_fields[$name] : '') ;
-			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'.$name_display ;
+			echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$value, false ) . ' />'.esc_html($name_display) ;
 			?>
 		</td>
 	</tr>
@@ -383,7 +383,7 @@ function bsp_settings_topic_fields() {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>
@@ -458,7 +458,7 @@ function bsp_settings_topic_fields() {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>

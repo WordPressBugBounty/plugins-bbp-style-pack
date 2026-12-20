@@ -20,7 +20,7 @@ function bsp_style_settings_theme_support() {
 
                 <p><b>
                         <?php esc_html_e ('You are using the theme ' , 'bbp-style-pack') ;
-                        echo $theme ;
+                        echo esc_html($theme) ;
                         esc_html_e (', which is a block theme also known as "Full Site Editing" or FSE theme' , 'bbp-style-pack' ) ; ?>
                 </b></p>
 				
@@ -110,10 +110,10 @@ function bsp_style_settings_theme_support() {
                                 $item1 = (!empty($bsp_style_settings_theme_support['fse_width'] ) ? $bsp_style_settings_theme_support['fse_width']  : ''); 
                                 ?>
                                 <td>
-                                <?php echo $name ; ?>
+                                <?php echo esc_html($name) ; ?>
                                 </td>
                                 <td>
-                                        <?php echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'" /><br>' ; ?> 
+                                        <?php echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'" /><br>' ; ?> 
                                         <label class="description"><?php esc_html_e( 'Default 75%', 'bbp-style-pack' ); ?></label><br/>
                                 </td>
                         </tr>
@@ -122,7 +122,7 @@ function bsp_style_settings_theme_support() {
                                 $name = __('bbPress template page for advanced FSE theme support','bbp-style-pack')  ; 
                                 ?>
                                 <td>
-                                        <?php echo $name ; ?>
+                                        <?php echo esc_html($name) ; ?>
                                 </td>
                                 <td>
                                         <?php 
@@ -144,11 +144,11 @@ function bsp_style_settings_theme_support() {
                                         <?php esc_html_e('Your forums url is ', 'bbp-style-pack'); ?>
                                 </td>
                                 <td>
-                                        <?php echo esc_url(get_site_url()).'/'.bbp_get_root_slug() ; ?>
+                                        <?php echo esc_url(get_site_url()).'/'.esc_html(bbp_get_root_slug()) ; ?>
                                         <br/>
                                         <label class="description">
                                         <?php esc_html_e( 'You can amend the \'', 'bbp-style-pack' ); 
-                                        echo bbp_get_root_slug() ;
+                                        echo esc_html(bbp_get_root_slug()) ;
                                         esc_html_e( '\' name by going to ', 'bbp-style-pack' ); 
                                         echo '<a href="' . esc_url(site_url()) . '/wp-admin/options-general.php?page=bbpress">' ; 
                                         esc_html_e('Dashboard>settings>forums', 'bbp-style-pack');
@@ -268,7 +268,7 @@ function bsp_style_settings_theme_support() {
                         <li> <?php esc_html_e('click <i> add label </i> and type in the name you wish to appear for your forums eg Forums', 'bbp-style-pack'); ?> </li>
                         <li> <?php esc_html_e('The item control box should appear, allowing you to add a link using the (-) link symbol', 'bbp-style-pack'); ?> </li>
                         <li> <?php esc_html_e('Enter you forums url, which is ', 'bbp-style-pack'); ?> 
-                        <?php echo esc_url(get_site_url()).'/'.bbp_get_root_slug() ; ?>
+                        <?php echo esc_url(get_site_url()).'/'.esc_html(bbp_get_root_slug()) ; ?>
                         </li>
                         <li> <?php esc_html_e('Remember to press the \'enter\' button when creating a link - this is a wordpress bug, not under my control, and clicking the mouse when complete will NOT save the link.', 'bbp-style-pack'); ?> 
                         </ul>
@@ -287,9 +287,9 @@ function bsp_style_settings_theme_support() {
                 <p><b>
                         <?php 
                                 esc_html_e ('You are using the ' , 'bbp-style-pack') ;
-                                echo $theme ;
+                                echo esc_html($theme) ;
                                 esc_html_e (' theme (or a child theme of this theme) version ' , 'bbp-style-pack') ;
-                                echo $version ;
+                                echo esc_html($version) ;
                                 if ($version == '4.0.2')  esc_html_e (' which has issues whereby bbpress Profiles, search and views do not work properly' , 'bbp-style-pack' ) ; 
                                 else esc_html_e (' which has an issue whereby bbpress views do not work properly' , 'bbp-style-pack' ) ; 
                                 esc_html_e (' - enable support fix to correct this' , 'bbp-style-pack' ) ; 
@@ -347,7 +347,7 @@ function bsp_style_settings_theme_support() {
 
                 <p><b>
                         <?php esc_html_e ('You are using the ' , 'bbp-style-pack') ;
-                        echo $theme ;
+                        echo esc_html($theme) ;
                         esc_html_e (' theme (or a child theme of this theme) which has an issue whereby bbpress Profiles and bbpress search may not work properly' , 'bbp-style-pack' ) ; ?>
                 </b></p>
                 <p>
@@ -382,7 +382,7 @@ function bsp_style_settings_theme_support() {
 
                 <p><b>
                         <?php esc_html_e ('You are using the ' , 'bbp-style-pack') ;
-                        echo $theme ;
+                        echo esc_html($theme) ;
                         esc_html_e (' theme (or a child theme of this theme)' , 'bbp-style-pack' ) ; ?>
                 </b></p>
                 <p>
@@ -449,7 +449,7 @@ function bsp_style_settings_theme_support() {
 
                 <p><b>
                         <?php esc_html_e ('You are using the ' , 'bbp-style-pack') ;
-                        echo $theme ;
+                        echo esc_html($theme) ;
                         esc_html_e (' theme (or a child theme of this theme)' , 'bbp-style-pack' ) ; ?>
                 </b></p>
                 <p>

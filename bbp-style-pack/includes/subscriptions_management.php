@@ -82,7 +82,7 @@ function bsptoolkit_forum_subscrip_metabox() {
 		$users_arr = bbp_get_forum_subscribers($forum_id);
 		$subscriber_count = count($users_arr);
 		
-		echo '<a class="preview button" href="' . esc_url(site_url()) . '/wp-admin/edit.php?post_type=forum&page=forum_subscriptions&forum_id=' . esc_html($forum_id) . '">'; esc_html_e('Manage Subscriptions', 'bbp-style-pack'); echo ' (' . $subscriber_count . ')</a>';
+		echo '<a class="preview button" href="' . esc_url(site_url()) . '/wp-admin/edit.php?post_type=forum&page=forum_subscriptions&forum_id=' . esc_html($forum_id) . '">'; esc_html_e('Manage Subscriptions', 'bbp-style-pack'); echo ' (' . esc_html($subscriber_count) . ')</a>';
 	}
 	echo '<br>';
 	echo '<br>';
@@ -149,7 +149,7 @@ function bsptksub_manage_topic_column($column_name, $id) {
                         $url = site_url( '/wp-admin/edit.php?post_type=forum&page=forum_subscriptions&topic_id=' . $id );
                         $users_arr = bbp_get_topic_subscribers($id);
                         $subscriber_count = count($users_arr);
-                        echo '<a href="' . $url . '">' . $subscriber_count .' '.__('subscriber(s)', 'bbp-style-pack' ).'</a>';
+                        echo '<a href="' . esc_url($url) . '">' . esc_html($subscriber_count) .' '.esc_html__('subscriber(s)', 'bbp-style-pack' ).'</a>';
                         break;
                 default:
                         break;
@@ -210,18 +210,18 @@ function bsp_forum_subscriptions_page() {
 	
 	// Security check: only if user can publish_forums (standard Moderators and Keymasters)
 	if (!bbp_current_user_can_publish_forums()) {
-		echo __('Sorry, you do not have enough permissions', 'bbp-style-pack');
+		echo esc_html__('Sorry, you do not have enough permissions', 'bbp-style-pack');
 		return;
 	}
 	
 	if (!(isset($_GET['forum_id']) || isset($_GET['user_id']) || isset($_GET['topic_id']))) {
 		// Get forum list here to start
 	//This is shown in dashboard>forums>subscriptions
-		echo '<h1>'.__('Manage Subscriptions', 'bbp-style-pack').'</h1>';
+		echo '<h1>'.esc_html__('Manage Subscriptions', 'bbp-style-pack').'</h1>';
 		
-		echo '<p>'.__('To manage subscriptions of a forum', 'bbp-style-pack').', <a href="' . site_url() . '/wp-admin/edit.php?post_type=forum' . '">'.__('edit the forums', 'bbp-style-pack').'</a>'.__(' and click on "Subscriptions" as an action of the forum, or edit the forum and find the "Manage Subscriptions" button (somewhere below the Forum Attributes)', 'bbp-style-pack').'</p>';
-		echo '<p>'.__('To manage subscriptions of topics', 'bbp-style-pack').', <a href="' . site_url() . '/wp-admin/edit.php?post_type=topic' . '">'.__('edit the topics', 'bbp-style-pack').'</a>'.__(' and find "Subscriptions" as an action for each topic.', 'bbp-style-pack').'</p>';
-		echo '<p>'.__('To manage subscriptions for a user', 'bbp-style-pack').', <a href="' . site_url() . '/wp-admin/users.php' . '">'.__('edit the users', 'bbp-style-pack').'</a>'.__(' and find "Subscriptions" as an action for each user.', 'bbp-style-pack').'</p>';
+		echo '<p>'.esc_html__('To manage subscriptions of a forum', 'bbp-style-pack').', <a href="' . esc_url(site_url()) . '/wp-admin/edit.php?post_type=forum' . '">'.esc_html__('edit the forums', 'bbp-style-pack').'</a>'.esc_html__(' and click on "Subscriptions" as an action of the forum, or edit the forum and find the "Manage Subscriptions" button (somewhere below the Forum Attributes)', 'bbp-style-pack').'</p>';
+		echo '<p>'.esc_html__('To manage subscriptions of topics', 'bbp-style-pack').', <a href="' . esc_url(site_url()) . '/wp-admin/edit.php?post_type=topic' . '">'.esc_html__('edit the topics', 'bbp-style-pack').'</a>'.esc_html__(' and find "Subscriptions" as an action for each topic.', 'bbp-style-pack').'</p>';
+		echo '<p>'.esc_html__('To manage subscriptions for a user', 'bbp-style-pack').', <a href="' . esc_url(site_url()) . '/wp-admin/users.php' . '">'.esc_html__('edit the users', 'bbp-style-pack').'</a>'.esc_html__(' and find "Subscriptions" as an action for each user.', 'bbp-style-pack').'</p>';
 		return;
 	}
 	
@@ -292,8 +292,8 @@ function bsp_manage_forum_subscriptions () {
 	global $wpdb;
 	$forum_id = absint( filter_var( $_GET['forum_id'], FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH ) );
 		if (bbp_is_forum_category($forum_id)) {
-			echo '<h1>'.__('Manage Subscriptions', 'bbp-style-pack').'</h1>';
-			_e('Categories do not have subscriptions...', 'bbp-style-pack');
+			echo '<h1>'.esc_html__('Manage Subscriptions', 'bbp-style-pack').'</h1>';
+			esc_html_e('Categories do not have subscriptions...', 'bbp-style-pack');
 			return;
 		}
 
@@ -339,22 +339,22 @@ function bsp_manage_forum_subscriptions () {
 		$all_users = get_users( $args );
 		
 		//echo '<h1><b>Manage subscriptions</b> for forum: ' . bbp_get_forum_title($forum_id) . '</h1>'; 
-		echo '<h1><b>'.__('Manage Subscriptions', 'bbp-style-pack').'</b> '.__('for forum: ', 'bbp-style-pack');
-		echo bbp_get_forum_title($forum_id) . '</h1>';
-		echo '<h3>' . bbp_get_forum_content($forum_id) . '</h3>'; 
+		echo '<h1><b>'.esc_html__('Manage Subscriptions', 'bbp-style-pack').'</b> '.__('for forum: ', 'bbp-style-pack');
+		echo esc_html(bbp_get_forum_title($forum_id)) . '</h1>';
+		echo '<h3>' . esc_html(bbp_get_forum_content($forum_id)) . '</h3>'; 
 		echo '<form action="" method="post" id="bsptksubform">';
 		echo '<select name="action">';
-		echo '<option value="">'.__('Select Option' , 'bbp-style-pack').'</option>';
-		echo '<option value="Subscribe">'.__('Subscribe' , 'bbp-style-pack').'</option>';
-		echo '<option value="Unsubscribe">'.__('Unsubscribe','bbp-style-pack').'</option>';
+		echo '<option value="">'.esc_html__('Select Option' , 'bbp-style-pack').'</option>';
+		echo '<option value="Subscribe">'.esc_html__('Subscribe' , 'bbp-style-pack').'</option>';
+		echo '<option value="Unsubscribe">'.esc_html__('Unsubscribe','bbp-style-pack').'</option>';
 		echo '</select>&nbsp;&nbsp;';
 		echo '<input type="submit" name="bsptksubsubmit" value="'; 
-		_e('Apply', 'bbp-style-pack'); 
+		esc_html_e('Apply', 'bbp-style-pack'); 
 		echo '" />';
 		echo '<br><br>';
 		
 		echo '<table id="bsptksub-table" class="wp-list-table widefat striped">';
-		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>ID</b></th><th><b>'.__('Name', 'bbp-style-pack').'</b></th><th><b>'.__('Subscriptions', 'bbp-style-pack').'</b></th><th><b>'.__('Roles' , 'bbp-style-pack').'</b></th></tr>';
+		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>ID</b></th><th><b>'.esc_html__('Name', 'bbp-style-pack').'</b></th><th><b>'.esc_html__('Subscriptions', 'bbp-style-pack').'</b></th><th><b>'.esc_html__('Roles' , 'bbp-style-pack').'</b></th></tr>';
 		$i = 0;
 		$cap_with_prefix = $wpdb->prefix . 'capabilities';
 		foreach ( $all_users as $user ) {
@@ -374,16 +374,16 @@ function bsp_manage_forum_subscriptions () {
 			$user_det = bsp_get_user_details ($user) ;
 			//Show table
 			echo '<tr>';
-			echo '<td><input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.$user_id.'" name="bsptksubcb[]" value="' . $user_id . '"></td>';
-			echo '<td>' . $user->ID . '</td><td>' . $user_det ;
+			echo '<td><input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.esc_html($user_id).'" name="bsptksubcb[]" value="' . esc_html($user_id) . '"></td>';
+			echo '<td>' . esc_html($user->ID) . '</td><td>' . $user_det ;
 			bsp_not_allowed_subscription_emails ($user_id) ;	
-			echo '</td><td>' . $is_subscribed . '</td>';
+			echo '</td><td>' . esc_html($is_subscribed) . '</td>';
 			echo '<td>' . implode(", ", $roles) . '</td>';
 			echo '</tr>';
 			$i++;
 		}
 		echo '</table>';
-		echo '<input type="hidden" name="forum_id" value="' . $forum_id . '" />';
+		echo '<input type="hidden" name="forum_id" value="' . esc_html($forum_id) . '" />';
 		echo '</form>';
 		echo '<br>';
 		// Paging
@@ -401,9 +401,9 @@ function bsp_manage_forum_subscriptions () {
 			$prev_page = '';
 			$prev_page_sign = '&nbsp;';
 		}
-		echo '<a class="next-page" href="' . $prev_page . '"><span class="screen-reader-text">'.__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . $prev_page_sign . '</span></a>';
-		echo __('Page ', 'bbp-style-pack'). $paged . ' ';
-		echo '<a class="next-page" href="' . $next_page . '"><span class="screen-reader-text">'.__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
+		echo '<a class="next-page" href="' . esc_url($prev_page) . '"><span class="screen-reader-text">'.esc_html__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . esc_html($prev_page_sign) . '</span></a>';
+		echo esc_html__('Page ', 'bbp-style-pack'). esc_html($paged) . ' ';
+		echo '<a class="next-page" href="' . esc_url($next_page) . '"><span class="screen-reader-text">'.esc_html__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
 }
 
 
@@ -453,23 +453,23 @@ function bsp_manage_topic_subscriptions() {
 		
 		
 		echo '<h1><b>'.__('Manage Subscriptions', 'bbp-style-pack').'</b> '.__('for topic: ', 'bbp-style-pack');
-		echo bbp_get_topic_title($topic_id) . '</h1>';
+		echo esc_html(bbp_get_topic_title($topic_id)) . '</h1>';
 
 		
-		echo '<h3>' . bbp_get_topic_content($topic_id) . '</h3>'; 
+		echo '<h3>' . esc_html(bbp_get_topic_content($topic_id)) . '</h3>'; 
 		echo '<form action="" method="post" id="bsptksubform">';
 		echo '<select name="action">';
-		echo '<option value="">'.__('Select Option' , 'bbp-style-pack').'</option>';
-		echo '<option value="Subscribe">'.__('Subscribe Selected Users' , 'bbp-style-pack').'</option>';
-		echo '<option value="Unsubscribe">'.__('Unsubscribe Selected Users','bbp-style-pack').'</option>';
+		echo '<option value="">'.esc_html__('Select Option' , 'bbp-style-pack').'</option>';
+		echo '<option value="Subscribe">'.esc_html__('Subscribe Selected Users' , 'bbp-style-pack').'</option>';
+		echo '<option value="Unsubscribe">'.esc_html__('Unsubscribe Selected Users','bbp-style-pack').'</option>';
 		echo '</select>&nbsp;&nbsp;';
 		echo '<input type="submit" name="bsptksubsubmit" value="'; 
-		_e('Apply', 'bbp-style-pack'); 
+		esc_html_e('Apply', 'bbp-style-pack'); 
 		echo '" />';
 		echo '<br><br>';
 		
 		echo '<table id="bsptksub-table" class="wp-list-table widefat striped">';
-		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>ID</b></th><th><b>'.__('Name', 'bbp-style-pack').'</b></th><th><b>'.__('Subscriptions', 'bbp-style-pack').'</b></th><th><b>'.__('Roles' , 'bbp-style-pack').'</b></th></tr>';
+		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>ID</b></th><th><b>'.esc_html__('Name', 'bbp-style-pack').'</b></th><th><b>'.esc_html__('Subscriptions', 'bbp-style-pack').'</b></th><th><b>'.esc_html__('Roles' , 'bbp-style-pack').'</b></th></tr>';
 		
 		
 		$i = 0;
@@ -492,13 +492,13 @@ function bsp_manage_topic_subscriptions() {
 			$user_det = bsp_get_user_details ($user) ;
 			//Show table
 			echo '<tr>';
-			echo '<td><input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.$user_id.'" name="bsptksubcb[]" value="' . $user_id . '"></td>';
+			echo '<td><input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.esc_html($user_id).'" name="bsptksubcb[]" value="' . esc_html($user_id) . '"></td>';
 			echo '<td>' ;
-			echo $user->ID ;
+			echo esc_html($user->ID) ;
 			echo '</td><td>' ;
-			echo $user_det ;
+			echo esc_html($user_det) ;
 			bsp_not_allowed_subscription_emails ($user_id) ;	
-			echo '</td><td>' . $is_subscribed . '</td>';
+			echo '</td><td>' . esc_html($is_subscribed) . '</td>';
 			echo '<td>' . implode(", ", $gen_roles) ;
 			
 			echo '</td>' ;
@@ -506,7 +506,7 @@ function bsp_manage_topic_subscriptions() {
 			$i++;
 		}
 		echo '</table>';
-		echo '<input type="hidden" name="topic_id" value="' . $topic_id . '" />';
+		echo '<input type="hidden" name="topic_id" value="' . esc_html($topic_id) . '" />';
 		echo '</form>';
 		echo '<br>';
 		// Paging
@@ -524,9 +524,9 @@ function bsp_manage_topic_subscriptions() {
 			$prev_page = '';
 			$prev_page_sign = '&nbsp;';
 		}
-		echo '<a class="next-page" href="' . $prev_page . '"><span class="screen-reader-text">'.__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . $prev_page_sign . '</span></a>';
-		echo __('Page ', 'bbp-style-pack'). $paged . ' ';
-		echo '<a class="next-page" href="' . $next_page . '"><span class="screen-reader-text">'.__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
+		echo '<a class="next-page" href="' . esc_url($prev_page) . '"><span class="screen-reader-text">'.esc_html__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . esc_html($prev_page_sign) . '</span></a>';
+		echo esc_html__('Page ', 'bbp-style-pack'). esc_html($paged) . ' ';
+		echo '<a class="next-page" href="' . esc_url($next_page) . '"><span class="screen-reader-text">'.esc_html__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
 }
 
 function bsp_manage_user_subscriptions() {
@@ -576,22 +576,22 @@ function bsp_manage_user_subscriptions() {
 		// User details
 		$user = get_userdata($user_id);
 		$user_det = bsp_get_user_details ($user) ;
-		echo '<h1><b>'.__('Manage Subscriptions', 'bbp-style-pack').'</b> '.__('for user: ', 'bbp-style-pack');
-		echo bsp_get_user_details ($user). '</h1>';
+		echo '<h1><b>'.esc_html__('Manage Subscriptions', 'bbp-style-pack').'</b> '.esc_html__('for user: ', 'bbp-style-pack');
+		echo esc_html(bsp_get_user_details ($user)). '</h1>';
 		echo '<h2>Forum subscriptions</h2>';
 		echo '<form action="" method="post" id="bsptksubform">';
 		echo '<select name="action">';
-		echo '<option value="">'.__('Select Option' , 'bbp-style-pack').'</option>';
-		echo '<option value="Subscribe">'.__('Subscribe to Selected Forums' , 'bbp-style-pack').'</option>';
-		echo '<option value="Unsubscribe">'.__('Unsubscribe from Selected Forums','bbp-style-pack').'</option>';
+		echo '<option value="">'.esc_html__('Select Option' , 'bbp-style-pack').'</option>';
+		echo '<option value="Subscribe">'.esc_html__('Subscribe to Selected Forums' , 'bbp-style-pack').'</option>';
+		echo '<option value="Unsubscribe">'.esc_html__('Unsubscribe from Selected Forums','bbp-style-pack').'</option>';
 		echo '</select>&nbsp;&nbsp;';
 		echo '<input type="submit" name="bsptkfrsubsubmit" value="';
-		_e('Apply', 'bbp-style-pack'); 
+		esc_html_e('Apply', 'bbp-style-pack'); 
 		echo '" />';
 		echo '&nbsp;';
 		bsp_not_allowed_subscription_emails ($user_id, true) ;
 		echo '<table id="bsptksub-table" class="wp-list-table widefat striped">';
-		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>'.__('Forum Name', 'bbp-style-pack').' </b></th></tr>';
+		echo '<tr><th class="check-column"><input type="checkbox" id="bsptksubcbgroup_master" onchange="bsptksubtoggleall(this,\'bsptksubcbgroup\')" /></th><th><b>'.esc_html__('Forum Name', 'bbp-style-pack').' </b></th></tr>';
 		$i = 0;
 		//
 		?>
@@ -601,9 +601,9 @@ function bsp_manage_user_subscriptions() {
 		$all_forums = bsptoolkit_forum_structure();
 		foreach ($all_forums as $myforum) {
 			echo '<tr><td>' ;
-			echo '<input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.$myforum['id'].'" name="bsptksubcb[]" value="'.$myforum['id'].'" ';
+			echo '<input type="checkbox" class="bsptksubcbgroup" id="bsptksubcb_'.esc_html($myforum['id']).'" name="bsptksubcb[]" value="'.esc_html($myforum['id']).'" ';
 			echo '>' ; //end of input type
-			echo '</td><td>'.$myforum['title'].'</td>';
+			echo '</td><td>'.esc_html($myforum['title']).'</td>';
 			echo '<td>' ;		
 			// Check subscription
 			$is_subscribed = bbp_is_user_subscribed_to_forum($user_id, $myforum['id']);
@@ -612,7 +612,7 @@ function bsp_manage_user_subscriptions() {
 			} else {
 				$is_subscribed = '&nbsp;&nbsp;<button disabled class="subscr-no-button">'.__('Unsubscribed', 'bbp-style-pack').'</button>';
 			}
-			echo $is_subscribed.'</td></tr>' ;
+			echo esc_html($is_subscribed).'</td></tr>' ;
 		}	
 		?>
 		
@@ -620,7 +620,7 @@ function bsp_manage_user_subscriptions() {
 		</tr>
 		</table>
 		<?php
-		echo '<input type="hidden" name="user_id" value="' . $user_id . '" />';
+		echo '<input type="hidden" name="user_id" value="' . esc_html($user_id) . '" />';
 		echo '</form>';
 		echo '<br>';
 		// Paging
@@ -638,20 +638,20 @@ function bsp_manage_user_subscriptions() {
 			$prev_page = '';
 			$prev_page_sign = '&nbsp;';
 		}
-		echo '<a class="next-page" href="' . $prev_page . '"><span class="screen-reader-text">'.__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . $prev_page_sign . '</span></a>';
-		echo __('Page ', 'bbp-style-pack'). $paged . ' ';
-		echo '<a class="next-page" href="' . $next_page . '"><span class="screen-reader-text">'.__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
+		echo '<a class="next-page" href="' . esc_url($prev_page) . '"><span class="screen-reader-text">'.esc_html__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . esc_html($prev_page_sign) . '</span></a>';
+		echo esc_html__('Page ', 'bbp-style-pack'). esc_html($paged) . ' ';
+		echo '<a class="next-page" href="' . esc_url($next_page) . '"><span class="screen-reader-text">'.esc_html__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
 	
 		
 		echo '<br><br>';
-		echo '<h2>'.__('Remove Topic subscriptions', 'bbp-style-pack').'</h2>';
+		echo '<h2>'.esc_html__('Remove Topic subscriptions', 'bbp-style-pack').'</h2>';
 		echo '<form action="" method="post" id="bsptksubtopform">';
 		echo '<select name="action">';
-		echo '<option value="">'.__('Select Option' , 'bbp-style-pack').'</option>';
-		echo '<option value="Unsubscribe">'.__('Unsubscribe from Selected Topics','bbp-style-pack').'</option>';
+		echo '<option value="">'.esc_html__('Select Option' , 'bbp-style-pack').'</option>';
+		echo '<option value="Unsubscribe">'.esc_html__('Unsubscribe from Selected Topics','bbp-style-pack').'</option>';
 		echo '</select>&nbsp;&nbsp;';
 		echo '<input type="submit" name="bsptksubsubmit" value="'; 
-		_e('Apply', 'bbp-style-pack'); 
+		esc_html_e('Apply', 'bbp-style-pack'); 
 		echo '" />';
 		echo '&nbsp;';
 		bsp_not_allowed_subscription_emails ($user_id, true) ;	
@@ -664,13 +664,13 @@ function bsp_manage_user_subscriptions() {
 		foreach($topic_ids as $topic_id) {
 			//Show table
 			echo '<tr>';
-			echo '<td><input type="checkbox" class="bsptksubtopcbgroup" id="bsptksubtopcb_'.$topic_id.'" name="bsptksubtopcb[]" value="' . $topic_id . '"></td>';
-			echo '<td>' . $topic_id . '</td><td>' . bbp_get_topic_title($topic_id) . '</td><td>' . bsptoolkit_removehtml_and_cutwords(bbp_get_topic_content($topic_id) , 50) . '</td>';
+			echo '<td><input type="checkbox" class="bsptksubtopcbgroup" id="bsptksubtopcb_'.esc_html($topic_id).'" name="bsptksubtopcb[]" value="' .esc_html( $topic_id) . '"></td>';
+			echo '<td>' . esc_html($topic_id) . '</td><td>' . esc_html(bbp_get_topic_title($topic_id)) . '</td><td>' . esc_html(bsptoolkit_removehtml_and_cutwords(bbp_get_topic_content($topic_id)) , 50) . '</td>';
 			echo '</tr>';
 			$i++;
 		}
 		echo '</table>';
-		echo '<input type="hidden" name="user_id" value="' . $user_id . '" />';
+		echo '<input type="hidden" name="user_id" value="' . esc_html($user_id) . '" />';
 		echo '</form>';
 		echo '<br>';
 		// Paging
@@ -695,9 +695,9 @@ function bsp_manage_user_subscriptions() {
 			$prev_page = '';
 			$prev_page_sign = '&nbsp;';
 		}
-		echo '<a class="next-page" href="' . $prev_page . '"><span class="screen-reader-text">'.__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . $prev_page_sign . '</span></a>';
-		echo __('Page ', 'bbp-style-pack'). $paged . ' ';
-		echo '<a class="next-page" href="' . $next_page . '"><span class="screen-reader-text">'.__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
+		echo '<a class="next-page" href="' . esc_url($prev_page) . '"><span class="screen-reader-text">'.esc_html__('Prev Page', 'bbp-style-pack').' </span><span class="tablenav-pages-navspan" aria-hidden="true">' . $prev_page_sign . '</span></a>';
+		echo __('Page ', 'bbp-style-pack'). esc_html($paged) . ' ';
+		echo '<a class="next-page" href="' . esc_url($next_page) . '"><span class="screen-reader-text">'.esc_html__('Next Page', 'bbp-style-pack').'</span><span class="tablenav-pages-navspan" aria-hidden="true">&rsaquo;</span></a>';
 		echo '<br><br>';
 }
 
@@ -713,16 +713,16 @@ function bsp_not_allowed_subscription_emails ($user_id, $user_management= false)
 			if (!empty ($user_management)) {
 				echo '<h2>' ;
 				/* translators: %1$s a link, %2$s is a link2 */
-				printf( esc_html__( ' WARNING: The setting in item 3 in %1$s settings %2$s overrides these user settings. ', 'bbp-style-pack' ), $link, $link2) ;
+				printf( esc_html__( ' WARNING: The setting in item 3 in %1$s settings %2$s overrides these user settings. ', 'bbp-style-pack' ), esc_url($link), esc_html($link2)) ;
 				/* translators: %s - user role,  */				
-				printf( esc_html__('The %s role this user has is set to not send subscription emails', 'bbp-style-pack' ), bbp_get_user_display_role($user_id) );
+				printf( esc_html__('The %s role this user has is set to not send subscription emails', 'bbp-style-pack' ), esc_html(bbp_get_user_display_role($user_id) ));
 				echo '</h2>' ;
 			}
 			else {
 				/* translators: %1$s is a link, %2$s is a link2, */
-				printf( esc_html__( ' WARNING: The setting in item 3 in %1$s settings %2$s overrides this individual setting. ', 'bbp-style-pack' ), $link, $link2) ; 
+				printf( esc_html__( ' WARNING: The setting in item 3 in %1$s settings %2$s overrides this individual setting. ', 'bbp-style-pack' ), esc_url($link), esc_html($link2)) ; 
 				/* translators: %s - user role,  */	
-				printf( esc_html__('The %s role is set to not send subscription emails', 'bbp-style-pack' ), bbp_get_user_display_role($user_id) );
+				printf( esc_html__('The %s role is set to not send subscription emails', 'bbp-style-pack' ), esc_html(bbp_get_user_display_role($user_id) ));
 			}
 			echo '</b></p>' ;
 		}

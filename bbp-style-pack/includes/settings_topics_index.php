@@ -78,7 +78,7 @@ function bsp_style_settings_ti () {
 				<?php echo '1. '.esc_html($name0) ?>
 			</th>
 			<td style="width:200px">
-				<?php echo $name1 ; ?> 
+				<?php echo esc_html($name1) ; ?> 
 			</td>
 			<td>
 				<?php echo '<input id="'.esc_html($item1).'" class="small-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1 ).'"<br>' ; ?> 
@@ -193,7 +193,7 @@ function bsp_style_settings_ti () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>
@@ -308,7 +308,7 @@ function bsp_style_settings_ti () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>
@@ -384,7 +384,7 @@ function bsp_style_settings_ti () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 				<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 				<option value="Normal">Normal</option>
 				<option value="Italic">Italic</option>
@@ -1224,7 +1224,7 @@ function bsp_style_settings_ti () {
 			?>
 			<td colspan=2>
 				<?php echo '<input name="'.esc_html($item1).'" id="'.esc_html($item1).'" type="checkbox" value="1" class="code" ' . checked( 1,$value1, false ) . ' />' ;
-				echo $name0 ;
+				echo esc_html($name0) ;
 				?>
 			</td>
 		</tr>
@@ -1257,7 +1257,7 @@ function bsp_style_settings_ti () {
 		<tr>
 		<td></td>
 		<td colspan=2>
-		<?php echo $help ;
+		<?php echo esc_html($help) ;
 		echo '<a href= "https://azuliadesigns.com/wordpress/wordpress-dashicons-cheat-sheet/" target="_blank"> https://azuliadesigns.com/wordpress/wordpress-dashicons-cheat-sheet/</a>' ;
 		?>
 		</td>

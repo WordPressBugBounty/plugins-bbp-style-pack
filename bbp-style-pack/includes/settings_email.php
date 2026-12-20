@@ -180,7 +180,7 @@ function bsp_style_settings_email () {
                                 // is this role in the current set roles to email? if so,, set to checked
                                 $checked = in_array( $role, $value1 ) ? true : false;
                                 // display input checkbox  for for role
-                                echo '<input name="' .esc_html($item1). '[' . esc_html($role) . ']" id="' .esc_html($item1). '[' . esc_html($role) . ']" type="checkbox" value="' . $role . '" class="code" ' . checked( true, $checked, false ) . ' /> ' . $role_values['name'];
+                                echo '<input name="' .esc_html($item1). '[' . esc_html($role) . ']" id="' .esc_html($item1). '[' . esc_html($role) . ']" type="checkbox" value="' . esc_html($role) . '" class="code" ' . checked( true, $checked, false ) . ' /> ' . esc_html($role_values['name']);
                                 echo '<br/>';
                         }
                         // include a hidden value so that we can preserve not sending emails for any role if site admin unchecked all and saved

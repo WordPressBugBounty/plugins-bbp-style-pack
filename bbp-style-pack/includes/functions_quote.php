@@ -103,9 +103,39 @@ add_action ('wp_ajax_nopriv_get_status_by_ajax' , 'bsp_function');
 function bsp_function() {
 	//check_ajax_referrer
 	//this comes from the variables set in generate_css.php wp_localise_script function
-	wp_verify_nonce( $_POST['security'], 'get_id_content' );
+	check_ajax_referer( 'get_id_content', 'security' ); 
 	global $bsp_style_settings_quote;
-	$id = absint( filter_var( $_POST['id'], FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH ) );
+
+    $id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+    if ( ! $id ) {
+        wp_die( '', '', array( 'response' => 400 ) );
+    }
+
+    if ( bbp_is_reply( $id ) ) {
+        $forum_id = bbp_get_reply_forum_id( $id );
+        $status   = bbp_get_reply_status( $id );
+        $is_reply = true;
+    } elseif ( bbp_is_topic( $id ) ) {
+        $forum_id = bbp_get_topic_forum_id( $id );
+        $status   = bbp_get_topic_status( $id );
+        $is_reply = false;
+    } else {
+        wp_die( '', '', array( 'response' => 404 ) );
+    }
+
+    if ( 'publish' !== $status ) {
+        wp_die( '', '', array( 'response' => 403 ) );
+    }
+
+    if ( ! bbp_user_can_view_forum( array( 'forum_id' => $forum_id ) ) ) {
+        wp_die( '', '', array( 'response' => 403 ) );
+    }
+
+    if ( $is_reply && bbp_is_reply_private( $id )
+         && ! current_user_can( 'read_private_replies' ) ) {
+        wp_die( '', '', array( 'response' => 403 ) );
+    }
+
 	//set up elements
 	$preamble = (!empty ($bsp_style_settings_quote['quote_preamble'] ) ? $bsp_style_settings_quote['quote_preamble'] : 'On' );
 	$conclusion = (!empty ($bsp_style_settings_quote['conclusion'] ) ? $bsp_style_settings_quote['conclusion'] : 'said' );
@@ -186,10 +216,10 @@ function bsp_function() {
 		while($i<=$total_items) {
                         //then work out which is active and output
                         if (!empty($order[$i])) {
-                                if ($order[$i] == 'preamble_order') echo esc_html($preamble);
-                                if ($order[$i] == 'date_order') echo esc_html($date);
-                                if ($order[$i] == 'author_order') echo esc_html($author);
-                                if ($order[$i] == 'conclusion_order') echo esc_html($conclusion);
+                                if ($order[$i] == 'preamble_order') echo $preamble;
+                                if ($order[$i] == 'date_order') echo $date;
+                                if ($order[$i] == 'author_order') echo $author;
+                                if ($order[$i] == 'conclusion_order') echo $conclusion;
                         }
                         $i++;
                         echo ' ';
@@ -197,7 +227,7 @@ function bsp_function() {
 		
 	//output
 	echo '</div>';
-	echo esc_html($content);
+	echo  $content;
 	echo '</blockquote>';
 	echo '<br>'	;
         wp_die();

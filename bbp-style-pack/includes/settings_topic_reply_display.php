@@ -90,7 +90,7 @@ function bsp_style_settings_t () {
 			<td>
 			</td>
 			<td style="vertical-align: top;"> 
-				<?php echo $name2 ; ?> 
+				<?php echo esc_html($name2) ; ?> 
 			</td>
 			<td>
 				<?php echo '<input id="'.esc_html($item2).'" class="bsp-color-picker" name="'.esc_html($item2).'" type="text" value="'.esc_html( $value2 ).'"<br>' ; ?> 
@@ -196,7 +196,7 @@ function bsp_style_settings_t () {
 				<?php echo '4. '.esc_html($name0) ?>
 			</th>
 			<td style="vertical-align: top;">
-				<?php echo $name1 ; ?>
+				<?php echo esc_html($name1) ; ?>
 			</td>
 			<td>
 				<?php echo '<input id="'.esc_html($item1).'" class="bsp-color-picker" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1 ).'"<br>' ; ?> 
@@ -432,7 +432,7 @@ function bsp_style_settings_t () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 					<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 					<option value="Normal">Normal</option>
 					<option value="Italic">Italic</option>
@@ -672,7 +672,7 @@ function bsp_style_settings_t () {
 				<?php echo esc_html($name4) ; ?>
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 					<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 					<option value="Normal">Normal</option>
 					<option value="Italic">Italic</option>
@@ -826,7 +826,11 @@ function bsp_style_settings_t () {
 				<label class="description" for="bsp_settings_t[mentionsactivate]">
 					<?php esc_html_e( 'NOTES ', 'bbp-style-pack' ); ?>
 					<br/>
-					<?php esc_html_e( '1. This ONLY adds the @mention description shown above for the user.  @mentions is available with Buddypress or by using the <a href = "https://wordpress.org/plugins/bbp-mentions-email-notifications/" target="_blank"> bbp-mentions-email-notifications</a> plugin, and either will need to be activated for this to be useful !', 'bbp-style-pack' ); ?>
+					<?php esc_html_e( '1. This ONLY adds the @mention description shown above for the user.  @mentions is available with Buddypress or by using the', 'bbp-style-pack' ); 
+					echo ' <a href ='.esc_url("https://wordpress.org/plugins/bbp-mentions-email-notifications/").'>' ;
+					echo esc_html('bbp-mentions-email-notifications','bbp-style-pack' ); 
+					echo '</a> ' ;
+					echo esc_html('plugin, and either will need to be activated for this to be useful !', 'bbp-style-pack' ); ?>
 					<br/>
 					<?php esc_html_e( '2. This will show the user\'s \'nicename\' which may be different from the display name shown above it. Users can amend their display names in their profile settings or the admin may decide this. Whilst for most sites this is not an issue, you will want to consider whether showing their nicename which is formed from their login name may compromise privacy or reveal information. ', 'bbp-style-pack' ); ?>
 				</label>
@@ -902,7 +906,7 @@ function bsp_style_settings_t () {
 				<?php echo esc_html($name4) ; ?> 
 			</td>
 			<td>
-				<select name="<?php echo $item4 ; ?>">
+				<select name="<?php echo esc_html($item4) ; ?>">
 					<?php echo '<option value="'.esc_html( $value4).'">'.esc_html( $value4 ) ; ?> 
 					<option value="Normal">Normal</option>
 					<option value="Italic">Italic</option>
@@ -947,7 +951,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[hide_name]' ;
 				$item1 = (!empty($bsp_style_settings_t['hide_name']) ? $bsp_style_settings_t['hide_name'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Click to hide name', 'bbp-style-pack');
 				?>
 			</td>
@@ -961,7 +965,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[hide_avatar]' ;
 				$item1 = (!empty($bsp_style_settings_t['hide_avatar']) ? $bsp_style_settings_t['hide_avatar'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Click to hide avatar', 'bbp-style-pack');
 				?>
 			</td>
@@ -975,7 +979,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_close_topic]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_close_topic']) ? $bsp_style_settings_t['participant_close_topic'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Allow Participants to close their own topics', 'bbp-style-pack');
 				?>
 			</td>
@@ -996,7 +1000,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_topic]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_topic']) ? $bsp_style_settings_t['participant_trash_topic'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Allow Participants to trash their own topics', 'bbp-style-pack');
 				?>
 			</td>
@@ -1009,7 +1013,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_topic_confirm]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_topic_confirm']) ? $bsp_style_settings_t['participant_trash_topic_confirm'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Add an \'are you sure?\' confirm message', 'bbp-style-pack');
 				?>
 			</td>
@@ -1022,7 +1026,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_topic_text]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_topic_text']) ? $bsp_style_settings_t['participant_trash_topic_text'] : 'Are you sure you want to delete this topic?');
-				echo '<input id="'.$item.'" class="large-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="large-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Enter the confirm message - Default : Are you sure you want to delete this topic?', 'bbp-style-pack' ); ?>
 					</label>
@@ -1039,7 +1043,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_reply]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_reply']) ? $bsp_style_settings_t['participant_trash_reply'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Allow Participants to trash their own replies', 'bbp-style-pack');
 				?>
 			</td>
@@ -1052,7 +1056,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_reply_confirm]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_reply_confirm']) ? $bsp_style_settings_t['participant_trash_reply_confirm'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Add an \'are you sure?\' confirm message', 'bbp-style-pack');
 				?>
 			</td>
@@ -1065,7 +1069,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[participant_trash_reply_text]' ;
 				$item1 = (!empty($bsp_style_settings_t['participant_trash_reply_text']) ? $bsp_style_settings_t['participant_trash_reply_text'] : 'Are you sure you want to delete this reply?');
-				echo '<input id="'.$item.'" class="large-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="large-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Enter the confirm message - Default : Are you sure you want to delete this reply?', 'bbp-style-pack' ); ?>
 					</label>
@@ -1201,7 +1205,7 @@ function bsp_style_settings_t () {
 		<td colspan = 2>
 		<?php
 			esc_html_e ('In bbpress 2.6 users are shown a login form to which you can add a register link.  You can set a register option in ' , 'bbp-style-pack' ) ;
-			echo '<a href="' . site_url() . '/wp-admin/options-general.php?page=bbp-style-pack&tab=topic_index_styling">' ;
+			echo '<a href="' . esc_url(site_url()) . '/wp-admin/options-general.php?page=bbp-style-pack&tab=topic_index_styling">' ;
 			esc_html_e ('Topics Index Styling - item 19' , 'bbp-style-pack' ) ;
 			echo '</a>' ;
 
@@ -1244,7 +1248,7 @@ function bsp_style_settings_t () {
 			</tr>
 			<tr>
 			<td>
-			<?php echo $name2 ; ?>
+			<?php echo esc_html($name2) ; ?>
 		</td>
 			
 			<td colspan=2>
@@ -1267,7 +1271,7 @@ function bsp_style_settings_t () {
 	?>
 	<td colspan=2>
 				<?php
-				echo '<input name="'.$item.'" id="'.esc_html($item1).'" type="radio" value="0" class="code" ' . checked( 0,$item1, false ) . ' /> ';
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item1).'" type="radio" value="0" class="code" ' . checked( 0,$item1, false ) . ' /> ';
 				esc_html_e ('Default' , 'bbp-style-pack' ) ; ?>
 				<br>
 				<label class="description">
@@ -1284,7 +1288,7 @@ function bsp_style_settings_t () {
 			
 			<td colspan=2>
 				<?php
-				echo '<input name="'.$item.'" id="'.esc_html($item1).'" type="radio" value="1" class="code" ' . checked( 1,$item1, false ) . ' /> ';
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item1).'" type="radio" value="1" class="code" ' . checked( 1,$item1, false ) . ' /> ';
 				esc_html_e ('All Links to open in new window' , 'bbp-style-pack' ) ; ?>
 				<br>
 				<label class="description">
@@ -1305,7 +1309,7 @@ function bsp_style_settings_t () {
 			<td colspan=2>	
 				<?php
 				//show style image
-				echo '<img src="' . plugins_url( 'images/reply-more.png',dirname(__FILE__)  ) . '"  width="50%"> '; ?>
+				echo '<img src="' . esc_url(plugins_url( 'images/reply-more.png',dirname(__FILE__)  )) . '"  width="50%"> '; ?>
 			</td>
 			</tr>
 			<tr>
@@ -1314,7 +1318,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[more_less]' ;
 				$item1 = (!empty($bsp_style_settings_t['more_less']) ? $bsp_style_settings_t['more_less'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Show only part of a reply when the reply is long, along with a more link to show all the reply', 'bbp-style-pack');
 				?>
 			</td>
@@ -1327,7 +1331,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[more_less_length]' ;
 				$item1 = (!empty($bsp_style_settings_t['more_less_length']) ? $bsp_style_settings_t['more_less_length'] : '200');
-				echo '<input id="'.$item.'" class="small-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="small-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Length of text before "more", Default 200 characters', 'bbp-style-pack' ); ?>
 					</label>
@@ -1342,7 +1346,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[more_text]' ;
 				$item1 = (!empty($bsp_style_settings_t['more_text']) ? $bsp_style_settings_t['more_text'] : 'More...');
-				echo '<input id="'.$item.'" class="medium-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="medium-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'More... text', 'bbp-style-pack' ); ?>
 					</label>
@@ -1357,7 +1361,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[less_text]' ;
 				$item1 = (!empty($bsp_style_settings_t['less_text']) ? $bsp_style_settings_t['less_text'] : 'Less...');
-				echo '<input id="'.$item.'" class="medium-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="medium-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Less... text', 'bbp-style-pack' ); ?>
 					</label>
@@ -1374,7 +1378,7 @@ function bsp_style_settings_t () {
 			<td colspan=2>	
 				<?php
 				//show style image
-				echo '<img src="' . plugins_url( 'images/reply_button.png',dirname(__FILE__)  ) . '"  width="50%"> '; ?>
+				echo '<img src="' . esc_url(plugins_url( 'images/reply_button.png',dirname(__FILE__)  )) . '"  width="50%"> '; ?>
 			</td>
 			</tr>
 			<tr>
@@ -1391,7 +1395,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[new_reply_activate]' ;
 				$item1 = (!empty($bsp_style_settings_t['new_reply_activate']) ? $bsp_style_settings_t['new_reply_activate'] : '');
-				echo '<input name="'.$item.'" id="'.$item.'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
+				echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="checkbox" value="1" class="code" ' . checked( 1,$item1, false ) . ' />' ;
 				esc_html_e('Activate Button', 'bbp-style-pack');
 				?>
 			</td>
@@ -1404,7 +1408,7 @@ function bsp_style_settings_t () {
 				<?php
 				$item =  'bsp_style_settings_t[new_reply_description]' ;
 				$item1 = (!empty($bsp_style_settings_t['new_reply_description']) ? $bsp_style_settings_t['new_reply_description'] : 'Create New Reply');
-				echo '<input id="'.$item.'" class="large-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
+				echo '<input id="'.esc_html($item).'" class="large-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'"<br>' ; ?> 
 				<label class="description">
 					<?php esc_html_e( 'Text for button.  Allowable codes - {topic_name} {forum_name}', 'bbp-style-pack' ); ?>
 					</label>
@@ -1426,7 +1430,7 @@ function bsp_style_settings_t () {
                                         <?php
                                         $item = 'bsp_style_settings_t[topic_button_type]';
                                         $item1 = (!empty($bsp_style_settings_t['topic_button_type']) ? $bsp_style_settings_t['topic_button_type'] : 1); 
-                                        echo '<input name="'.$item.'" id="'.$item.'" type="radio" value="1" class="code"  ' . checked( 1, $item1, false ) . ' />';
+                                        echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="1" class="code"  ' . checked( 1, $item1, false ) . ' />';
                                         esc_html_e('No style' , 'bbp-style-pack' );
                                         ?>
                                         <br>
@@ -1436,7 +1440,7 @@ function bsp_style_settings_t () {
                                 </td>
                                 <td style="vertical-align:top;">
                                         <?php
-                                        echo '<input name="'.$item.'" id="'.$item.'" type="radio" value="2" class="code"  ' . checked( 2, $item1, false ) . ' />';
+                                        echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="2" class="code"  ' . checked( 2, $item1, false ) . ' />';
                                         esc_html_e('Use "Forum Buttons" style' , 'bbp-style-pack' );
                                         ?>
                                         <br>
@@ -1446,7 +1450,7 @@ function bsp_style_settings_t () {
                                 </td>
                                 <td style="vertical-align:top;">
                                         <?php
-                                        echo '<input name="'.$item.'" id="'.$item.'" type="radio" value="3" class="code"  ' . checked( 3, $item1, false ) . ' />';
+                                        echo '<input name="'.esc_html($item).'" id="'.esc_html($item).'" type="radio" value="3" class="code"  ' . checked( 3, $item1, false ) . ' />';
                                         esc_html_e('Use Class' , 'bbp-style-pack' );
                                         ?>
                                         <br>
@@ -1466,10 +1470,10 @@ function bsp_style_settings_t () {
                                         $name = 'Class';
                                         $item = 'bsp_style_settings_t[TopicButtonclass]';
                                         $item1 = (!empty($bsp_style_settings_t['TopicButtonclass']) ? $bsp_style_settings_t['TopicButtonclass'] : ''); 
-                                        echo $name; ?>
+                                        echo esc_html($name); ?>
                                 </td>
                                 <td colspan="2">
-                                        <?php echo '<input id="'.$item.'" class="large-text" name="'.$item.'" type="text" value="'.esc_html( $item1 ).'" /><br>'; ?> 
+                                        <?php echo '<input id="'.esc_html($item).'" class="large-text" name="'.esc_html($item).'" type="text" value="'.esc_html( $item1 ).'" /><br>'; ?> 
                                         <label class="description">
                                                 <?php esc_html_e( 'If you have selected "Use Class" above,  then enter the class.', 'bbp-style-pack' ); ?><br/></br>
                                                 <?php esc_html_e( 'See "Custom CSS Suggestions" at the bottom of this page for additional help with applying your custom class.', 'bbp-style-pack' ); ?>
@@ -1504,12 +1508,12 @@ function bsp_style_settings_t () {
                                         <?php 
                                         $item1 = ( ! empty ($bsp_style_settings_t['topic_subscribe_button_prefix'] ) ? htmlspecialchars( $bsp_style_settings_t['topic_subscribe_button_prefix'] ) : '' ); 
                                         ?>
-                                        <input id="bsp_style_settings_t[topic_subscribe_button_prefix]" class="large-text" name="bsp_style_settings_t[topic_subscribe_button_prefix]" type="text" value="<?php echo $item1; ?>" /><br/>
+                                        <input id="bsp_style_settings_t[topic_subscribe_button_prefix]" class="large-text" name="bsp_style_settings_t[topic_subscribe_button_prefix]" type="text" value="<?php echo esc_html($item1); ?>" /><br/>
                                         <p>
                                                 <?php 
                                                         echo sprintf(
                                                                 /* translators: %1$s and %2$s are opening/closing <a href> HTML tags */
-                                                                __( 'You can use any keyboard character(s), or any %1$sASCII HTML Name or HTML Number%2$s code(s).', 'bbp-style-pack' ),
+                                                                esc_html__( 'You can use any keyboard character(s), or any %1$sASCII HTML Name or HTML Number%2$s code(s).', 'bbp-style-pack' ),
                                                                 '<a href="https://www.ascii-code.com/" target="_blank">',
                                                                 '</a>'
                                                         );
@@ -1519,7 +1523,7 @@ function bsp_style_settings_t () {
                                                 <?php 
                                                         echo sprintf(
                                                                 /* translators: %1$s is a string of ASCII characters and keyboard characters, %2$s shows the rendering of those characters */
-                                                                __( 'Default : %1$s (which get rendered on the front-end as "%2$s")', 'bbp-style-pack' ),
+                                                               esc_html__( 'Default : %1$s (which get rendered on the front-end as "%2$s")', 'bbp-style-pack' ),
                                                                 htmlspecialchars( '&nbsp;|&nbsp;' ),
                                                                 ' | '
                                                         );
@@ -1551,7 +1555,7 @@ function bsp_style_settings_t () {
                 <?php
                         echo sprintf(
                                 /* translators: %s is a URL */
-                                __( 'So for instance if you go to %s you can create a button.  This will generate code for a class of \'btn\'.  Copy this code to the \'custom CSS\' tab of this plugin, then select \'Use Class\' above and put \'btn\' in the class box above. ', 'bbp-style-pack' ),
+                                esc_html__( 'So for instance if you go to %s you can create a button.  This will generate code for a class of \'btn\'.  Copy this code to the \'custom CSS\' tab of this plugin, then select \'Use Class\' above and put \'btn\' in the class box above. ', 'bbp-style-pack' ),
                                 '<a href="http://css3buttongenerator.com/" target="_blank">http://css3buttongenerator.com/</a>'
                         ); 
                 ?>

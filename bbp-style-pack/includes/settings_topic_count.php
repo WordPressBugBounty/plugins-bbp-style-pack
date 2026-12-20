@@ -100,8 +100,8 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                                 <?php 
                                                                                         printf(
                                                                                                 /* translators: %1$s is the opening URL HTML code string and %2$s is the closing HTML tag. */
-                                                                                                __( '* Please head over to the %1$ssettings tab for "Topic Counts"%2$s to apply your settings.', 'bbp-style-pack' ), 
-                                                                                                '<a href="'.admin_url('options-general.php?page=bbp-style-pack&tab=topic_count').'">',
+                                                                                                esc_html__( '* Please head over to the %1$ssettings tab for "Topic Counts"%2$s to apply your settings.', 'bbp-style-pack' ), 
+                                                                                                '<a href="'.esc_url(admin_url('options-general.php?page=bbp-style-pack&tab=topic_count')).'">',
                                                                                                 '</a>'
                                                                                         );
                                                                                 ?> <br/>
@@ -120,8 +120,8 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                         $plugin_str = __( 'plugin', 'bbp-style-pack' );
                                                                         printf(
                                                                                 /* translators: %s is string for either tab or plugin depending */
-                                                                                __( "This %s allows you to display topic count, reply count and total posts under the authors name and avatar in topics and replies, or in the reply content.", 'bbp-style-pack' ), 
-                                                                                ( ( function_exists( 'tc_settings' ) && ( basename( __FILE__ ) == 'settings_topic_count.php' ) ) ? $tab_str : $plugin_str )
+                                                                                esc_html__( "This %s allows you to display topic count, reply count and total posts under the authors name and avatar in topics and replies, or in the reply content.", 'bbp-style-pack' ), 
+                                                                                ( ( function_exists( 'tc_settings' ) && ( basename( __FILE__ ) == 'settings_topic_count.php' ) ) ? esc_html($tab_str) : esc_html($plugin_str ))
                                                                         );
                                                                         ?>
                                                                 </p>
@@ -133,7 +133,7 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                 if ( $bbp_tc_active && ( $tc_textdomain == 'bbp-style-pack' ) ) { ?>
                                                         <tr valign="top">
                                                                 <td colspan="2">
-                                                                        <?php echo '<img src="' . WP_PLUGIN_URL.'/'.'bbp-style-pack'.'/images/topic-count.png'.'" width="650px" > '; ?>
+                                                                        <?php echo '<img src="' . esc_url(WP_PLUGIN_URL).'/'.'bbp-style-pack'.'/images/topic-count.png'.'" width="650px" > '; ?>
                                                                 </td>
                                                         </tr>
                                                 <?php } ?>
@@ -174,8 +174,8 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Topic Label Name', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <input id="<?php echo $tc_field_name ?>[topic_label]" class="large-text" name="<?php echo $tc_field_name ?>[topic_label]" type="text" value="<?php echo isset( $tc_options_values['topic_label'] ) ? esc_html( $tc_options_values['topic_label'] ) : ''; ?>" /><br/>
-                                                                <label class="description" for="<?php echo $tc_field_name ?>[topic_label]"><?php esc_html_e( 'Enter the description eg "Topics:", "Topics - ", "Posts :" "Started : "', 'bbp-style-pack' ); ?></label><br/>
+                                                                <input id="<?php echo esc_html($tc_field_name) ?>[topic_label]" class="large-text" name="<?php echo esc_html($tc_field_name) ?>[topic_label]" type="text" value="<?php echo isset( $tc_options_values['topic_label'] ) ? esc_html( $tc_options_values['topic_label'] ) : ''; ?>" /><br/>
+                                                                <label class="description" for="<?php echo esc_html($tc_field_name) ?>[topic_label]"><?php esc_html_e( 'Enter the description eg "Topics:", "Topics - ", "Posts :" "Started : "', 'bbp-style-pack' ); ?></label><br/>
                                                         </td>
                                                 </tr>
 
@@ -203,8 +203,8 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Reply Label Name', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <input id="<?php echo $tc_field_name ?>[reply_label]" class="large-text" name="<?php echo $tc_field_name ?>[reply_label]" type="text" value="<?php echo isset( $tc_options_values['reply_label'] ) ? esc_html( $tc_options_values['reply_label'] ) : ''; ?>" /><br/>
-                                                                <label class="description" for="<?php echo $tc_field_name ?>[reply_label]"><?php esc_html_e( 'Enter the description eg "Replies:", "Replies - ", "Posts", "joined in : "', 'bbp-style-pack' ); ?></label><br/>
+                                                                <input id="<?php echo esc_html($tc_field_name) ?>[reply_label]" class="large-text" name="<?php echo esc_html($tc_field_name) ?>[reply_label]" type="text" value="<?php echo isset( $tc_options_values['reply_label'] ) ? esc_html( $tc_options_values['reply_label'] ) : ''; ?>" /><br/>
+                                                                <label class="description" for="<?php echo esc_html($tc_field_name) ?>[reply_label]"><?php esc_html_e( 'Enter the description eg "Replies:", "Replies - ", "Posts", "joined in : "', 'bbp-style-pack' ); ?></label><br/>
                                                         </td>
                                                 </tr>
 
@@ -233,8 +233,8 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Total Posts Name', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <input id="<?php echo $tc_field_name ?>[posts_label]" class="large-text" name="<?php echo $tc_field_name ?>[posts_label]" type="text" value="<?php echo isset( $tc_options_values['posts_label'] ) ? esc_html( $tc_options_values['posts_label'] ) : ''; ?>" /><br/>
-                                                                <label class="description" for="<?php echo $tc_field_name ?>[item3_label]"><?php esc_html_e( 'Enter the description eg "Total posts:", "Total Posts - ", "Total", "Posts: "', 'bbp-style-pack' ); ?></label><br/>
+                                                                <input id="<?php echo esc_html($tc_field_name) ?>[posts_label]" class="large-text" name="<?php echo esc_html($tc_field_name) ?>[posts_label]" type="text" value="<?php echo isset( $tc_options_values['posts_label'] ) ? esc_html( $tc_options_values['posts_label'] ) : ''; ?>" /><br/>
+                                                                <label class="description" for="<?php echo esc_html($tc_field_name) ?>[item3_label]"><?php esc_html_e( 'Enter the description eg "Total posts:", "Total Posts - ", "Total", "Posts: "', 'bbp-style-pack' ); ?></label><br/>
                                                         </td>
                                                 </tr>
 
@@ -255,19 +255,19 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Thousands Seperator', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
                                                                 esc_html_e( 'No seperator (eg 1000)', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
                                                                 esc_html_e( 'Comma Seperator (eg 1,000)', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="2" class="code"  ' . checked( 2,$value0, false ) . ' />';
                                                                 esc_html_e( 'Space Seperator (eg 1 000)', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="3" class="code"  ' . checked( 3,$value0, false ) . ' />';
                                                                 esc_html_e( 'Show counts over 1000 as "x.xk" eg "1.6k"', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="4" class="code"  ' . checked( 4,$value0, false ) . ' />';
                                                                 esc_html_e( 'Show counts over 1000 as "x,xk" eg "1,6k"', 'bbp-style-pack' ); ?>
                                                         </td>
                                                 </tr>
@@ -281,10 +281,10 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Link Counts', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
                                                                 esc_html_e( 'Do Not Link Number Counts to User Profile Page Sections', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
                                                                 esc_html_e( 'Link Number Counts to User Profile Page Sections', 'bbp-style-pack' ); ?>
                                                                 <br>
                                                         </td>
@@ -299,10 +299,10 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Display order', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
                                                                 esc_html_e ( "Text then count eg 'Topics: 10'", 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
                                                                 esc_html_e ( "Count then text eg '10 Topics'", 'bbp-style-pack' ); ?>
                                                                 <br>
                                                         </td>
@@ -317,10 +317,10 @@ if ( ! function_exists( 'tc_settings' ) ) {
                                                                 <?php esc_html_e( 'Display Location', 'bbp-style-pack' ); ?>
                                                         </th>
                                                         <td>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="0" class="code"  ' . checked( 0,$value0, false ) . ' />';
                                                                 esc_html_e( 'Display in Author Details', 'bbp-style-pack' ); ?>
                                                                 <br>
-                                                                <?php echo '<input name="'.$item0.'" id="'.$item0.'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
+                                                                <?php echo '<input name="'.esc_html($item0).'" id="'.esc_html($item0).'" type="radio" value="1" class="code"  ' . checked( 1,$value0, false ) . ' />';
                                                                 esc_html_e( 'Display in Reply content', 'bbp-style-pack' ); ?>
                                                                 <br>
                                                         </td>
@@ -343,7 +343,7 @@ if ( ! function_exists( 'tc_settings' ) ) {
                 if ( 'bbp-style-pack' == 'bbp-style-pack' ) {
                         // display the shortcodes help text
                         // bbp-topic-count displays them in a separate tab (settings_shortcodes.php)
-                        echo tc_shortcodes_display();
+                        echo esc_html(tc_shortcodes_display());
                 }
         }
 }
@@ -392,7 +392,7 @@ if ( ! function_exists( 'tc_activate_checkbox' ) ) {
                 }
 
                 $item = ! empty( $tc_options_values[$field] ) ? $tc_options_values[$field] : '';
-                echo '<input name="'.$tc_field_name.'['.$field.']" id="'.$tc_field_name.'['.$field.']" type="checkbox" value="1" class="code" ' . checked( 1,$item, false ) . ' />';
+                echo '<input name="'.esc_html($tc_field_name).'['.esc_html($field).']" id="'.esc_html($tc_field_name).'['.esc_html($field).']" type="checkbox" value="1" class="code" ' . checked( 1,$item, false ) . ' />';
                 esc_html_e( 'Add this item to the display', 'bbp-style-pack' );
         }
 }

@@ -66,7 +66,8 @@ function bsp_topic_fields_form_input() {
 						echo '<label for="bsp-style-topic-fields-item'.esc_html($i).'">'.esc_html($label).'</label><br/>' ;
 										
 						$current_value = get_post_meta( bbp_get_topic_id(), 'bsp_topic_fields_label'.$i, true);
-						echo esc_html(bsp_get_amend_field_input($i, $current_value)) ;
+						//care re escaping next line
+						echo bsp_get_amend_field_input($i, $current_value) ;
 						echo '</div>' ;
 					}
 				}	
@@ -241,7 +242,7 @@ function bsp_topic_content_append_topic_fields($args = array()) {
 		if ($bsp_style_settings_topic_fields['show_item_on_topic'] == 1) $topic_fields_content = $before . $topic_fields . $after;
 		if ($bsp_style_settings_topic_fields['show_item_on_topic'] == 2) $topic_fields_content = $before . $topic_fields . $after;
 		if ($bsp_style_settings_topic_fields['show_item_on_topic'] == 3) $topic_fields_content = $before . $topic_fields . $after ;
-		echo apply_filters( 'bsp_topic_content_append_topic_fields', esc_html($topic_fields_content), esc_html($separator ));
+		echo apply_filters( 'bsp_topic_content_append_topic_fields', $topic_fields_content, esc_html($separator ));
 	}
 }
 
