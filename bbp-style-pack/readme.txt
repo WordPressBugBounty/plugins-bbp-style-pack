@@ -3,7 +3,7 @@ Contributors: robin-w
 Tags: forum, bbpress, bbp, style
 Donate link: http://www.rewweb.co.uk/donate
 Tested up to: 7.2
-Stable tag: 6.5.6
+Stable tag: 6.5.7
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,12 @@ To install this plugin :
 
 
 == Changelog ==
+
+
+= 6.5.7 =
+* fix an issue with legacy widgets
+* Add explanatory text to subscription emails following amendments by bbpress in 2.6.25
+
 
 = 6.5.6 =
 * fix a few minor issues
@@ -151,197 +157,3 @@ To install this plugin :
 
 *Correction to forum information block to correctly show last activity 
 
-
-
-<<<<<<< .mine
-*On display of the forum/topic/reply admin pages an automatic author filter was being added. This could slow display of these pages on sites with thousands of users, so I have made this an option in dashboard>settings>bbp-style-pack>Dashboard Admin 
-
-= 6.2.9 =
-
-*amended css enqueing so that blank css files are not downloaded
-
-= 6.2.8 =
-
-*further bug fix for 6.2.6
-
-= 6.2.7 =
-
-*bug fix for 6.2.6
-
-
-= 6.2.6 =
-
-*I've added the ability to list tags on the topics dashboard page - see dashboard>settings>bbp-style-pack>Dashboard Admin
-
-= 6.2.5 =
-
-*I've corrected an error for those wanting to use the bbpress profile in the WordPress Admin Bar.
-*Technical change - I've changed some lookup functions to not use 'abspath' in bbp-style-pack.php
-
-= 6.2.4 =
-*Fix for settings topics fields error
-
-= 6.2.3 =
-*Fix for not displaying 'mark all topics as read' button if users have opted out
-*Fix for incorrect shortcode for displaying unread topics
-
-
-= 6.2.2 =
-*minor fix for a bug in 6.2.1 !
-
-
-= 6.2.1 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-
-= 6.2.0 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.8/6.1.9 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.7 =
-*fix issue with reply titles in subscription emails
-*fix deprecated cache clearing function for WT3C
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.6 =
-*fix issue for bock themes not displaying all templates in dashboard>themes>customise
-*fix issue for shortcodes not working in block theme footers - I've added an additional option in theme set-up to allow this.
-
-= 6.1.5 =
-*correct issue for Astra theme
-
-= 6.1.4 =
-* Further improvements for issues with translations following WP 6.7 release.
-* I've added an additional shortcode is you are using unread posts, which lets you have say a page showing all unread posts.
-* Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-
-
-= 6.1.3 =
-* Change to getting bbpress version in bbp-style-pack.php as old method is causing issues with translations following WP 6.7 release.
-* fix to error in unread functions 'Attempt to read property “ID” on null'
-* fix to forums and topic index icons in version 6.1.2
-
-
-
-= 6.1.2 =
-* The second of several technical releases which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.1 =
-* The first of several technical releases which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-||||||| .r3657461
-*On display of the forum/topic/reply admin pages an automatic author filter was being added. This could slow display of these pages on sites with thousands of users, so I have made this an option in dashboard>settings>bbp-style-pack>Dashboard Admin 
-
-= 6.2.9 =
-
-*amended css enqueing so that blank css files are not downloaded
-
-= 6.2.8 =
-
-*further bug fix for 6.2.6
-
-= 6.2.7 =
-
-*bug fix for 6.2.6
-
-
-= 6.2.6 =
-
-*I've added the ability to list tags on the topics dashboard page - see dashboard>settings>bbp-style-pack>Dashboard Admin
-
-= 6.2.5 =
-
-*I've corrected an error for those wanting to use the bbpress profile in the WordPress Admin Bar.
-*Technical change - I've changed some lookup functions to not use 'abspath' in bbp-style-pack.php
-
-= 6.2.4 =
-*Fix for settings topics fields error
-
-= 6.2.3 =
-*Fix for not displaying 'mark all topics as read' button if users have opted out
-*Fix for incorrect shortcode for displaying unread topics
-
-
-= 6.2.2 =
-*minor fix for a bug in 6.2.1 !
-
-
-= 6.2.1 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-
-= 6.2.0 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.8/6.1.9 =
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.7 =
-*fix issue with reply titles in subscription emails
-*fix deprecated cache clearing function for WT3C
-*Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.6 =
-*fix issue for bock themes not displaying all templates in dashboard>themes>customise
-*fix issue for shortcodes not working in block theme footers - I've added an additional option in theme set-up to allow this.
-
-= 6.1.5 =
-*correct issue for Astra theme
-
-= 6.1.4 =
-* Further improvements for issues with translations following WP 6.7 release.
-* I've added an additional shortcode is you are using unread posts, which lets you have say a page showing all unread posts.
-* Some further technical changes which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-
-
-= 6.1.3 =
-* Change to getting bbpress version in bbp-style-pack.php as old method is causing issues with translations following WP 6.7 release.
-* fix to error in unread functions 'Attempt to read property “ID” on null'
-* fix to forums and topic index icons in version 6.1.2
-
-
-
-= 6.1.2 =
-* The second of several technical releases which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.1.1 =
-* The first of several technical releases which will help bring this plugin up to date with all the latest WordPress coding standards and PHP changes
-
-= 6.0.9/6.1.0 =
-* Fixed a bug if trim revisions was not numeric in bsp_trim_revision_log
-* Fixed a css bug for topic/reply display font size
-
-= 6.0.8 =
-* I've added the ability to change the 'from name' on subscription emails. See Subscription Emails tab item 1.
-
-= 6.0.7 =
-* I've added the ability to customise the 'create new reply' button with forum or topic name. See 'Topic/Reply Display' tab item 25.
-
-= 6.0.6 =
-* Following release of bbPress 2.6.11 a modification is needed for those using the [bsp-moderation-pending] shortcode.
-
-= 6.0.5 =
-* I've fixed a small bug in the 6.0.4 realted to the new topic fields functionality.
-
-= 6.0.4 =
-* I've added the ability to control what additional fields are shown/required for anonymous posting on the topic/reply forms -  See the new 'Topic/Reply form' tab.
-* I've fixed a small bug in the 6.0.3 release
-
-= 6.0.3 =
-* I've added a new tab, which lets you add additional fields to the topic form, for instance you can ask for 'Make of car' on a car restoration forum -  See the new 'Topic Additional Fields' tab.
-* If you post a new topic using the form at the bottom of the topics list and do not complete the required fields, you can be sent to the top of the form without your topic being posted, and with no visible reason. I've added a bug fix which displays these errors at the top of the topics list.  You can exclude this fix in settings>bug fixes if you wish, but if you find issues with it, I'd like to know, so please also post a support thread.
-
-
-= 6.0.2 =
-* I've added a new tab, which lets you decide which columns to show on the forum and topics index pages, and do this differently for mobile if you wish.  See the new 'Column Display' tab.
-
-
-= 6.0.1 =
-* I've added the abilty to bulk move topics between forums in dashboard>topics.  Use the bulk edit feature and you can set the forum against multiple topics 
-
-=======
->>>>>>> .r3699801

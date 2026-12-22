@@ -177,11 +177,11 @@ class bsp_Activity_Widget extends WP_Widget {
 		}
 		
 		
-
-		echo esc_html($args['before_widget']);
-
+		//care re escaping
+		echo $args['before_widget'];
+		//care re escaping
 		if ( !empty( $settings['title'] ) ) {
-			echo '<span class="bsp-la-title">' . esc_html($args['before_title']) .  esc_html($settings['title']) . esc_html($args['after_title']) . '</span>' ;
+			echo '<span class="bsp-la-title">' . $args['before_title'] .  esc_html($settings['title']) . $args['after_title'] . '</span>' ;
 		} ?>
 		
 		
@@ -281,8 +281,9 @@ class bsp_Activity_Widget extends WP_Widget {
 			<?php endwhile; ?>
 
 		
-
-		<?php echo esc_html($args['after_widget']);
+		<?php //care re escaping echoes li
+		?>
+		<?php echo $args['after_widget'];
 
 		// Reset the $post global
 		wp_reset_postdata();
@@ -491,7 +492,8 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 		echo '<div class="widget bsp-st-title-container">';
 		
 		if ( !empty( $settings['title'] ) ) {
-			echo '<span class="bsp-st-title">' . esc_html($args['before_title']) . esc_html( $settings['title']) . esc_html($args['after_title']) . '</span>' ;
+			// care re escaping
+			echo '<span class="bsp-st-title">' . $args['before_title'] . esc_html( $settings['title']) . $args['after_title'] . '</span>' ;
 		} 
 		// Validate topic_id
 		$topic_id = bbp_get_topic_id();
@@ -545,18 +547,22 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 		<?php echo esc_html($voice_count); ?></li>
 		<?php endif; ?>
 		
-		<?php if ( !empty( $last_reply  ) ) : ?>
-			<li class="topic-freshness-author <?php echo esc_html($show_iconlr) ; ?> ">
+		<?php if ( !empty( $last_reply  ) ) :
+			//care re escaping this section
+			?>
+			<li class="topic-freshness-author <?php echo $show_iconlr ; ?> ">
 			<?php
-				echo esc_html($settings['last_reply']);
-				echo esc_url(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' )) );
+				echo $settings['last_reply'];
+				echo bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_reply, 'size' => '15' ));
 			?></li>
 		<?php endif; ?>
-		<?php if ( !empty( $time_since  ) ) : ?>
-			<li class="topic-freshness-time <?php echo esc_html($show_iconla) ; ?> ">
+		<?php if ( !empty( $time_since  ) ) : 
+			//care re escaping this section
+			?>
+			<li class="topic-freshness-time <?php echo $show_iconla ; ?> ">
 			<?php
-				echo esc_html($settings['last_activity']);
-				echo esc_html($time_since) ;
+				echo $settings['last_activity'];
+				echo $time_since ;
 			?></li>
 		<?php endif; ?>
 		
@@ -599,7 +605,7 @@ class bsp_Single_Topic_Widget extends WP_Widget {
 		<p><label for="<?php echo esc_html($this->get_field_id( 'participant'    ) ); ?>"><?php esc_html_e( 'Participant:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'participant'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'participant'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['participant']     ); ?>" /></label></p>
 		<p><label for="<?php echo esc_html($this->get_field_id( 'participants'   )  ); ?>"><?php esc_html_e( 'Participants:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'participants'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'participants'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['participants']     ); ?>" /></label></p>
 		<p><label for="<?php echo esc_html($this->get_field_id( 'last_reply'   )  ); ?>"><?php esc_html_e( 'Last reply:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_reply'  )   ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_reply'   )  ); ?>" type="text" value="<?php echo esc_attr( $settings['last_reply']     ); ?>" /></label></p>
-		<p><label for="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>"><?php esc_html_e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>" name="<?php echo esc_html($this->get_field_name( 'last_activity'  )   ); ?>" type="text" value="<?php echo esc_attr( $settings['last_activity']     ); ?>" /></label></p>
+		<p><label for="<?php echo esc_html($this->get_field_id( 'last_activity'   )  ); ?>"><?php esc_html_e( 'Last activity:',                  'bbp-style-pack' ); ?> <input class="widefat" id="<?php echo $this->get_field_id( 'last_activity'   )  ; ?>" name="<?php echo esc_html($this->get_field_name( 'last_activity'  )   ); ?>" type="text" value="<?php echo $settings['last_activity']    ; ?>" /></label></p>
 		<?php
 	}
 	
@@ -717,18 +723,23 @@ class bsp_Single_Forum_Widget extends WP_Widget {
 		<li class="reply-count <?php echo esc_html($show_iconr) ; ?> ">
 		<?php echo esc_html($reply_count); ?></li>
 		<?php endif; ?>
-		<?php if ( !empty( $last_active  ) ) : ?>
-			<li class="topic-freshness-author <?php echo esc_html($show_iconlr) ; ?> ">
+		<?php if ( !empty( $last_active  ) ) : 
+		//care re escaping this section
+		?>
+		
+			<li class="topic-freshness-author <?php echo $show_iconlr ; ?> ">
 			<?php
-				echo esc_html($settings['last_reply']);
-				echo esc_url(bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_active )) ) ;
+				echo $settings['last_reply'];
+				echo bbp_get_author_link( array( 'type' => 'name', 'post_id' => $last_active ))  ;
 			?></li>
 		<?php endif; ?>
-		<?php if ( !empty( $time_since  ) ) : ?>
-		<li class="topic-freshness-time <?php echo esc_html($show_iconla) ; ?> ">
+		<?php if ( !empty( $time_since  ) ) : 
+		//care re escaping this section
+		?>
+		<li class="topic-freshness-time <?php echo $show_iconla ; ?> ">
 			<?php
-				echo esc_html($settings['last_activity']);
-				echo esc_html($time_since) ;
+				echo $settings['last_activity'];
+				echo $time_since ;
 			?></li>
 			
 		
@@ -854,10 +865,12 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 			return;
 		}
 		echo '<div class="widget bsp-sf-title-container">';
-		echo esc_html($args['before_widget']);
+		//care re escaping 
+		echo $args['before_widget'];
 
 		if ( ! empty( $settings['title'] ) ) {
-			echo esc_html($args['before_title']) . esc_html($settings['title']) . esc_html($args['after_title']);
+			//care re escaping 
+			echo $args['before_title'] . esc_html($settings['title']) . $args['after_title'];
 		} ?>
 		<?php
 		/*
@@ -891,7 +904,7 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		
 			<tr>
 			<td>
-			<a class="bbp-forum-title" href="<?php esc_html(bbp_forum_permalink($widget_query->post->ID) ); ?>" title="<?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?>"><?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?></a>
+			<a class="bbp-forum-title" href="<?php esc_url(bbp_forum_permalink($widget_query->post->ID) ); ?>" title="<?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?>"><?php esc_html(bbp_forum_title( $widget_query->post->ID) ); ?></a>
 			</td>
 			<td class="bsp-forum-topic-count">
 			<?php esc_html(bbp_forum_post_count($widget_query->post->ID)); ?>
@@ -903,8 +916,9 @@ class bsp_Forum_Lists_Widget extends WP_Widget {
 		</table>
 		<br/>
 
-	
-		<?php echo esc_html($args['after_widget']); ?>
+		<?php //care re escaping 
+		?>
+		<?php echo $args['after_widget']; ?>
 		
 		</div>
 		<?php // Reset the $post global

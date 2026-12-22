@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 function bsp_style_settings_email () {
 	global $bsp_style_settings_email;
+	global $bsp_bbpress_full_version
 	?>
 	<form method="post" action="options.php">
 	<?php wp_nonce_field( 'style-settings-email', 'style-settings-nonce' ) ?>
@@ -25,8 +26,30 @@ function bsp_style_settings_email () {
                 <tr>
                 	<p> <?php esc_html_e('This section allows you to amend the subscription emails sent on topic and reply creation.', 'bbp-style-pack'); ?> </p>
                 </tr>
-	</table>	
-	
+	</table>
+	<?php 	
+	//show if bbpress version 2.6.25 or above
+	//major version 6 or above or minor version 25 or above
+	if ((int)substr($bsp_bbpress_full_version, 2, 1)>=6 || (int)substr($bsp_bbpress_full_version, 4, 2)>=25) {
+		$version_email = 1 ;
+	?>
+	<table class="form-table">
+		<tr valign="top">
+				<h3>
+					<?php esc_html_e('bbPress version 2.6.25 and above' , 'bbp-style-pack' ) ; ?>
+				</h3>
+		</tr>
+                <tr>
+                	<p><b> <?php esc_html_e('bbPress added new subscription options in this version.', 'bbp-style-pack'); ?> 
+					<?php esc_html_e('You can now alter how bbPress sends emails - see ', 'bbp-style-pack'); ?> 
+					<?php echo '<a href="' . esc_url(site_url()) . '/wp-admin/options-general.php?page=bbpress/#wp-settings-section-bbp_settings_subscriptions-4" >' ;
+					esc_html_e(' here', 'bbp-style-pack');  ?>
+					<?php echo '</a>' ; ?></b></p>
+					</tr>
+	</table>
+	<?php 
+	}
+	?>
 	
 	<!-- save the options -->
         <p class="submit">
@@ -44,7 +67,7 @@ function bsp_style_settings_email () {
                 $name1 = esc_html__('Email account', 'bbp-style-pack') ;
                 $area1='_email_account' ;
                 $item1="bsp_style_settings_email[".$name.$area1."]" ;
-                $value1 = (!empty($bsp_style_settings_email[$name.$area1]) ? $bsp_style_settings_email[$name.$area1]  : $default_email) ;
+                $value1 = (!empty($bsp_style_settings_email[$name.$area1]) ? $bsp_style_settings_email[$name.$area1]  : '') ;
 				$area2='_from_name' ;
                 $item2="bsp_style_settings_email[".$name.$area2."]" ;
                 $value2 = (!empty($bsp_style_settings_email[$name.$area2]) ? $bsp_style_settings_email[$name.$area2]  : '') ;
@@ -61,11 +84,97 @@ function bsp_style_settings_email () {
 						</td>
 						<td>
                                         <?php echo '<input id="'.esc_html($item1).'" class="large-text" name="'.esc_html($item1).'" type="text" value="'.esc_html( $value1 ).'"> <br>' ; ?> 
+										
+									   <?php if (!empty ($version_email)) {
+										   ?>
+										    <label class="description"><?php esc_html_e( 'By default bbpress sends emails in batches (groups) using noreply@yoursite as both the sending & receiving email address.', 'bbp-style-pack' ); ?></label><br/>
+										<p> </p>
+										   <?php $forum_settings = get_option ('_bbp_subscription_delivery') ;
+						//Group settings
+										   if ($forum_settings['mode'] == 'group') { ?>
+											 <?php esc_html_e('For your site in ', 'bbp-style-pack');  ?>
+											  <?php echo '<a href="' . esc_url(site_url()) . '/wp-admin/options-general.php?page=bbpress/#wp-settings-section-bbp_settings_subscriptions-4" >' ; 
+												esc_html_e('forum settings', 'bbp-style-pack'); 
+												echo '</a> ' ; 
+												esc_html_e('emails are set to send in groups', 'bbp-style-pack'); 
+												if(!empty ($forum_settings['to'])) {
+													esc_html_e(' and you have set the \'Group\' to email address to ', 'bbp-style-pack'); 
+													esc_html_e($forum_settings['to']) ;
+												}
+												else {
+													esc_html_e(' and you have not set the \'Group\' to email address', 'bbp-style-pack'); 
+																					
+												}
+												?>
+												<p><b><?php esc_html_e('With these settings (and the setting above) emails are sent from ' , 'bbp-style-pack'); ?>											
+												<?php echo bbp_get_do_not_reply_address(); ?>
+												<?php esc_html_e('and sent to','bbp-style-pack'); ?>	
+												<?php
+												if(!empty ($forum_settings['to'])) {
+													esc_html_e($forum_settings['to']) ;
+												}
+												elseif (!empty($value1)) {
+													esc_html_e( $value1 ) ;?>
+													
+												<?php }
+												else echo bbp_get_do_not_reply_address();
+												echo '<p>' ;
+												esc_html_e('Each subscriber is then blind copied in (bcc\'d ). ','bbp-style-pack'); 
+												echo '<p></b>'  ;
+												if (empty($value1)) {
+													echo '<p>' ;
+													esc_html_e('Enter an address above if you wish to alter the sending address', 'bbp-style-pack'); 
+													echo '</p>' ;
+												}
+											  
+											  
+										  }
+							//individual settings
+										  else { ?>
+											  <?php esc_html_e('For your site in ', 'bbp-style-pack');  ?>
+											  <?php echo '<a href="' . esc_url(site_url()) . '/wp-admin/options-general.php?page=bbpress/#wp-settings-section-bbp_settings_subscriptions-4" >' ; 
+												esc_html_e('forum settings', 'bbp-style-pack'); 
+												echo '</a> ' ; 
+												esc_html_e('emails are set to send individually', 'bbp-style-pack'); ?>
+												<p><b> 
+												<?php esc_html_e('With the setting above emails are sent from ' , 'bbp-style-pack'); ?>		
+												<?php if (!empty($value1)) {
+													esc_html_e( $value1 ) ;?>
+													
+												<?php }
+												else echo bbp_get_do_not_reply_address(); ?>
+												<?php esc_html_e('and sent to each subscriber individually','bbp-style-pack'); ?>	
+												<?php echo '</b>'  ;
+												if (empty($value1)) {
+													echo '<p>' ;
+													esc_html_e('Enter an address above if you wish to alter the sending address', 'bbp-style-pack'); 
+													echo '</p>' ;
+												}
+										  }
+										  
+									   }
+									   
+									   else { ?>
+									   
                                         <label class="description"><?php esc_html_e( 'By default bbpress sends an email using noreply@yoursite as both the sending and receiving email address.  Each subscriber is then blind copied in (bcc\'d ).				', 'bbp-style-pack' ); ?></label><br/>
                                         <label class="description"><?php esc_html_e( 'This means on topic or reply creation a single email is sent, which makes for fast processing', 'bbp-style-pack' ); ?></label><br/>
                                         <label class="description"><?php esc_html_e( 'You may wish to change this address in some cases, for instance if you are on a sub domain ' , 'bbp-style-pack' ); ?></label><br/>
-                                <label class="description"><?php esc_html_e( 'Many email sytems will reject emails which don\'t come from the site\'s domain or real email addresses so amend with care !' , 'bbp-style-pack' ); ?></label><br/>
+                                
+                        
+						<?php 
+										   
+										   
+										   
+									   }
+										   ?>
+										   <label class="description"><?php esc_html_e( 'Many email sytems will reject emails which don\'t come from the site\'s domain or real email addresses so amend with care !' , 'bbp-style-pack' ); ?></label><br/>
 
+										   
+										   
+										   
+										   
+										
+                                        
                         </td>
                 </tr>
 				<tr>
